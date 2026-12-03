@@ -33,13 +33,13 @@ export default function ArchiveSection() {
       <div className="max-w-[1320px] mx-auto">
         {/* Header Block */}
         <div className="border-b border-linen pb-8 mb-12">
-          <p className="font-grotesk text-xs tracking-[0.2em] text-brass font-bold uppercase mb-3">
+          <p className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase mb-3">
             CATALOGUE RAISONNÉ
           </p>
-          <h2 className="font-serif text-4xl md:text-5xl font-light tracking-tight text-ink">
+          <h1 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
             The Studio Archives
-          </h2>
-          <p className="font-sans text-sm text-ink/70 font-light mt-2 max-w-xl">
+          </h1>
+          <p className="font-sans text-editorial-body text-ink/70 mt-2 max-w-xl">
             A precise, systematic index of every photographic plate, film exposure, and digital file preserved in the C_OBA physical vaults.
           </p>
         </div>
@@ -53,22 +53,22 @@ export default function ArchiveSection() {
             <input
               id="archive-search-input"
               type="text"
-              placeholder="SEARCH CATALOGUE (E.G. 'LAGOS', 'VICTORIA')..."
+              placeholder="Search the catalogue"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-transparent border-b border-linen focus:border-ink font-grotesk text-xs tracking-wider py-2 pl-7 uppercase outline-hidden transition-colors"
+              className="w-full bg-transparent border-b border-linen focus:border-ink font-grotesk text-editorial-body tracking-wider py-2 pl-7 uppercase outline-hidden transition-colors"
             />
           </div>
 
           {/* Camera Filter Selection */}
           <div className="md:col-span-4 flex items-center space-x-2">
             <SlidersHorizontal size={14} className="text-gray-400" />
-            <span className="font-grotesk text-[10px] tracking-widest text-gray-500 uppercase font-bold">DEVICE:</span>
+            <span className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-bold">DEVICE:</span>
             <select
               id="camera-filter-select"
               value={cameraFilter}
               onChange={(e) => setCameraFilter(e.target.value)}
-              className="bg-transparent border-b border-linen focus:border-ink font-grotesk text-xs tracking-wider py-1.5 uppercase outline-hidden transition-colors cursor-pointer w-full"
+              className="bg-transparent border-b border-linen focus:border-ink font-grotesk text-editorial-body tracking-wider py-1.5 uppercase outline-hidden transition-colors cursor-pointer w-full min-w-0"
             >
               {cameras.map((cam) => (
                 <option key={cam} value={cam} className="bg-paper text-ink">
@@ -83,7 +83,7 @@ export default function ArchiveSection() {
             <button
               id="archive-sort-btn"
               onClick={() => setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc')}
-              className="group flex items-center space-x-2 font-grotesk text-xs tracking-widest uppercase py-1.5 px-3 border border-linen hover:border-ink transition-colors cursor-pointer focus:outline-hidden"
+              className="group flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest uppercase py-1.5 px-3 border border-linen hover:border-ink transition-colors cursor-pointer focus:outline-hidden"
             >
               <ArrowUpDown size={12} className="text-gray-400 group-hover:text-ink transition-colors" />
               <span>YEAR: {sortOrder === 'desc' ? 'NEWEST FIRST' : 'OLDEST FIRST'}</span>
@@ -96,7 +96,7 @@ export default function ArchiveSection() {
         <div id="archive-table" className="border border-linen bg-paper">
           
           {/* Table Header (Desktop Only) */}
-          <div className="hidden md:grid grid-cols-12 gap-4 bg-linen/30 border-b border-linen px-8 py-4 font-grotesk text-[10px] tracking-[0.2em] font-bold text-gray-500 uppercase">
+          <div className="hidden md:grid grid-cols-12 gap-4 bg-linen/30 border-b border-linen px-8 py-4 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-500 uppercase">
             <div className="col-span-2">PLATE NO.</div>
             <div className="col-span-3">TITLE / NOMENCLATURE</div>
             <div className="col-span-2">LOCATION</div>
@@ -119,33 +119,33 @@ export default function ArchiveSection() {
                   >
                     {/* Plate No */}
                     <div className="col-span-1 md:col-span-2 flex items-center space-x-2">
-                      <span className="font-grotesk text-xs font-bold text-brass">
+                      <span className="font-grotesk text-editorial-label font-bold text-brass">
                         #{m.number}
                       </span>
-                      <span className="text-[10px] font-grotesk text-gray-400 font-bold uppercase hidden md:inline">
+                      <span className="text-editorial-label font-grotesk text-gray-600 font-bold uppercase hidden md:inline">
                         / C_OBA
                       </span>
                     </div>
 
                     {/* Title */}
                     <div className="col-span-1 md:col-span-3">
-                      <h4 className="font-serif text-lg font-light text-ink group-hover:text-brass transition-colors">
+                      <h4 className="font-serif text-editorial-lede font-normal text-ink group-hover:text-brass transition-colors">
                         {m.title}
                       </h4>
                     </div>
 
                     {/* Location */}
-                    <div className="col-span-1 md:col-span-2 font-sans text-xs font-light text-ink/80">
+                    <div className="col-span-1 md:col-span-2 font-sans text-editorial-caption font-light text-ink/80">
                       {m.location}
                     </div>
 
                     {/* Year */}
-                    <div className="col-span-1 md:col-span-1 font-grotesk text-xs font-semibold text-gray-500">
+                    <div className="col-span-1 md:col-span-1 font-grotesk text-editorial-label font-semibold text-gray-500">
                       {m.year}
                     </div>
 
                     {/* Optics & System */}
-                    <div className="col-span-1 md:col-span-3 font-sans text-xs font-light text-ink/70">
+                    <div className="col-span-1 md:col-span-3 font-sans text-editorial-caption font-light text-ink/70">
                       <span className="font-semibold">{m.camera.split(' ')[0]}</span> • {m.filmStock || 'Digital'}
                     </div>
 
@@ -183,26 +183,26 @@ export default function ArchiveSection() {
 
                           {/* Descriptive Technical Notes */}
                           <div className="col-span-1 lg:col-span-6 space-y-4">
-                            <h5 className="font-grotesk text-[10px] tracking-widest text-brass font-bold uppercase">
+                            <h5 className="font-grotesk text-editorial-label tracking-widest text-brass font-bold uppercase">
                               METADATA EXPANSION SHEETS
                             </h5>
-                            <p className="font-serif text-sm italic font-light text-ink/90">
+                            <p className="font-serif text-editorial-caption italic font-light text-ink/90">
                               "{m.caption}"
                             </p>
-                            <p className="font-sans text-xs text-ink/70 leading-relaxed font-light">
+                            <p className="font-sans text-editorial-body text-ink/70">
                               {m.fullStory[0]}
                             </p>
                           </div>
 
                           {/* Specifications Sheet */}
                           <div className="col-span-1 lg:col-span-3 border-l border-linen lg:pl-6 space-y-3">
-                            <h5 className="font-grotesk text-[9px] tracking-widest text-gray-400 font-bold uppercase">
+                            <h5 className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-bold uppercase">
                               PLATE SPECS
                             </h5>
-                            <div className="space-y-1 text-[11px] font-sans text-ink/80">
-                              <p><strong className="font-grotesk text-[9px] text-gray-500 uppercase tracking-wider block">CAMERA BODY:</strong> {m.camera}</p>
-                              <p><strong className="font-grotesk text-[9px] text-gray-500 uppercase tracking-wider block">OPTICAL GLASS:</strong> {m.lens}</p>
-                              <p><strong className="font-grotesk text-[9px] text-gray-500 uppercase tracking-wider block">MEDIA / CHEMISTRY:</strong> {m.filmStock || 'Digital Mono'}</p>
+                            <div className="space-y-1 text-editorial-caption font-sans text-ink/80">
+                              <p><strong className="font-grotesk text-editorial-label text-gray-500 uppercase tracking-wider block">CAMERA BODY:</strong> {m.camera}</p>
+                              <p><strong className="font-grotesk text-editorial-label text-gray-500 uppercase tracking-wider block">OPTICAL GLASS:</strong> {m.lens}</p>
+                              <p><strong className="font-grotesk text-editorial-label text-gray-500 uppercase tracking-wider block">MEDIA / CHEMISTRY:</strong> {m.filmStock || 'Digital Mono'}</p>
                             </div>
                           </div>
 
@@ -216,7 +216,7 @@ export default function ArchiveSection() {
             ) : (
               <div className="p-12 text-center">
                 <FileCode2 className="mx-auto text-linen mb-3" size={32} />
-                <p className="font-grotesk text-xs tracking-wider text-gray-500 uppercase">
+                <p className="font-grotesk text-editorial-label tracking-wider text-gray-500 uppercase">
                   No registered exposures found matching query.
                 </p>
               </div>

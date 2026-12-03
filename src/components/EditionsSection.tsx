@@ -103,10 +103,10 @@ export default function EditionsSection() {
           
           {/* Header Block & Title */}
           <div className="max-w-4xl space-y-4">
-            <span className="font-grotesk text-[10px] tracking-[0.25em] text-gray-400 font-bold uppercase block">
+            <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase block">
               COLLECTED
             </span>
-            <h1 className="font-serif text-4xl md:text-[54px] font-light leading-[1.15] tracking-tight text-ink">
+            <h1 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
               Some memories belong on your walls, not your phone.
             </h1>
           </div>
@@ -123,7 +123,7 @@ export default function EditionsSection() {
 
           {/* Curated Mid-Page Quote */}
           <div className="text-center max-w-2xl mx-auto py-12">
-            <p className="font-serif text-xl md:text-2xl font-light italic text-ink/80 leading-relaxed">
+            <p className="font-serif text-editorial-lede font-light italic text-ink/80">
               "Long after the flowers fade... the photographs remain. Not inside a folder. But inside the home."
             </p>
           </div>
@@ -140,17 +140,17 @@ export default function EditionsSection() {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <p className="font-sans text-[11px] text-gray-400 font-light mt-4 tracking-wider uppercase text-center">
+              <p className="font-sans text-editorial-caption text-gray-600 font-light mt-4 tracking-wider uppercase text-center">
                 Museum-quality frames designed to become part of your home.
               </p>
             </div>
 
             {/* Accompanying Spacer or text? */}
             <div className="md:col-span-5 space-y-6 md:pr-12">
-              <h3 className="font-serif text-2xl md:text-3xl font-light text-ink leading-tight">
+              <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
                 Architectural Tangibility
               </h3>
-              <p className="font-sans text-xs md:text-sm text-ink/75 font-light leading-relaxed">
+              <p className="font-sans text-editorial-body text-ink/75">
                 Our bespoke custom framing service pairs limited edition photography studies with raw, heavy timber structures. Selected for durability, grains, and environmental resonance.
               </p>
             </div>
@@ -161,7 +161,7 @@ export default function EditionsSection() {
             
             {/* Column A: Fine Paper detail */}
             <div className="space-y-4">
-              <p className="font-grotesk text-[10px] tracking-[0.2em] text-gray-400 font-bold uppercase">
+              <p className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase">
                 Printed with the same care used to create them.
               </p>
               <div className="w-full aspect-square overflow-hidden bg-linen border border-linen relative group">
@@ -172,7 +172,7 @@ export default function EditionsSection() {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <p className="font-sans text-xs text-ink/70 leading-relaxed font-light pt-2 max-w-md">
+              <p className="font-sans text-editorial-caption text-ink/70 font-light pt-2 max-w-md">
                 All physical editions are hand-developed using raw carbon pigments on heavy 308gsm Hahnemühle pure cotton rag. Deep, velvet-like density made to outlast centuries.
               </p>
             </div>
@@ -187,10 +187,10 @@ export default function EditionsSection() {
                   referrerPolicy="no-referrer"
                 />
               </div>
-              <p className="font-grotesk text-[10px] tracking-[0.2em] text-gray-400 font-bold uppercase pt-2">
+              <p className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase pt-2">
                 Because some stories deserve more than scrolling.
               </p>
-              <p className="font-sans text-xs text-ink/70 leading-relaxed font-light max-w-md">
+              <p className="font-sans text-editorial-caption text-ink/70 font-light max-w-md">
                 Our strictly bounded Monograph Volume I captures the humid textures and coastal stories of West Africa in a tactile linen case. Custom built to live on coffee tables and shelves.
               </p>
             </div>
@@ -207,7 +207,7 @@ export default function EditionsSection() {
                 referrerPolicy="no-referrer"
               />
             </div>
-            <p className="font-grotesk text-[10px] tracking-[0.2em] text-gray-400 font-bold uppercase text-center pt-2">
+            <p className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase text-center pt-2">
               YOUR STORY, LIVED WITH EVERY DAY.
             </p>
           </div>
@@ -220,10 +220,10 @@ export default function EditionsSection() {
               
               {/* Header */}
               <div className="flex justify-between items-baseline border-b border-linen/60 pb-6 mb-8 relative z-10">
-                <h4 className="font-serif text-2xl font-light text-ink tracking-tight italic">
+                <h4 className="font-serif text-editorial-subtitle font-normal text-ink tracking-tight italic">
                   Certificate of Authenticity
                 </h4>
-                <span className="font-grotesk text-[8px] tracking-[0.25em] font-bold text-gray-400">
+                <span className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-600">
                   C_OBA ARCHIVE
                 </span>
               </div>
@@ -234,36 +234,36 @@ export default function EditionsSection() {
                 {/* Row 1 */}
                 <div className="grid grid-cols-2 gap-8 border-b border-linen/30 pb-4">
                   <div>
-                    <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">MEMORY NO.</span>
-                    <span className="font-mono text-xs text-ink tracking-wide">C-0204</span>
+                    <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">MEMORY NO.</span>
+                    <span className="font-mono text-editorial-label text-ink tracking-wide">C-0204</span>
                   </div>
                   <div>
-                    <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">PHOTOGRAPHED</span>
-                    <span className="font-mono text-xs text-ink tracking-wide">Lagos, 2024</span>
+                    <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">PHOTOGRAPHED</span>
+                    <span className="font-mono text-editorial-label text-ink tracking-wide">Lagos, 2024</span>
                   </div>
                 </div>
 
                 {/* Row 2 */}
                 <div className="grid grid-cols-2 gap-8 border-b border-linen/30 pb-4">
                   <div>
-                    <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">PRINTED</span>
-                    <span className="font-mono text-xs text-ink tracking-wide">Giclée Fine Art</span>
+                    <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">PRINTED</span>
+                    <span className="font-mono text-editorial-label text-ink tracking-wide">Giclée Fine Art</span>
                   </div>
                   <div>
-                    <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">FRAMED</span>
-                    <span className="font-mono text-xs text-ink tracking-wide">Oak / Museum Glass</span>
+                    <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">FRAMED</span>
+                    <span className="font-mono text-editorial-label text-ink tracking-wide">Oak / Museum Glass</span>
                   </div>
                 </div>
 
                 {/* Row 3 */}
                 <div className="grid grid-cols-2 gap-8 items-end">
                   <div>
-                    <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">ARCHIVED</span>
-                    <span className="font-mono text-xs text-ink tracking-wide">Digital Repository B.</span>
+                    <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">ARCHIVED</span>
+                    <span className="font-mono text-editorial-label text-ink tracking-wide">Digital Repository B.</span>
                   </div>
                   <div className="text-right">
-                    <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1 text-left md:text-right">SIGNED BY C_OBA</span>
-                    <span className="font-serif text-lg italic text-brass font-light tracking-wide inline-block pt-1 lowercase">
+                    <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1 text-left md:text-right">SIGNED BY C_OBA</span>
+                    <span className="font-serif text-editorial-lede italic text-brass font-light tracking-wide inline-block pt-1 lowercase">
                       c_oba studio
                     </span>
                   </div>
@@ -275,7 +275,7 @@ export default function EditionsSection() {
 
           {/* Bottom Callout & Action Link */}
           <div className="text-center space-y-10 pt-12">
-            <h2 className="font-serif text-3xl md:text-[44px] font-light leading-[1.2] text-ink max-w-3xl mx-auto italic">
+            <h2 className="font-serif text-editorial-subtitle font-normal text-ink max-w-3xl mx-auto italic">
               "One day, these photographs will become someone else's history."
             </h2>
             
@@ -285,7 +285,7 @@ export default function EditionsSection() {
             <button
               id="preserve-story-scroll-btn"
               onClick={scrollToCatalogue}
-              className="group inline-flex items-center space-x-3 font-grotesk text-xs tracking-[0.3em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden"
+              className="group inline-flex items-center space-x-3 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden"
             >
               <span>PRESERVE YOUR STORY</span>
               <span className="text-brass group-hover:translate-y-1 transition-transform duration-300">↳</span>
@@ -302,13 +302,13 @@ export default function EditionsSection() {
           {/* Section Catalogue Header */}
           <div className="border-b border-linen pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <p className="font-grotesk text-xs tracking-[0.2em] text-brass font-bold uppercase mb-3">
+              <p className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase mb-3">
                 PRINT SALES & MONOGRAPHS
               </p>
-              <h2 className="font-serif text-3xl md:text-4xl font-light tracking-tight text-ink">
+              <h2 className="font-serif text-editorial-subtitle font-normal tracking-tight text-ink">
                 Fine Art Editions
               </h2>
-              <p className="font-sans text-sm text-ink/70 font-light mt-2 max-w-xl">
+              <p className="font-sans text-editorial-body text-ink/70 mt-2 max-w-xl">
                 Strictly limited monograph volumes and custom framed silver halide prints on museum-quality cotton stock.
               </p>
             </div>
@@ -317,7 +317,7 @@ export default function EditionsSection() {
             <button
               id="view-cart-btn"
               onClick={() => setIsCartOpen(true)}
-              className="group flex items-center space-x-3 border border-linen hover:border-ink py-2.5 px-6 font-grotesk text-xs tracking-widest font-bold uppercase transition-colors duration-300 cursor-pointer focus:outline-hidden"
+              className="group flex items-center space-x-3 border border-linen hover:border-ink py-2.5 px-6 font-grotesk text-editorial-label tracking-widest font-bold uppercase transition-colors duration-300 cursor-pointer focus:outline-hidden"
             >
               <ShoppingBag size={14} className="text-gray-500 group-hover:text-ink transition-colors" />
               <span>BAG ({cart.length})</span>
@@ -343,23 +343,23 @@ export default function EditionsSection() {
                     className="w-full h-full object-cover filter brightness-[0.98]"
                     referrerPolicy="no-referrer"
                   />
-                  <span className="absolute top-4 left-4 bg-paper/95 text-ink font-grotesk text-[8px] tracking-[0.2em] font-semibold px-2 py-1 uppercase border border-linen">
+                  <span className="absolute top-4 left-4 bg-paper/95 text-ink font-grotesk text-editorial-label tracking-[0.15em] font-semibold px-2 py-1 uppercase border border-linen">
                     {edition.limitedEdition}
                   </span>
                 </div>
 
                 {/* Product Info */}
                 <div className="space-y-2 flex-grow">
-                  <p className="font-grotesk text-[10px] tracking-widest text-brass font-bold uppercase">
+                  <p className="font-grotesk text-editorial-label tracking-widest text-brass font-bold uppercase">
                     {edition.type.toUpperCase()} SERIES
                   </p>
-                  <h3 className="font-serif text-2xl font-light text-ink leading-tight">
+                  <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
                     {edition.title}
                   </h3>
-                  <p className="font-sans text-xs text-ink/75 font-light leading-relaxed">
+                  <p className="font-sans text-editorial-caption text-ink/75 font-light">
                     {edition.description}
                   </p>
-                  <p className="font-grotesk text-sm font-semibold text-ink pt-2">
+                  <p className="font-grotesk text-editorial-caption font-semibold text-ink pt-2">
                     USD ${edition.price}.00
                   </p>
                 </div>
@@ -374,7 +374,7 @@ export default function EditionsSection() {
                         setFrame('Unframed');
                         setSize('Standard (400x500mm)');
                       }}
-                      className="w-full bg-transparent text-ink border border-linen hover:border-ink text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
+                      className="w-full bg-transparent text-ink border border-linen hover:border-ink text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
                     >
                       CONFIGURE SPECIFICATIONS
                     </button>
@@ -382,7 +382,7 @@ export default function EditionsSection() {
                     <button
                       id={`add-book-${edition.id}`}
                       onClick={() => handleAddToCart(edition)}
-                      className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
+                      className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
                     >
                       ADD VOLUME TO BAG
                     </button>
@@ -429,10 +429,10 @@ export default function EditionsSection() {
                   </div>
                   
                   <div className="text-center">
-                    <p className="font-grotesk text-[10px] tracking-widest text-gray-500 uppercase font-semibold">
+                    <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
                       PREVIEW SCHEMATIC
                     </p>
-                    <p className="font-sans text-[11px] text-gray-600 mt-1 italic">
+                    <p className="font-sans text-editorial-caption text-gray-600 mt-1 italic">
                       Frame selection adds 100% solid timber moulding and acid-free gallery mount.
                     </p>
                   </div>
@@ -442,17 +442,17 @@ export default function EditionsSection() {
                 <div className="p-8 flex flex-col justify-between space-y-8">
                   <div className="space-y-6">
                     <div>
-                      <p className="font-grotesk text-[10px] tracking-widest text-brass font-bold uppercase">
+                      <p className="font-grotesk text-editorial-label tracking-widest text-brass font-bold uppercase">
                         FRAMING CONFIGURATOR
                       </p>
-                      <h3 className="font-serif text-2xl font-light text-ink mt-1">
+                      <h3 className="font-serif text-editorial-subtitle font-normal text-ink mt-1">
                         {selectedEdition.title}
                       </h3>
                     </div>
 
                     {/* Framing Timbers */}
                     <div className="space-y-3">
-                      <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                      <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                         TIMBER MOULDING
                       </label>
                       <div className="grid grid-cols-1 gap-2">
@@ -460,7 +460,7 @@ export default function EditionsSection() {
                           <button
                             key={option}
                             onClick={() => setFrame(option)}
-                            className={`flex justify-between items-center text-left py-2.5 px-4 border text-xs font-grotesk tracking-wide cursor-pointer transition-colors ${
+                            className={`flex justify-between items-center text-left py-2.5 px-4 border text-editorial-label font-grotesk tracking-wide cursor-pointer transition-colors ${
                               frame === option
                                 ? 'border-ink bg-ink text-paper'
                                 : 'border-linen text-ink hover:border-ink bg-transparent'
@@ -477,7 +477,7 @@ export default function EditionsSection() {
 
                     {/* Dimensions & Sizing */}
                     <div className="space-y-3">
-                      <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                      <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                         EXPOSURE SIZE
                       </label>
                       <div className="grid grid-cols-1 gap-2">
@@ -485,7 +485,7 @@ export default function EditionsSection() {
                           <button
                             key={option}
                             onClick={() => setSize(option)}
-                            className={`flex justify-between items-center text-left py-2.5 px-4 border text-xs font-grotesk tracking-wide cursor-pointer transition-colors ${
+                            className={`flex justify-between items-center text-left py-2.5 px-4 border text-editorial-label font-grotesk tracking-wide cursor-pointer transition-colors ${
                               size === option
                                 ? 'border-ink bg-ink text-paper'
                                 : 'border-linen text-ink hover:border-ink bg-transparent'
@@ -504,8 +504,8 @@ export default function EditionsSection() {
                   {/* Summary & Bag Actions */}
                   <div className="pt-6 border-t border-linen space-y-4">
                     <div className="flex justify-between items-baseline">
-                      <span className="font-grotesk text-xs tracking-wider text-gray-400 uppercase font-bold">TOTAL PRICE</span>
-                      <span className="font-serif text-2xl font-light text-ink">
+                      <span className="font-grotesk text-editorial-label tracking-wider text-gray-600 uppercase font-bold">TOTAL PRICE</span>
+                      <span className="font-serif text-editorial-subtitle font-light text-ink">
                         USD ${calculateItemPrice(selectedEdition, frame, size)}.00
                       </span>
                     </div>
@@ -513,7 +513,7 @@ export default function EditionsSection() {
                     <button
                       id="confirm-config-btn"
                       onClick={() => handleAddToCart(selectedEdition)}
-                      className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
+                      className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
                     >
                       COMMIT SPECIFICATIONS & ADD
                     </button>
@@ -545,7 +545,7 @@ export default function EditionsSection() {
                 <div className="p-8 border-b border-linen flex justify-between items-center bg-linen/10">
                   <div className="flex items-center space-x-3">
                     <ShoppingBag size={18} className="text-brass" />
-                    <h3 className="font-serif text-2xl font-light text-ink">
+                    <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
                       Selected Acquisitions
                     </h3>
                   </div>
@@ -574,15 +574,15 @@ export default function EditionsSection() {
                                   referrerPolicy="no-referrer"
                                 />
                                 <div className="flex-grow space-y-1">
-                                  <h4 className="font-serif text-sm font-light text-ink">{item.edition.title}</h4>
-                                  <p className="font-grotesk text-[8px] text-gray-500 tracking-wider uppercase font-bold">
+                                  <h4 className="font-serif text-editorial-caption font-normal text-ink">{item.edition.title}</h4>
+                                  <p className="font-grotesk text-editorial-label text-gray-500 tracking-wider uppercase font-bold">
                                     FRAME: {item.frameOption} • SIZE: {item.sizeOption}
                                   </p>
-                                  <p className="font-grotesk text-xs text-brass font-bold">USD ${item.price}.00</p>
+                                  <p className="font-grotesk text-editorial-label text-brass font-bold">USD ${item.price}.00</p>
                                 </div>
                                 <button
                                   onClick={() => handleRemoveItem(index)}
-                                  className="text-gray-400 hover:text-ink text-[10px] font-grotesk font-semibold uppercase tracking-widest cursor-pointer py-1"
+                                  className="text-gray-600 hover:text-ink text-editorial-label font-grotesk font-semibold uppercase tracking-widest cursor-pointer py-1"
                                 >
                                   REMOVE
                                 </button>
@@ -591,16 +591,16 @@ export default function EditionsSection() {
                           </div>
 
                           <div className="bg-linen/25 p-4 space-y-2 border border-linen">
-                            <div className="flex justify-between text-xs font-grotesk font-bold uppercase text-gray-500">
+                            <div className="flex justify-between text-editorial-label font-grotesk font-bold uppercase text-gray-500">
                               <span>SUBTOTAL</span>
                               <span>USD ${cartTotal}.00</span>
                             </div>
-                            <div className="flex justify-between text-xs font-grotesk font-bold uppercase text-gray-500">
+                            <div className="flex justify-between text-editorial-label font-grotesk font-bold uppercase text-gray-500">
                               <span>SHIPPING (EXPRESS COURIER)</span>
                               <span className="text-brass">COMPLIMENTARY</span>
                             </div>
                             <hr className="border-linen my-2" />
-                            <div className="flex justify-between text-sm font-grotesk font-bold uppercase text-ink">
+                            <div className="flex justify-between text-editorial-caption font-grotesk font-bold uppercase text-ink">
                               <span>TOTAL</span>
                               <span>USD ${cartTotal}.00</span>
                             </div>
@@ -609,7 +609,7 @@ export default function EditionsSection() {
                           <button
                             id="proceed-checkout-btn"
                             onClick={() => setCheckoutStep('details')}
-                            className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
+                            className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
                           >
                             PROCEED TO SECURE CHECKOUT
                           </button>
@@ -617,7 +617,7 @@ export default function EditionsSection() {
                       ) : (
                         <div className="text-center py-20">
                           <ShoppingBag className="mx-auto text-linen mb-4" size={40} />
-                          <p className="font-grotesk text-xs tracking-wider text-gray-500 uppercase">
+                          <p className="font-grotesk text-editorial-label tracking-wider text-gray-500 uppercase">
                             Your acquisition bag is empty.
                           </p>
                         </div>
@@ -628,10 +628,10 @@ export default function EditionsSection() {
                   {checkoutStep === 'details' && (
                     <form onSubmit={handlePlaceOrder} className="space-y-6">
                       <div className="border-b border-linen pb-2">
-                        <h4 className="font-grotesk text-[10px] tracking-widest font-bold text-ink uppercase">
+                        <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase">
                           SHIPPING & DELIVERY DISPATCH
                         </h4>
-                        <p className="font-sans text-[11px] text-gray-500 italic mt-0.5">
+                        <p className="font-sans text-editorial-caption text-gray-500 italic mt-0.5">
                           All fine art prints are custom built to order and shipped in thick wooden crates.
                         </p>
                       </div>
@@ -639,7 +639,7 @@ export default function EditionsSection() {
                       {/* Shipping Details */}
                       <div className="space-y-4">
                         <div className="space-y-1">
-                          <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                          <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                             FULL NAME
                           </label>
                           <input
@@ -649,12 +649,12 @@ export default function EditionsSection() {
                             placeholder="E.G. MARCUS VANCE"
                             value={shippingName}
                             onChange={(e) => setShippingName(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
+                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
                           />
                         </div>
 
                         <div className="space-y-1">
-                          <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                          <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                             EMAIL ADDRESS
                           </label>
                           <input
@@ -664,12 +664,12 @@ export default function EditionsSection() {
                             placeholder="E.G. MARCUS@GALLERYVANCE.COM"
                             value={shippingEmail}
                             onChange={(e) => setShippingEmail(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
+                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
                           />
                         </div>
 
                         <div className="space-y-1">
-                          <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                          <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                             DELIVERY ADDRESS
                           </label>
                           <input
@@ -679,13 +679,13 @@ export default function EditionsSection() {
                             placeholder="STREET AND HOUSE NUMBER"
                             value={shippingAddress}
                             onChange={(e) => setShippingAddress(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
+                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
                           />
                         </div>
 
                         <div className="grid grid-cols-2 gap-4">
                           <div className="space-y-1">
-                            <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                            <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                               CITY
                             </label>
                             <input
@@ -695,11 +695,11 @@ export default function EditionsSection() {
                               placeholder="LONDON"
                               value={shippingCity}
                               onChange={(e) => setShippingCity(e.target.value)}
-                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
+                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                            <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                               ZIP CODE
                             </label>
                             <input
@@ -709,7 +709,7 @@ export default function EditionsSection() {
                               placeholder="EC1A 1BB"
                               value={shippingZip}
                               onChange={(e) => setShippingZip(e.target.value)}
-                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
+                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
                             />
                           </div>
                         </div>
@@ -718,18 +718,18 @@ export default function EditionsSection() {
                       <div className="border-t border-linen pt-4 space-y-3">
                         <div className="flex items-center space-x-2 text-gray-500">
                           <Truck size={14} className="text-brass" />
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold uppercase">FREE WHITE GLOVE SHIPPING</span>
+                          <span className="font-grotesk text-editorial-label tracking-widest font-bold uppercase">FREE WHITE GLOVE SHIPPING</span>
                         </div>
                         <div className="flex items-center space-x-2 text-gray-500">
                           <ShieldCheck size={14} className="text-brass" />
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold uppercase">100% TRANSIT GUARANTEE</span>
+                          <span className="font-grotesk text-editorial-label tracking-widest font-bold uppercase">100% TRANSIT GUARANTEE</span>
                         </div>
                       </div>
 
                       <button
                         id="submit-checkout-btn"
                         type="submit"
-                        className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer mt-4"
+                        className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer mt-4"
                       >
                         CONFIRM RESERVATION & PLACE ORDER
                       </button>
@@ -743,13 +743,13 @@ export default function EditionsSection() {
                       </div>
                       
                       <div className="space-y-2">
-                        <h4 className="font-serif text-2xl font-light text-ink">Acquisition Confirmed</h4>
-                        <p className="font-grotesk text-[10px] text-brass font-bold uppercase tracking-widest">
+                        <h4 className="font-serif text-editorial-subtitle font-normal text-ink">Acquisition Confirmed</h4>
+                        <p className="font-grotesk text-editorial-label text-brass font-bold uppercase tracking-widest">
                           {receiptNumber}
                         </p>
                       </div>
 
-                      <p className="font-sans text-xs text-ink/75 leading-relaxed font-light">
+                      <p className="font-sans text-editorial-caption text-ink/75 font-light">
                         Thank you for your trust, <strong className="font-semibold">{shippingName}</strong>. We have dispatched your specifications to our Munich laboratory. A courier coordinator will contact you at <strong className="font-semibold">{shippingEmail}</strong> shortly to discuss delivery crate dimensions.
                       </p>
 
@@ -766,7 +766,7 @@ export default function EditionsSection() {
                           setShippingCity('');
                           setShippingZip('');
                         }}
-                        className="w-full bg-transparent text-ink border border-linen hover:border-ink text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
+                        className="w-full bg-transparent text-ink border border-linen hover:border-ink text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
                       >
                         CLOSE SECURE DESPATCH
                       </button>
@@ -777,7 +777,7 @@ export default function EditionsSection() {
                 {/* Drawer Footer */}
                 {checkoutStep !== 'success' && (
                   <div className="p-6 border-t border-linen bg-linen/10 text-center">
-                    <p className="font-grotesk text-[9px] tracking-widest text-gray-500 uppercase font-semibold">
+                    <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
                       C_OBA ARCHIVAL SALES SECURE CHECKOUT
                     </p>
                   </div>

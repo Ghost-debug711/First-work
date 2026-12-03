@@ -78,8 +78,8 @@ export default function App() {
                     <div className="flex justify-center md:justify-start">
                       <Award className="text-brass" size={24} />
                     </div>
-                    <h4 className="font-serif text-xl font-light">Archival Standard</h4>
-                    <p className="font-sans text-xs text-ink/70 leading-relaxed font-light">
+                    <h4 className="font-serif text-editorial-subtitle font-normal">Archival Standard</h4>
+                    <p className="font-sans text-editorial-caption text-ink/70 font-light">
                       Every print is custom chemically developed using fine mineral carbon pigments on 308gsm Hahnemühle cotton rag. Crafted to endure for over a century.
                     </p>
                   </div>
@@ -87,8 +87,8 @@ export default function App() {
                     <div className="flex justify-center md:justify-start">
                       <BookOpen className="text-brass" size={24} />
                     </div>
-                    <h4 className="font-serif text-xl font-light">Raw Monograph</h4>
-                    <p className="font-sans text-xs text-ink/70 leading-relaxed font-light">
+                    <h4 className="font-serif text-editorial-subtitle font-normal">Raw Monograph</h4>
+                    <p className="font-sans text-editorial-caption text-ink/70 font-light">
                       Our hardcover monograph contains raw field journals, lens exposure logs, and darkroom chemical formulas from the Lagos Island shores.
                     </p>
                   </div>
@@ -96,8 +96,8 @@ export default function App() {
                     <div className="flex justify-center md:justify-start">
                       <MapPin className="text-brass" size={24} />
                     </div>
-                    <h4 className="font-serif text-xl font-light">Lagos Geography</h4>
-                    <p className="font-sans text-xs text-ink/70 leading-relaxed font-light">
+                    <h4 className="font-serif text-editorial-subtitle font-normal">Lagos Geography</h4>
+                    <p className="font-sans text-editorial-caption text-ink/70 font-light">
                       Investigating the warm-mist atmosphere and structural brutalism of Nigeria's coastal ports. A study of light, weight, and climate.
                     </p>
                   </div>
@@ -193,31 +193,31 @@ export default function App() {
           
           {/* Col 1: Brand Info (Span 4) */}
           <div className="md:col-span-4 space-y-4 text-center md:text-left">
-            <h4 className="font-serif text-xl font-light tracking-wide">C_OBA Studio</h4>
-            <p className="font-sans text-xs text-ink/65 font-light leading-relaxed max-w-xs">
+            <h4 className="font-serif text-editorial-lede font-normal tracking-wide">C_OBA Studio</h4>
+            <p className="font-sans text-editorial-caption text-ink/65 font-light max-w-xs">
               A physical and digital archive investigating brutalist coastal architecture, raw light structures, and fine-art cotton prints.
             </p>
           </div>
 
           {/* Col 2: Studio Locations (Span 4) */}
           <div className="md:col-span-4 space-y-2 text-center">
-            <p className="font-grotesk text-[9px] tracking-widest font-bold text-gray-400 uppercase">
+            <p className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-600 uppercase">
               STUDIO CO-ORDINATES
             </p>
-            <p className="font-sans text-xs text-ink/80 font-light">
+            <p className="font-sans text-editorial-caption text-ink/80 font-light">
               Lagos Island • London, Clerkenwell • Berlin, Mitte
             </p>
-            <p className="font-grotesk text-[9px] tracking-widest font-bold text-brass uppercase pt-1">
+            <p className="font-grotesk text-editorial-label tracking-widest font-bold text-brass uppercase pt-1">
               VISITS BY CURATOR APPOINTMENT ONLY
             </p>
           </div>
 
           {/* Col 3: Copyright and printing statement (Span 4) */}
           <div className="md:col-span-4 space-y-2 text-center md:text-right text-gray-500">
-            <p className="font-sans text-[11px] font-light leading-relaxed">
+            <p className="font-sans text-editorial-caption font-light">
               All exposures registered with the National Photographic Registry. Hand-printed in Munich, Germany.
             </p>
-            <p className="font-grotesk text-[9px] tracking-widest font-bold uppercase mt-2">
+            <p className="font-grotesk text-editorial-label tracking-widest font-bold uppercase mt-2">
               © {new Date().getFullYear()} C_OBA STUDIO. ALL RIGHTS PRESERVED.
             </p>
           </div>

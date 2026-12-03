@@ -50,10 +50,10 @@ export default function BookSection() {
             PART 1: SECTION HEADER
             ========================================================================= */}
         <div className="max-w-4xl space-y-4 mb-16 md:mb-20">
-          <span className="font-grotesk text-[10px] tracking-[0.25em] text-brass font-bold uppercase block">
+          <span className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase block">
             CHAPTER 08 — YOUR STORY
           </span>
-          <h1 className="font-serif text-4xl md:text-[54px] font-light leading-[1.15] tracking-tight text-ink">
+          <h1 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
             The next memory we <span className="italic">preserve could be yours.</span>
           </h1>
         </div>
@@ -102,7 +102,7 @@ export default function BookSection() {
 
           {/* Right Vertically Aligned Studio Stamp */}
           <div className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 whitespace-nowrap rotate-90 origin-center select-none hidden sm:block">
-            <span className="font-mono text-[9px] tracking-[0.25em] text-[#EAE4D7]/65 uppercase">
+            <span className="font-mono text-editorial-label tracking-[0.15em] text-[#EAE4D7]/65 uppercase">
               ARCHIVE NO. 1124 — LAGOS STUDIO
             </span>
           </div>
@@ -110,10 +110,10 @@ export default function BookSection() {
 
         {/* Small Elegant Caption under image */}
         <div className="w-full flex justify-between items-baseline border-b border-linen pb-8 mb-16 text-gray-400">
-          <span className="font-mono text-[9px] tracking-widest uppercase">
+          <span className="font-mono text-editorial-label tracking-widest uppercase">
             PLATE LXXII / PORTRAIT & ENVIRONMENT STUDY
           </span>
-          <span className="font-serif text-xs italic font-light text-right">
+          <span className="font-serif text-editorial-caption italic font-light text-right">
             Quiet Rhythms: Portrait of a Farmer in the Jos Plateau, Nigeria. Photo by C_Oba.
           </span>
         </div>
@@ -123,7 +123,7 @@ export default function BookSection() {
             ========================================================================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
           <div className="lg:col-span-5" />
-          <div className="lg:col-span-7 space-y-6 font-sans text-sm md:text-base text-ink/75 leading-relaxed font-light tracking-wide">
+          <div className="lg:col-span-7 space-y-6 font-sans text-editorial-body text-ink/75">
             <p>
               I believe that every life contains chapters worth binding in leather and ink. The process begins not with a lens, but with a conversation—a shared quietness where we uncover the rhythms of your daily existence.
             </p>
@@ -141,7 +141,7 @@ export default function BookSection() {
             
             {/* Q1 */}
             <div className="space-y-3">
-              <label htmlFor="name-input" className="font-grotesk text-[10px] tracking-[0.2em] font-bold text-gray-400 uppercase block">
+              <label htmlFor="name-input" className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-600 uppercase block">
                 Q1: WHAT SHOULD I CALL YOU?
               </label>
               <input
@@ -151,13 +151,13 @@ export default function BookSection() {
                 placeholder="Your Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-transparent border-b border-linen focus:border-ink font-serif text-xl md:text-2xl font-light py-2 outline-none transition-colors placeholder:text-gray-300"
+                className="w-full bg-transparent border-b border-linen focus:border-ink font-serif text-editorial-lede font-light py-2 outline-none transition-colors placeholder:text-gray-300"
               />
             </div>
 
             {/* Q2 */}
             <div className="space-y-3">
-              <label htmlFor="story-input" className="font-grotesk text-[10px] tracking-[0.2em] font-bold text-gray-400 uppercase block">
+              <label htmlFor="story-input" className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-600 uppercase block">
                 Q2: TELL ME ABOUT YOUR STORY.
               </label>
               <textarea
@@ -167,14 +167,14 @@ export default function BookSection() {
                 placeholder="A brief reflection on what you wish to document..."
                 value={story}
                 onChange={(e) => setStory(e.target.value)}
-                className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm md:text-base font-light py-2 outline-none transition-colors placeholder:text-gray-300 resize-none leading-relaxed"
+                className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-none transition-colors placeholder:text-gray-300 resize-none"
               />
             </div>
 
             {/* Q3 and Q4 (Grid) */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
               <div className="space-y-3">
-                <label htmlFor="date-input" className="font-grotesk text-[10px] tracking-[0.2em] font-bold text-gray-400 uppercase block">
+                <label htmlFor="date-input" className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-600 uppercase block">
                   Q3: WHEN IS THIS CHAPTER HAPPENING?
                 </label>
                 <input
@@ -183,12 +183,12 @@ export default function BookSection() {
                   placeholder="Preferred Date"
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm md:text-base font-light py-2 outline-none transition-colors placeholder:text-gray-300"
+                  className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-none transition-colors placeholder:text-gray-300"
                 />
               </div>
 
               <div className="space-y-3">
-                <label htmlFor="location-input" className="font-grotesk text-[10px] tracking-[0.2em] font-bold text-gray-400 uppercase block">
+                <label htmlFor="location-input" className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-600 uppercase block">
                   Q4: WHERE WILL WE MEET?
                 </label>
                 <input
@@ -197,14 +197,14 @@ export default function BookSection() {
                   placeholder="Location"
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
-                  className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm md:text-base font-light py-2 outline-none transition-colors placeholder:text-gray-300"
+                  className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-none transition-colors placeholder:text-gray-300"
                 />
               </div>
             </div>
 
             {/* Q5 */}
             <div className="space-y-3">
-              <label htmlFor="feeling-input" className="font-grotesk text-[10px] tracking-[0.2em] font-bold text-gray-400 uppercase block">
+              <label htmlFor="feeling-input" className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-600 uppercase block">
                 Q5: WHAT FEELING DO YOU HOPE THESE PHOTOGRAPHS WILL PRESERVE?
               </label>
               <input
@@ -213,7 +213,7 @@ export default function BookSection() {
                 placeholder="Quiet, Vibrant, Timeless..."
                 value={feeling}
                 onChange={(e) => setFeeling(e.target.value)}
-                className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm md:text-base font-light py-2 outline-none transition-colors placeholder:text-gray-300"
+                className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-none transition-colors placeholder:text-gray-300"
               />
             </div>
 
@@ -222,7 +222,7 @@ export default function BookSection() {
               <button
                 id="submit-booking-btn"
                 type="submit"
-                className="bg-ink text-paper text-xs font-grotesk tracking-[0.2em] uppercase font-bold py-4 px-10 hover:bg-brass transition-all duration-300 cursor-pointer focus:outline-none"
+                className="bg-ink text-paper text-editorial-label font-grotesk tracking-[0.15em] uppercase font-bold py-4 px-10 hover:bg-brass transition-all duration-300 cursor-pointer focus:outline-none"
               >
                 BEGIN THE STORY
               </button>
@@ -233,7 +233,7 @@ export default function BookSection() {
                     initial={{ opacity: 0, x: -10 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0 }}
-                    className="font-grotesk text-[10px] text-brass tracking-widest font-bold uppercase flex items-center space-x-2"
+                    className="font-grotesk text-editorial-label text-brass tracking-widest font-bold uppercase flex items-center space-x-2"
                   >
                     <Sparkles size={12} className="animate-pulse" />
                     <span>ENQUIRY RECEIVED. WE WILL WRITE TO YOU PERSONALLY.</span>
@@ -249,10 +249,10 @@ export default function BookSection() {
             PART 5: PERSONAL ASSURANCE QUOTE BLOCK
             ========================================================================= */}
         <div className="mt-20 max-w-2xl pl-6 border-l border-brass/50 py-2 space-y-2">
-          <p className="font-serif text-lg md:text-xl font-light italic text-ink/80 leading-relaxed">
+          <p className="font-serif text-editorial-lede font-light italic text-ink/80">
             I read every enquiry personally. This is the start of our collaboration.
           </p>
-          <p className="font-sans text-xs tracking-widest text-brass font-bold uppercase">
+          <p className="font-sans text-editorial-caption tracking-widest text-brass font-bold uppercase">
             — C_OBA
           </p>
         </div>
@@ -269,10 +269,10 @@ export default function BookSection() {
             {/* Col 1 */}
             <div className="space-y-4">
               <div>
-                <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">
+                <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">
                   LOCATION
                 </span>
-                <span className="font-sans text-sm text-ink/85 font-light">
+                <span className="font-sans text-editorial-body text-ink/85">
                   Lagos, Nigeria &amp; Available Globally
                 </span>
               </div>
@@ -281,10 +281,10 @@ export default function BookSection() {
             {/* Col 2 */}
             <div className="space-y-4">
               <div>
-                <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">
+                <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">
                   DIRECT
                 </span>
-                <div className="space-y-1 font-sans text-sm text-ink/85 font-light">
+                <div className="space-y-1 font-sans text-editorial-body text-ink/85">
                   <a href="https://wa.me/something" target="_blank" rel="noreferrer" className="block hover:text-brass transition-colors">
                     WhatsApp
                   </a>
@@ -298,10 +298,10 @@ export default function BookSection() {
             {/* Col 3 */}
             <div className="space-y-4">
               <div>
-                <span className="font-grotesk text-[8px] tracking-[0.2em] text-gray-400 font-bold block mb-1">
+                <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold block mb-1">
                   FOLLOW
                 </span>
-                <div className="space-y-1 font-sans text-sm text-ink/85 font-light">
+                <div className="space-y-1 font-sans text-editorial-body text-ink/85">
                   <a href="https://instagram.com/c_oba" target="_blank" rel="noreferrer" className="block hover:text-brass transition-colors">
                     Instagram
                   </a>

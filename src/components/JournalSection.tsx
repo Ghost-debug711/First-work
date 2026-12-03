@@ -164,10 +164,10 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
             PART 1: MAIN JOURNAL HEADER
             ========================================================================= */}
         <div className="max-w-4xl space-y-4 mb-24 md:mb-32">
-          <span className="font-grotesk text-[10px] tracking-[0.25em] text-brass font-bold uppercase block">
+          <span className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase block">
             CHAPTER 07: NOTES FROM BEHIND THE LENS
           </span>
-          <h1 className="font-serif text-4xl md:text-[54px] font-light leading-[1.15] tracking-tight text-ink">
+          <h1 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
             Small observations about memory, people, and time.
           </h1>
         </div>
@@ -180,21 +180,21 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
           {/* Left: Text Box (Span 5) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-1">
-              <span className="font-grotesk text-[10px] tracking-widest text-gray-400 font-semibold uppercase">
+              <span className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-semibold uppercase">
                 {ESSAYS[0].label} — {ESSAYS[0].readingTime}
               </span>
-              <h2 className="font-serif text-3xl md:text-4xl font-light text-ink leading-tight">
+              <h2 className="font-serif text-editorial-subtitle font-normal text-ink">
                 {ESSAYS[0].title}
               </h2>
             </div>
-            <p className="font-sans text-sm md:text-base text-ink/75 leading-relaxed font-light">
+            <p className="font-sans text-editorial-body text-ink/75">
               {ESSAYS[0].excerpt}
             </p>
             <div className="pt-2">
               <button
                 id="read-essay-1-btn"
                 onClick={() => setSelectedEssay(ESSAYS[0])}
-                className="group inline-flex items-center space-x-2 font-grotesk text-[11px] tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
+                className="group inline-flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
               >
                 <span>READ OBSERVATION</span>
                 <span className="text-brass group-hover:translate-x-1 transition-transform">↳</span>
@@ -213,7 +213,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
               />
               {/* Vertically Aligned Label */}
               <div className="absolute right-[-48px] top-1/2 -translate-y-1/2 rotate-90 origin-center whitespace-nowrap">
-                <span className="font-mono text-[9px] tracking-[0.25em] text-gray-400 font-medium uppercase">
+                <span className="font-mono text-editorial-label tracking-[0.15em] text-gray-600 font-medium uppercase">
                   {ESSAYS[0].location}
                 </span>
               </div>
@@ -226,7 +226,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
             PART 3: CENTERED MONOSPACE QUOTE
             ========================================================================= */}
         <div className="py-24 md:py-32 text-center max-w-3xl mx-auto space-y-4">
-          <p className="font-serif text-2xl md:text-[34px] font-light italic text-ink/80 leading-relaxed">
+          <p className="font-serif text-editorial-subtitle font-light italic text-ink/80">
             "We never remember the entire day. Only moments."
           </p>
         </div>
@@ -251,21 +251,21 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
           {/* Right: Text Block (Span 5) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-1">
-              <span className="font-grotesk text-[10px] tracking-widest text-gray-400 font-semibold uppercase">
+              <span className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-semibold uppercase">
                 {ESSAYS[1].label} — {ESSAYS[1].readingTime}
               </span>
-              <h2 className="font-serif text-3xl md:text-4xl font-light text-ink leading-tight">
+              <h2 className="font-serif text-editorial-subtitle font-normal text-ink">
                 {ESSAYS[1].title}
               </h2>
             </div>
-            <p className="font-sans text-sm md:text-base text-ink/75 leading-relaxed font-light">
+            <p className="font-sans text-editorial-body text-ink/75">
               {ESSAYS[1].excerpt}
             </p>
             <div className="pt-2">
               <button
                 id="read-essay-2-btn"
                 onClick={() => setSelectedEssay(ESSAYS[1])}
-                className="group inline-flex items-center space-x-2 font-grotesk text-[11px] tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
+                className="group inline-flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
               >
                 <span>CONTINUE READING</span>
                 <span className="text-brass group-hover:translate-x-1 transition-transform">↳</span>
@@ -293,13 +293,13 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
             {/* Left Column of Notebook (Span 6) */}
             <div className="md:col-span-6 space-y-6 flex flex-col justify-between min-h-[300px]">
               <div>
-                <h3 className="font-serif text-[26px] font-light italic text-brass leading-[28px] tracking-tight">
+                <h3 className="font-serif text-editorial-subtitle font-normal italic text-brass leading-[28px] tracking-tight">
                   Field Notes: Abuja
                 </h3>
                 
                 {/* Notebook line alignment wrapper */}
                 <div className="mt-8">
-                  <p className="font-sans text-[13px] md:text-sm text-ink/80 leading-[28px] font-light">
+                  <p className="font-sans text-editorial-body text-ink/80 leading-[28px]">
                     The light here is different. It's thick, almost tangible. I spent three hours today just watching how the shadows move across the concrete walls of the market.
                   </p>
                 </div>
@@ -310,7 +310,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
                 <div className="w-10 h-10 border border-[#D5CDBF] rounded-xs flex items-center justify-center bg-[#FAF8F5]/50">
                   <PenTool size={15} className="text-brass" />
                 </div>
-                <p className="font-serif text-[12px] italic text-[#8F8674] leading-relaxed">
+                <p className="font-serif text-editorial-caption italic text-[#8F8674]">
                   Note: Buy faster film for the interior shots tomorrow.
                 </p>
               </div>
@@ -322,19 +322,19 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
               {/* Field Metadata items */}
               <div className="space-y-6 pt-4">
                 <div className="border-b border-[#EAE4D7]/60 pb-2">
-                  <span className="font-grotesk text-[8px] tracking-[0.2em] text-[#A69D8B] font-bold block">
+                  <span className="font-grotesk text-editorial-label tracking-[0.15em] text-[#A69D8B] font-bold block">
                     GPS COORDS
                   </span>
-                  <span className="font-mono text-xs text-ink/90 font-medium tracking-wide leading-[28px]">
+                  <span className="font-mono text-editorial-label text-ink/90 font-medium tracking-wide leading-[28px]">
                     9.0765° N, 7.3986° E
                   </span>
                 </div>
 
                 <div className="border-b border-[#EAE4D7]/60 pb-2">
-                  <span className="font-grotesk text-[8px] tracking-[0.2em] text-[#A69D8B] font-bold block">
+                  <span className="font-grotesk text-editorial-label tracking-[0.15em] text-[#A69D8B] font-bold block">
                     EQUIPMENT
                   </span>
-                  <span className="font-mono text-xs text-ink/90 font-medium tracking-wide leading-[28px]">
+                  <span className="font-mono text-editorial-label text-ink/90 font-medium tracking-wide leading-[28px]">
                     Leica M6, 35mm Summicron, Kodak Portra 400
                   </span>
                 </div>
@@ -342,7 +342,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
 
               {/* White quote card box */}
               <div className="bg-white border border-[#EAE4D7] p-5 shadow-xs relative mb-4">
-                <p className="font-serif text-[13px] italic text-ink/80 leading-relaxed text-center">
+                <p className="font-serif text-editorial-caption italic text-ink/80 text-center">
                   "Everything is interesting if you look at it long enough."
                 </p>
               </div>
@@ -371,21 +371,21 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
           {/* Right: Essay Content (Span 7) */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-1">
-              <span className="font-grotesk text-[10px] tracking-widest text-gray-400 font-semibold uppercase">
+              <span className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-semibold uppercase">
                 {ESSAYS[2].label} — {ESSAYS[2].readingTime}
               </span>
-              <h2 className="font-serif text-3xl md:text-4xl font-light text-ink leading-tight">
+              <h2 className="font-serif text-editorial-subtitle font-normal text-ink">
                 {ESSAYS[2].title}
               </h2>
             </div>
-            <p className="font-sans text-sm md:text-base text-ink/75 leading-relaxed font-light">
+            <p className="font-sans text-editorial-body text-ink/75">
               {ESSAYS[2].excerpt}
             </p>
             <div className="pt-2">
               <button
                 id="read-essay-3-btn"
                 onClick={() => setSelectedEssay(ESSAYS[2])}
-                className="group inline-flex items-center space-x-2 font-grotesk text-[11px] tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
+                className="group inline-flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
               >
                 <span>FULL ESSAY</span>
                 <span className="text-brass group-hover:translate-x-1 transition-transform">↳</span>
@@ -400,14 +400,14 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
             ========================================================================= */}
         <div className="text-center space-y-10 pt-12 max-w-3xl mx-auto">
           <div className="space-y-4">
-            <h2 className="font-serif text-3xl md:text-[44px] font-light leading-[1.2] text-ink italic">
+            <h2 className="font-serif text-editorial-subtitle font-normal text-ink italic">
               Every story begins with a conversation.
             </h2>
             
             <button
               id="begin-yours-btn"
               onClick={handleBeginYoursClick}
-              className="group inline-flex items-center space-x-3 font-grotesk text-xs tracking-[0.3em] font-bold text-ink hover:text-brass transition-all duration-300 uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden mt-4"
+              className="group inline-flex items-center space-x-3 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-ink hover:text-brass transition-all duration-300 uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden mt-4"
             >
               <span>BEGIN YOURS</span>
               <span className="text-brass group-hover:translate-x-1.5 transition-transform duration-300">➔</span>
@@ -421,12 +421,12 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
             <button
               id="open-guestbook-drawer-btn"
               onClick={() => setIsRegisterOpen(true)}
-              className="group inline-flex items-center space-x-2.5 border border-linen hover:border-ink py-3 px-8 font-grotesk text-[10px] tracking-widest font-bold uppercase transition-all duration-300 cursor-pointer focus:outline-hidden bg-linen/10"
+              className="group inline-flex items-center space-x-2.5 border border-linen hover:border-ink py-3 px-8 font-grotesk text-editorial-label tracking-widest font-bold uppercase transition-all duration-300 cursor-pointer focus:outline-hidden bg-linen/10"
             >
               <MessageSquare size={13} className="text-gray-400 group-hover:text-brass transition-colors" />
               <span>SIGN VISITOR LOGBOOK ({messages.length})</span>
             </button>
-            <p className="font-sans text-[11px] text-gray-400 italic mt-3">
+            <p className="font-sans text-editorial-caption text-gray-600 italic mt-3">
               Join collectors and fellow travelers in signing the quiet studio log.
             </p>
           </div>
@@ -458,16 +458,16 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
 
               {/* Essay Metadata */}
               <div className="space-y-2 border-b border-linen pb-6">
-                <span className="font-grotesk text-[9px] tracking-[0.2em] text-brass font-bold uppercase block">
+                <span className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase block">
                   {selectedEssay.label} — {selectedEssay.readingTime}
                 </span>
-                <h3 className="font-serif text-3xl font-light text-ink leading-tight">
+                <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
                   {selectedEssay.title}
                 </h3>
               </div>
 
               {/* Essay Body Text */}
-              <div className="space-y-6 font-sans text-base text-ink/80 leading-relaxed font-light tracking-wide">
+              <div className="space-y-6 font-sans text-editorial-body text-ink/80">
                 {selectedEssay.content.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
@@ -475,10 +475,10 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
 
               {/* Signature Line */}
               <div className="pt-8 border-t border-linen flex justify-between items-baseline">
-                <span className="font-mono text-[9px] tracking-widest text-gray-400 uppercase">
+                <span className="font-mono text-editorial-label tracking-widest text-gray-600 uppercase">
                   {selectedEssay.location}
                 </span>
-                <span className="font-serif text-lg italic text-brass font-light lowercase">
+                <span className="font-serif text-editorial-lede italic text-brass font-light lowercase">
                   c_oba archive
                 </span>
               </div>
@@ -509,7 +509,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
               <div className="p-8 border-b border-linen flex justify-between items-center bg-linen/10">
                 <div className="flex items-center space-x-3">
                   <Compass size={18} className="text-brass" />
-                  <h3 className="font-serif text-2xl font-light text-ink">
+                  <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
                     Visitor Reflections
                   </h3>
                 </div>
@@ -527,12 +527,12 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
                 
                 {/* Lined Form inputs */}
                 <form onSubmit={handleSubmitMessage} className="space-y-6 bg-linen/15 border border-linen p-6">
-                  <h4 className="font-grotesk text-[10px] tracking-widest font-bold text-ink uppercase">
+                  <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase">
                     SIGN THE REGISTER
                   </h4>
                   
                   <div className="space-y-1">
-                    <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                    <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                       NAME / COCURATOR
                     </label>
                     <input
@@ -542,12 +542,12 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
                       placeholder="E.G. HARPER CHEN"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-2 outline-hidden"
+                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                    <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                       CITY / BASE
                     </label>
                     <input
@@ -556,12 +556,12 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
                       placeholder="E.G. TOKYO, JAPAN"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-2 outline-hidden"
+                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
+                    <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
                       REFLECTIONS ON THE ARCHIVE
                     </label>
                     <textarea
@@ -571,14 +571,14 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
                       placeholder="YOUR THOUGHTS..."
                       value={note}
                       onChange={(e) => setNote(e.target.value)}
-                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-2 outline-hidden resize-none"
+                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden resize-none"
                     />
                   </div>
 
                   <button
                     id="log-submit-btn"
                     type="submit"
-                    className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 cursor-pointer hover:bg-brass transition-all duration-300 flex items-center justify-center space-x-2"
+                    className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 cursor-pointer hover:bg-brass transition-all duration-300 flex items-center justify-center space-x-2"
                   >
                     <Send size={12} />
                     <span>WRITE TO STUDIO LOG</span>
@@ -590,7 +590,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0 }}
-                        className="text-center font-grotesk text-[9px] text-brass tracking-widest font-bold uppercase flex items-center justify-center space-x-2 pt-2"
+                        className="text-center font-grotesk text-editorial-label text-brass tracking-widest font-bold uppercase flex items-center justify-center space-x-2 pt-2"
                       >
                         <Sparkles size={11} />
                         <span>REFLECTION LOGGED. THANK YOU.</span>
@@ -601,24 +601,24 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
 
                 {/* Log messages scroll area */}
                 <div className="space-y-6">
-                  <h4 className="font-grotesk text-[10px] tracking-widest font-bold text-gray-400 uppercase border-b border-linen pb-3">
+                  <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-600 uppercase border-b border-linen pb-3">
                     COMMITTED ENTRIES ({messages.length})
                   </h4>
                   <div className="divide-y divide-linen/50">
                     {messages.map((msg) => (
                       <div key={msg.id} className="py-4 first:pt-0 last:pb-0 space-y-1.5 text-left">
                         <div className="flex justify-between items-baseline">
-                          <span className="font-grotesk text-xs tracking-wider font-bold text-ink uppercase">
+                          <span className="font-grotesk text-editorial-label tracking-wider font-bold text-ink uppercase">
                             {msg.name}
                           </span>
-                          <span className="font-grotesk text-[8px] text-gray-400 font-bold uppercase">
+                          <span className="font-grotesk text-editorial-label text-gray-600 font-bold uppercase">
                             {msg.city}
                           </span>
                         </div>
-                        <p className="font-sans text-xs text-ink/80 italic font-light leading-relaxed">
+                        <p className="font-sans text-editorial-caption text-ink/80 italic font-light">
                           "{msg.note}"
                         </p>
-                        <span className="font-mono text-[8px] text-gray-400 block pt-1">
+                        <span className="font-mono text-editorial-label text-gray-600 block pt-1">
                           {new Date(msg.timestamp).toLocaleDateString('en-US', {
                             year: 'numeric',
                             month: 'short',
@@ -634,7 +634,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
 
               {/* Drawer Footer */}
               <div className="p-6 border-t border-linen bg-linen/10 text-center">
-                <p className="font-grotesk text-[9px] tracking-widest text-gray-500 uppercase font-semibold">
+                <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
                   C_OBA ARCHIVAL LOG • VISITOR REGISTER
                 </p>
               </div>

@@ -263,13 +263,13 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
             >
               {/* SECTION HEADER & HERO INFO */}
               <div className="space-y-6 max-w-3xl">
-                <span className="font-grotesk text-[10px] tracking-[0.25em] text-gray-400 font-bold uppercase block">
+                <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase block">
                   COLLECTION
                 </span>
-                <h1 className="font-serif text-4xl md:text-6xl font-light tracking-tight leading-tight text-ink">
+                <h1 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
                   Every Story Has a Place.
                 </h1>
-                <p className="font-sans text-sm md:text-base text-ink/75 font-light leading-relaxed max-w-2xl">
+                <p className="font-sans text-editorial-body text-ink/75 max-w-2xl">
                   Explore a curated collection of moments, each preserved with intention and care. From quiet portraiture to dynamic cityscapes, our archive is a living history.
                 </p>
               </div>
@@ -283,7 +283,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                       key={cat}
                       id={`filter-${cat.toLowerCase()}`}
                       onClick={() => setActiveFilter(cat)}
-                      className={`font-grotesk text-[10px] tracking-[0.2em] font-bold uppercase cursor-pointer py-1 border-b transition-all duration-300 ${
+                      className={`font-grotesk text-editorial-label tracking-[0.15em] font-bold uppercase cursor-pointer py-1 border-b transition-all duration-300 ${
                         activeFilter === cat
                           ? 'border-ink text-ink font-semibold'
                           : 'border-transparent text-gray-400 hover:text-ink'
@@ -302,7 +302,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Find a Story"
-                    className="bg-transparent font-sans text-xs font-light text-ink placeholder-gray-400 w-full focus:outline-hidden py-1 pr-6"
+                    className="bg-transparent font-sans text-editorial-body text-ink placeholder-gray-600 w-full focus:outline-hidden py-1 pr-6"
                   />
                   <Search size={14} className="text-gray-400 absolute right-0" />
                 </div>
@@ -311,7 +311,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
               {/* ASYMMETRICAL EDITORIAL GALLERY GRID */}
               {filteredStories.length === 0 ? (
                 <div className="text-center py-24 border border-dashed border-linen bg-linen/5">
-                  <p className="font-serif text-lg italic text-gray-400">
+                  <p className="font-serif text-editorial-lede italic text-gray-400">
                     No exposures found matching "{searchQuery}" in category {activeFilter}.
                   </p>
                 </div>
@@ -341,7 +341,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                           />
                           
                           {/* Top-Right Tag */}
-                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-[8px] tracking-widest font-semibold px-2 py-1 uppercase border border-linen z-10">
+                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-editorial-label tracking-widest font-semibold px-2 py-1 uppercase border border-linen z-10">
                             PLATE NO. {filteredStories[0].number}
                           </div>
 
@@ -365,15 +365,15 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
 
                         {/* Metadata below */}
                         <div className="space-y-1">
-                          <p className="font-grotesk text-[9px] tracking-widest text-gray-400 font-bold uppercase flex items-center space-x-2">
+                          <p className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-bold uppercase flex items-center space-x-2">
                             <span>MEMORY NO.{filteredStories[0].number}</span>
                             <span className="w-6 h-[1px] bg-linen/70 inline-block" />
                             <span>{filteredStories[0].tagline}</span>
                           </p>
-                          <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
+                          <h3 className="font-serif text-editorial-subtitle font-normal text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[0].title}
                           </h3>
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
                           </span>
@@ -400,22 +400,22 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                             referrerPolicy="no-referrer"
                           />
                           
-                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-[8px] tracking-widest font-semibold px-2 py-1 uppercase border border-linen">
+                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-editorial-label tracking-widest font-semibold px-2 py-1 uppercase border border-linen">
                             PLATE NO. {filteredStories[1].number}
                           </div>
                         </div>
 
                         {/* Metadata */}
                         <div className="space-y-1">
-                          <p className="font-grotesk text-[9px] tracking-widest text-gray-400 font-bold uppercase flex items-center space-x-2">
+                          <p className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-bold uppercase flex items-center space-x-2">
                             <span>MEMORY NO.{filteredStories[1].number}</span>
                             <span className="w-6 h-[1px] bg-linen/70 inline-block" />
                             <span>{filteredStories[1].tagline}</span>
                           </p>
-                          <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
+                          <h3 className="font-serif text-editorial-subtitle font-normal text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[1].title}
                           </h3>
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
                           </span>
@@ -428,10 +428,10 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                   {/* CENTERED QUOTE SEPARATOR */}
                   <div className="py-12 border-y border-linen/50 my-16 text-center max-w-3xl mx-auto">
                     <blockquote className="space-y-3">
-                      <p className="font-serif text-2xl md:text-[34px] italic font-light tracking-tight text-ink leading-relaxed">
+                      <p className="font-serif text-editorial-subtitle italic font-light tracking-tight text-ink">
                         "Every photograph becomes someone else's history."
                       </p>
-                      <cite className="font-grotesk text-[9px] tracking-[0.25em] font-bold text-brass uppercase block mt-2 not-italic">
+                      <cite className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-brass uppercase block mt-2 not-italic">
                         — C_OBA
                       </cite>
                     </blockquote>
@@ -466,19 +466,19 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                                 {filteredStories[2].overlayLeft}
                               </h2>
                               {filteredStories[2].overlaySubtitle && (
-                                <p className="font-grotesk text-[9px] tracking-[0.2em] font-bold text-white/80 select-none uppercase">
+                                <p className="font-grotesk text-editorial-label tracking-[0.15em] font-bold text-white/80 select-none uppercase">
                                   {filteredStories[2].overlaySubtitle}
                                 </p>
                               )}
                             </div>
                             <div className="flex justify-between items-end border-t border-white/20 pt-4 select-none">
-                              <span className="font-grotesk text-[8px] tracking-widest font-semibold uppercase">ABUJA SECTOR</span>
-                              <span className="font-serif text-[10px] italic">STUDIO SHOT</span>
+                              <span className="font-grotesk text-editorial-label tracking-widest font-semibold uppercase">ABUJA SECTOR</span>
+                              <span className="font-serif text-editorial-caption italic">STUDIO SHOT</span>
                             </div>
                           </div>
 
                           {/* Top-Right Plate */}
-                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-[8px] tracking-widest font-semibold px-2 py-1 uppercase border border-linen z-20">
+                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-editorial-label tracking-widest font-semibold px-2 py-1 uppercase border border-linen z-20">
                             PLATE NO. {filteredStories[2].number}
                           </div>
 
@@ -488,15 +488,15 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
 
                         {/* Metadata */}
                         <div className="space-y-1">
-                          <p className="font-grotesk text-[9px] tracking-widest text-gray-400 font-bold uppercase flex items-center space-x-2">
+                          <p className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-bold uppercase flex items-center space-x-2">
                             <span>MEMORY NO.{filteredStories[2].number}</span>
                             <span className="w-6 h-[1px] bg-linen/70 inline-block" />
                             <span>{filteredStories[2].tagline}</span>
                           </p>
-                          <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
+                          <h3 className="font-serif text-editorial-subtitle font-normal text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[2].title}
                           </h3>
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
                           </span>
@@ -535,7 +535,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                             )}
                           </div>
 
-                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-[8px] tracking-widest font-semibold px-2 py-1 uppercase border border-linen z-20">
+                          <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-editorial-label tracking-widest font-semibold px-2 py-1 uppercase border border-linen z-20">
                             PLATE NO. {filteredStories[3].number}
                           </div>
 
@@ -545,15 +545,15 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
 
                         {/* Metadata */}
                         <div className="space-y-1">
-                          <p className="font-grotesk text-[9px] tracking-widest text-gray-400 font-bold uppercase flex items-center space-x-2">
+                          <p className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-bold uppercase flex items-center space-x-2">
                             <span>MEMORY NO.{filteredStories[3].number}</span>
                             <span className="w-6 h-[1px] bg-linen/70 inline-block" />
                             <span>{filteredStories[3].tagline}</span>
                           </p>
-                          <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
+                          <h3 className="font-serif text-editorial-subtitle font-normal text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[3].title}
                           </h3>
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
                           </span>
@@ -584,21 +584,21 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                               className="w-full h-full object-cover grayscale-10 group-hover:scale-[1.01] transition-transform duration-700"
                               referrerPolicy="no-referrer"
                             />
-                            <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-[8px] tracking-widest font-semibold px-2 py-1 uppercase border border-linen">
+                            <div className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-editorial-label tracking-widest font-semibold px-2 py-1 uppercase border border-linen">
                               PLATE NO. {story.number}
                             </div>
                           </div>
 
                           <div className="space-y-1">
-                            <p className="font-grotesk text-[9px] tracking-widest text-gray-400 font-bold uppercase flex items-center space-x-2">
+                            <p className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-bold uppercase flex items-center space-x-2">
                               <span>MEMORY NO.{story.number}</span>
                               <span className="w-6 h-[1px] bg-linen/70 inline-block" />
                               <span>{story.tagline}</span>
                             </p>
-                            <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
+                            <h3 className="font-serif text-editorial-subtitle font-normal text-ink group-hover:text-brass transition-colors duration-300">
                               {story.title}
                             </h3>
-                            <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                            <span className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                               <span>READ STORY</span>
                               <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
                             </span>
@@ -615,7 +615,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                 {/* 1px Vertical divider line */}
                 <div className="h-20 w-[1px] bg-linen-dark/30 bg-gray-300" />
                 
-                <h3 className="font-serif text-2xl md:text-[38px] font-light tracking-tight text-ink">
+                <h3 className="font-serif text-editorial-subtitle font-normal tracking-tight text-ink">
                   Ready to define your own visual legacy?
                 </h3>
 
@@ -636,7 +636,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                       }
                     }
                   }}
-                  className="group inline-flex items-center space-x-3 font-grotesk text-xs tracking-[0.25em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-2 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden"
+                  className="group inline-flex items-center space-x-3 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-2 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden"
                 >
                   <span>DISCOVER THE EXPERIENCE</span>
                   <ArrowRight size={14} className="transform group-hover:translate-x-1.5 transition-transform" />

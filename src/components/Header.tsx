@@ -64,7 +64,7 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
           <span className="font-serif text-2xl font-light tracking-wide block leading-none transition-colors duration-300 group-hover:text-brass">
             C_OBA
           </span>
-          <span className={`font-grotesk text-[8px] tracking-[0.2em] font-semibold block uppercase mt-1 ${
+          <span className={`font-grotesk text-editorial-label tracking-[0.1em] font-semibold block uppercase mt-1 ${
             showCoverStyle ? 'text-gray-300' : 'text-gray-600'
           }`}>
             Stories • Photographs • Editions
@@ -79,7 +79,7 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
               id={`nav-${item.value}`}
               onClick={() => handleNavClick(item.value)}
               aria-current={activeTab === item.value ? 'page' : undefined}
-              className={`font-grotesk text-xs tracking-[0.15em] font-medium transition-all duration-300 relative py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 ${
+              className={`font-grotesk text-editorial-label tracking-[0.15em] font-medium transition-all duration-300 relative py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 ${
                 activeTab === item.value
                   ? 'text-ink'
                   : showCoverStyle
@@ -123,7 +123,7 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
                 id={`mobile-nav-${item.value}`}
                 onClick={() => handleNavClick(item.value)}
                 aria-current={activeTab === item.value ? 'page' : undefined}
-                className={`font-serif text-3xl font-light text-left transition-colors cursor-pointer ${
+                className={`font-serif text-editorial-subtitle font-light text-left transition-colors cursor-pointer ${
                   activeTab === item.value ? 'text-ink underline decoration-brass underline-offset-8' : 'text-ink'
                 }`}
               >
@@ -133,10 +133,10 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
           </div>
 
           <div className="mt-auto border-t border-linen pt-6">
-            <p className="font-grotesk text-[10px] tracking-[0.15em] text-gray-500 uppercase">
+            <p className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-500 uppercase">
               C_OBA Studio
             </p>
-            <p className="font-sans text-xs text-gray-600 mt-1">
+            <p className="font-sans text-editorial-caption text-gray-600 mt-1">
               Lagos Island • London • Berlin
             </p>
           </div>
