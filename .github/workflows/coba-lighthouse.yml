@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         device: [desktop, mobile]
-        page: [homepage, cover-story]
+        page: [homepage, cover-story, stories, archive, journal, editions, experience, book]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,7 +33,11 @@ jobs:
             sleep 1
           done
           url=http://127.0.0.1:4173/
-          if [[ "$PAGE" == cover-story ]]; then url="$url#/stories/the-afternoon-she-became-a-doctor"; fi
+          case "$PAGE" in
+            homepage) ;;
+            cover-story) url="${url}#/stories/the-afternoon-she-became-a-doctor" ;;
+            *) url="${url}#/$PAGE" ;;
+          esac
           device_args=()
           if [[ "$DEVICE" == desktop ]]; then device_args+=(--preset=desktop); fi
           npx --yes lighthouse@13.7.0 "$url" "${device_args[@]}" --chrome-flags=--headless=new --output=json --output-path=./lighthouse.json --quiet
