@@ -16,7 +16,7 @@ export default function EditorialLetter() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
             transition={{ duration: 1 }}
-            className="font-serif text-3xl md:text-[44px] italic font-light tracking-tight text-ink leading-relaxed"
+            className="font-serif text-editorial-subtitle italic font-normal tracking-tight text-ink text-balance"
           >
             "The photographs we return to are rarely the perfect ones."
           </motion.p>
@@ -49,7 +49,7 @@ export default function EditorialLetter() {
             {/* Minimalist Caption beneath the Image */}
             <figcaption
               id="editorial-portrait-caption"
-              className="font-grotesk text-[10px] tracking-[0.2em] text-gray-500 font-semibold uppercase mt-2"
+              className="font-grotesk text-editorial-label tracking-[0.12em] text-gray-600 font-semibold uppercase mt-2"
             >
               Victoria Island, Lagos · <a className="underline underline-offset-2" href="https://unsplash.com/photos/ci8jAYZN-WU">Photo by ib daye</a>
             </figcaption>
@@ -66,12 +66,12 @@ export default function EditorialLetter() {
           >
             <h2
               id="editorial-letter-heading"
-              className="font-serif text-3xl md:text-[40px] font-light tracking-tight leading-tight"
+              className="font-serif text-editorial-subtitle font-normal tracking-tight"
             >
               Dear Reader,
             </h2>
 
-            <div className="space-y-6 font-sans text-base md:text-[17px] text-ink/80 font-light leading-[1.8] tracking-wide">
+            <div className="space-y-6 max-w-[60ch] font-sans text-editorial-body text-ink/85">
               <p>
                 Photography has never been about perfect photographs. It has
                 always been about remembering how something felt.
@@ -91,7 +91,7 @@ export default function EditorialLetter() {
               <p className="font-serif text-xl italic font-light tracking-wide text-brass">
                 — C_OBA
               </p>
-              <p className="font-grotesk text-[9px] tracking-[0.15em] text-gray-400 font-bold uppercase">
+              <p className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase">
                 Studio Lead, Lagos
               </p>
             </div>

@@ -11,7 +11,7 @@ export default function Hero({ storyHref }: HeroProps) {
   return (
     <section
       id="cover-hero"
-      className="relative h-screen w-full bg-[#111111] overflow-hidden flex flex-col justify-end"
+      className="relative min-h-screen w-full bg-ink overflow-hidden flex flex-col justify-end pt-28"
     >
       {/* Background Image with warm tones */}
       <div className="absolute inset-0 z-0">
@@ -37,7 +37,7 @@ export default function Hero({ storyHref }: HeroProps) {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
-            className="font-serif text-5xl md:text-[80px] font-light text-white tracking-tight leading-[1.1] md:leading-[90px]"
+            className="font-serif text-editorial-display font-normal text-white tracking-tight"
           >
             Some Stories Stay.
           </motion.h1>
@@ -48,7 +48,7 @@ export default function Hero({ storyHref }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
-            className="font-sans text-base md:text-lg text-gray-300 font-light mt-6 md:mt-8 tracking-wide leading-relaxed"
+            className="font-sans text-editorial-lede text-gray-200 font-normal mt-5 md:mt-7 max-w-[42ch]"
           >
             Every photograph begins long before the shutter.
           </motion.p>
@@ -61,7 +61,7 @@ export default function Hero({ storyHref }: HeroProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.6 }}
-            className="font-grotesk text-[10px] md:text-xs tracking-[0.25em] font-semibold text-gray-400 uppercase flex items-center space-x-3"
+            className="font-grotesk text-editorial-label tracking-[0.15em] font-semibold text-gray-300 uppercase flex flex-wrap items-center gap-x-3 gap-y-1"
           >
             <span>MEMORY NO. 001</span>
             <span className="text-white/45">|</span>

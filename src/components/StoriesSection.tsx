@@ -654,7 +654,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
               <a
                 id="back-to-gallery-btn"
                 href="#/stories"
-                className="group inline-flex min-h-11 items-center gap-3 font-grotesk text-xs tracking-widest font-bold text-ink uppercase hover:underline underline-offset-4"
+                className="group inline-flex min-h-11 items-center gap-3 font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase hover:underline underline-offset-4"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
                 Return to portfolio
@@ -662,17 +662,17 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
 
               <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 items-start">
                 <header className="space-y-3 lg:col-start-8 lg:col-span-5 lg:row-start-1">
-                  <p className="font-grotesk text-xs tracking-widest font-bold text-gray-700 uppercase">
+                  <p className="font-grotesk text-editorial-label tracking-[0.12em] font-bold text-gray-700 uppercase">
                     Memory no. {selectedStory.number} · {selectedStory.location}
                   </p>
                   <h1
                     ref={focusStoryHeading}
                     tabIndex={-1}
-                    className="font-serif text-4xl md:text-5xl font-light tracking-tight text-ink leading-tight focus:outline-none"
+                    className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance focus:outline-none"
                   >
                     {selectedStory.title}
                   </h1>
-                  <p className="font-grotesk text-xs tracking-wide text-gray-600 font-semibold">
+                  <p className="font-grotesk text-editorial-label tracking-wide text-gray-600 font-semibold">
                     {selectedStory.photoCredit ? 'Story by' : 'Exposure registered by'} {selectedStory.photographer} · {selectedStory.year}
                   </p>
                 </header>
@@ -689,9 +689,9 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                     />
                   </div>
                   <figcaption className="space-y-1 text-gray-700">
-                    <p className="font-serif text-sm italic leading-relaxed">“{selectedStory.caption}”</p>
+                    <p className="max-w-[66ch] font-serif text-editorial-caption italic">“{selectedStory.caption}”</p>
                     {selectedStory.photoCredit && (
-                      <p className="text-xs">
+                      <p className="font-grotesk text-editorial-label">
                         Illustrative photograph · <a className="underline underline-offset-2" href={selectedStory.photoCredit.url}>{selectedStory.photoCredit.name}</a>
                       </p>
                     )}
@@ -706,8 +706,8 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                       </DialogTrigger>
                       <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] gap-4 overflow-y-auto p-4 sm:max-w-5xl sm:p-6">
                         <DialogHeader className="pr-11">
-                          <DialogTitle>{selectedStory.title}</DialogTitle>
-                          <DialogDescription>“{selectedStory.caption}”</DialogDescription>
+                          <DialogTitle className="text-editorial-subtitle font-normal text-balance">{selectedStory.title}</DialogTitle>
+                          <DialogDescription className="max-w-[66ch] font-serif text-editorial-caption italic">“{selectedStory.caption}”</DialogDescription>
                         </DialogHeader>
                         <figure className="flex flex-col gap-2">
                           <img
@@ -718,7 +718,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                             className="mx-auto max-h-[66dvh] w-auto max-w-full object-contain"
                             referrerPolicy="no-referrer"
                           />
-                          <figcaption className="text-xs text-muted-foreground">
+                          <figcaption className="font-grotesk text-editorial-label text-muted-foreground">
                             Illustrative photograph · <a className="underline underline-offset-2" href={selectedStory.photoCredit.url}>{selectedStory.photoCredit.name}</a>
                           </figcaption>
                         </figure>
@@ -735,14 +735,14 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                 </figure>
 
                 <div className="space-y-7 lg:col-start-8 lg:col-span-5 lg:row-start-2">
-                  <div className="space-y-5 font-sans text-base text-ink/85 leading-relaxed">
+                  <div className="space-y-5 max-w-[60ch] font-sans text-editorial-body text-ink/85">
                     {selectedStory.fullStory.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   </div>
                   <div className="space-y-4 border border-linen bg-linen/25 p-6">
-                    <h2 className="font-grotesk text-xs tracking-widest font-bold text-ink uppercase">
+                    <h2 className="font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase">
                       {selectedStory.photoCredit ? 'Fine-art editions' : 'Collect this exposure'}
                     </h2>
-                    <p className="font-sans text-sm text-ink/75 leading-relaxed">
+                    <p className="font-sans text-editorial-caption text-ink/75">
                       {selectedStory.photoCredit
                         ? 'Explore the C_OBA studio print catalogue.'
                         : 'An archival museum-grade silver carbon pigment print of this photo is available as part of our premium print catalogue, hand-numbered and signed by C_OBA.'}

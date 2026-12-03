@@ -17,18 +17,16 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
           
           {/* Cover Story Label */}
           <div className="lg:col-span-3">
-            <span className="font-grotesk text-[10px] tracking-[0.25em] text-gray-500 font-bold uppercase block">
+            <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase block">
               COVER STORY
             </span>
           </div>
 
           {/* Main Title */}
           <div className="lg:col-span-5">
-            <h2 className="font-serif text-4xl md:text-[56px] font-light leading-[1.1] tracking-tight text-ink">
+            <h2 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
               <a className="hover:underline underline-offset-4" href={storyHref}>
-                The Afternoon <br className="hidden md:inline" />
-                She Became <br className="hidden md:inline" />
-                a Doctor.
+                The Afternoon She Became a Doctor.
               </a>
             </h2>
           </div>
@@ -36,10 +34,10 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
           {/* Metadata Block & Sub-quote */}
           <div className="lg:col-span-4 flex flex-col justify-between space-y-6 lg:space-y-0 lg:pl-6">
             <div className="space-y-2">
-              <p className="font-grotesk text-[9px] tracking-[0.2em] text-brass font-bold uppercase">
+              <p className="font-grotesk text-editorial-label tracking-[0.12em] text-gray-700 font-bold uppercase">
                 MEMORY NO.002 | UNIVERSITY OF NIGERIA | 5202D | GOLDEN HOUR | APRIL 2026
               </p>
-              <p className="font-serif text-sm italic font-light text-gray-500 leading-relaxed">
+              <p className="font-serif text-editorial-caption italic text-gray-700">
                 "She arrived almost an hour early. Not because she wanted more photographs. Because she wasn't ready for the day to end."
               </p>
             </div>
@@ -62,13 +60,13 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
             PLATE NO. 002
           </div>
         </div>
-        <p className="-mt-12 mb-12 text-xs text-gray-600">
+        <p className="-mt-12 mb-12 font-grotesk text-editorial-label text-gray-600">
           Illustrative photograph · <a className="underline underline-offset-2" href="https://unsplash.com/photos/hpRGrfOIybc">RUT MIIT / Unsplash</a>
         </p>
 
         {/* SECTION 3: EDITORIAL BODY TEXT (STAGGERED BLOCK RIGHT) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
-          <div className="lg:col-start-7 lg:col-span-5 space-y-6 font-sans text-sm md:text-[15px] text-ink/80 font-light leading-relaxed tracking-wide">
+          <div className="lg:col-start-7 lg:col-span-5 space-y-6 max-w-[60ch] font-sans text-editorial-body text-ink/85">
             <p>
               After every celebration, there is a quieter moment. The one most people miss. That's usually where the story begins.
             </p>
@@ -167,7 +165,7 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
           {/* Large Quote on Right */}
           <div className="md:pl-12 flex justify-center">
             <blockquote className="border-l border-brass pl-6 py-2 max-w-md">
-              <p className="font-serif text-2xl md:text-3xl italic font-light tracking-tight text-ink leading-relaxed">
+              <p className="font-serif text-editorial-subtitle italic tracking-tight text-ink">
                 “The moments we remember most are usually the quietest.”
               </p>
             </blockquote>
@@ -199,10 +197,10 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
             <span className="font-grotesk text-[10px] tracking-[0.25em] text-gray-400 font-bold uppercase block">
               REFLECTION TWO
             </span>
-            <h3 className="font-serif text-3xl md:text-4xl font-light tracking-tight text-ink">
+            <h3 className="font-serif text-editorial-subtitle font-normal tracking-tight text-ink">
               The Golden Hour
             </h3>
-            <div className="space-y-4 font-sans text-sm md:text-base text-ink/80 font-light leading-relaxed tracking-wide">
+            <div className="space-y-4 max-w-[60ch] font-sans text-editorial-body text-ink/85">
               <p>
                 Years from now, the flowers will be gone. The applause forgotten. But this moment will still exist.
               </p>
