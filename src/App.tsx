@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import EditorialLetter from './components/EditorialLetter';
@@ -10,7 +10,7 @@ import JournalSection from './components/JournalSection';
 import ExperienceSection from './components/ExperienceSection';
 import EditionsSection from './components/EditionsSection';
 import BookSection from './components/BookSection';
-import { BookOpen, Sparkles, MapPin, Award, Shield, Notebook } from 'lucide-react';
+import { BookOpen, MapPin, Award } from 'lucide-react';
 
 const tabs = ['home', 'stories', 'archive', 'journal', 'experience', 'editions', 'book'];
 
@@ -40,63 +40,50 @@ export default function App() {
   }, [route, story]);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="bg-paper text-ink min-h-screen flex flex-col font-sans selection:bg-linen selection:text-ink">
       
-      {/* Header component with transparent/solid transition based on home tab */}
-      <Header
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        isCoverOverlay={activeTab === 'home'}
-      />
-
-      {/* Main Content Area */}
-      <main className="flex-grow">
+      <a href="#main-content" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById('main-content')?.focus();
+      }} className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-paper focus:p-3">
+        Skip to content
+      </a>
+      <Header activeTab={activeTab} />
+      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none">
         <AnimatePresence mode="wait">
-          
-          {/* Home Tab - Exactly replicates the requested screenshot */}
           {activeTab === 'home' && (
-            <motion.div
-              key="home-tab"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
-            >
-              {/* Cover Hero Screen (Screenshot Part 1) */}
+            <motion.div key="home-tab" initial={false} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <Hero storyHref={featuredStoryHref} />
-
-              {/* Centered Quote & Dear Reader Editorial Letter (Screenshot Part 2) */}
+              <CoverStorySection storyHref={featuredStoryHref} />
               <EditorialLetter />
 
-              {/* Cover Story Section: "The Afternoon She Became a Doctor" (Screenshot Part 3) */}
-              <CoverStorySection storyHref={featuredStoryHref} onNavigateToArchive={() => setActiveTab('archive')} />
-
               {/* Extra curated showcase for a cohesive premium experience */}
-              <section id="curated-showcase" className="bg-linen/20 py-24 md:py-32 px-6 md:px-20 border-b border-linen">
-                <div className="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+              <section id="curated-showcase" className="border-b border-linen bg-linen/40 py-14 lg:py-20">
+                <div className="editorial-container grid gap-8 md:grid-cols-3 lg:gap-14">
                   <div className="space-y-4">
-                    <div className="flex justify-center md:justify-start">
+                    <div className="flex">
                       <Award className="text-brass" size={24} />
                     </div>
-                    <h4 className="font-serif text-editorial-subtitle font-normal">Archival Standard</h4>
+                    <h2 className="font-serif text-editorial-subtitle font-normal">Archival Standard</h2>
                     <p className="font-sans text-editorial-caption text-ink/70 font-light">
                       Every print is custom chemically developed using fine mineral carbon pigments on 308gsm Hahnemühle cotton rag. Crafted to endure for over a century.
                     </p>
                   </div>
                   <div className="space-y-4">
-                    <div className="flex justify-center md:justify-start">
+                    <div className="flex">
                       <BookOpen className="text-brass" size={24} />
                     </div>
-                    <h4 className="font-serif text-editorial-subtitle font-normal">Raw Monograph</h4>
+                    <h2 className="font-serif text-editorial-subtitle font-normal">Raw Monograph</h2>
                     <p className="font-sans text-editorial-caption text-ink/70 font-light">
                       Our hardcover monograph contains raw field journals, lens exposure logs, and darkroom chemical formulas from the Lagos Island shores.
                     </p>
                   </div>
                   <div className="space-y-4">
-                    <div className="flex justify-center md:justify-start">
+                    <div className="flex">
                       <MapPin className="text-brass" size={24} />
                     </div>
-                    <h4 className="font-serif text-editorial-subtitle font-normal">Lagos Geography</h4>
+                    <h2 className="font-serif text-editorial-subtitle font-normal">Lagos Geography</h2>
                     <p className="font-sans text-editorial-caption text-ink/70 font-light">
                       Investigating the warm-mist atmosphere and structural brutalism of Nigeria's coastal ports. A study of light, weight, and climate.
                     </p>
@@ -188,32 +175,37 @@ export default function App() {
       </main>
 
       {/* Minimalistic, clean paper-and-ink footer */}
-      <footer id="main-footer" className="bg-paper text-ink border-t border-linen py-16 px-6 md:px-20">
-        <div className="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+      <footer id="main-footer" className="bg-paper text-ink border-t border-linen py-14">
+        <div className="editorial-container grid gap-8 md:grid-cols-12 md:gap-10 items-start">
           
           {/* Col 1: Brand Info (Span 4) */}
-          <div className="md:col-span-4 space-y-4 text-center md:text-left">
-            <h4 className="font-serif text-editorial-lede font-normal tracking-wide">C_OBA Studio</h4>
+          <div className="md:col-span-4 space-y-4">
+            <h2 className="font-serif text-editorial-lede font-normal tracking-wide">C_OBA Studio</h2>
             <p className="font-sans text-editorial-caption text-ink/65 font-light max-w-xs">
               A physical and digital archive investigating brutalist coastal architecture, raw light structures, and fine-art cotton prints.
             </p>
+            <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-5 font-grotesk text-editorial-caption">
+              <a href="#/stories" className="inline-flex min-h-11 items-center underline underline-offset-4">Stories</a>
+              <a href="#/editions" className="inline-flex min-h-11 items-center underline underline-offset-4">Editions</a>
+              <a href="#/book" className="inline-flex min-h-11 items-center underline underline-offset-4">Book</a>
+            </nav>
           </div>
 
           {/* Col 2: Studio Locations (Span 4) */}
-          <div className="md:col-span-4 space-y-2 text-center">
+          <div className="md:col-span-4 space-y-2">
             <p className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-600 uppercase">
               STUDIO CO-ORDINATES
             </p>
             <p className="font-sans text-editorial-caption text-ink/80 font-light">
               Lagos Island • London, Clerkenwell • Berlin, Mitte
             </p>
-            <p className="font-grotesk text-editorial-label tracking-widest font-bold text-brass uppercase pt-1">
+            <p className="font-grotesk text-editorial-label tracking-widest font-bold text-muted-foreground uppercase pt-1">
               VISITS BY CURATOR APPOINTMENT ONLY
             </p>
           </div>
 
           {/* Col 3: Copyright and printing statement (Span 4) */}
-          <div className="md:col-span-4 space-y-2 text-center md:text-right text-gray-500">
+          <div className="md:col-span-4 space-y-2 md:text-right text-gray-500">
             <p className="font-sans text-editorial-caption font-light">
               All exposures registered with the National Photographic Registry. Hand-printed in Munich, Germany.
             </p>
@@ -226,5 +218,6 @@ export default function App() {
       </footer>
 
     </div>
+    </MotionConfig>
   );
 }

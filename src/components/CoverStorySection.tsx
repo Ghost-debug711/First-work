@@ -1,29 +1,28 @@
 import React from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Bookmark } from 'lucide-react';
+import { Button } from './ui/button';
+import { ArrowRight } from 'lucide-react';
 
 interface CoverStorySectionProps {
-  onNavigateToArchive: () => void;
   storyHref: string;
 }
 
-export default function CoverStorySection({ onNavigateToArchive, storyHref }: CoverStorySectionProps) {
+export default function CoverStorySection({ storyHref }: CoverStorySectionProps) {
   return (
-    <section id="cover-story-section" className="bg-paper text-ink pb-24 md:pb-36 border-b border-linen">
-      <div className="max-w-[1320px] mx-auto px-6 md:px-20">
+    <section id="cover-story-section" className="bg-paper text-ink pb-14 lg:pb-20 border-b border-linen">
+      <div className="editorial-container">
         
         {/* SECTION 1: HEADER & TITLE */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-24 md:pt-36 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-end gap-5 pt-14 pb-8 lg:gap-8 lg:pt-20">
           
           {/* Cover Story Label */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase block">
               COVER STORY
             </span>
           </div>
 
           {/* Main Title */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <h2 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
               <a className="hover:underline underline-offset-4" href={storyHref}>
                 The Afternoon She Became a Doctor.
@@ -45,7 +44,7 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
         </div>
 
         {/* SECTION 2: THE HERO HORIZONTAL IMAGE */}
-        <div className="w-full aspect-[16/10] md:aspect-[16/7] overflow-hidden bg-linen border border-linen relative group mb-16">
+        <div className="w-full aspect-[3/2] md:aspect-[16/8] overflow-hidden bg-linen border border-linen relative group mb-16">
           <img
             src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=2000&q=85"
             srcSet="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=1200&q=80 1200w, https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=2000&q=85 2000w"
@@ -65,7 +64,12 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
         </p>
 
         {/* SECTION 3: EDITORIAL BODY TEXT (STAGGERED BLOCK RIGHT) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12 lg:mb-20">
+          <div className="lg:col-span-4">
+            <Button asChild variant="editorial" size="editorial" className="w-full sm:w-fit">
+              <a href={storyHref}>Read the cover story <ArrowRight aria-hidden="true" /></a>
+            </Button>
+          </div>
           <div className="lg:col-start-7 lg:col-span-5 space-y-6 max-w-[60ch] font-sans text-editorial-body text-ink/85">
             <p>
               After every celebration, there is a quieter moment. The one most people miss. That's usually where the story begins.
@@ -77,7 +81,7 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
         </div>
 
         {/* SECTION 4: BOOK MOCKUP SPREAD ON GREY CANVAS */}
-        <div className="bg-[#5B5B5B]/10 border border-linen/30 py-16 md:py-24 px-4 md:px-12 flex justify-center items-center mb-24 relative overflow-hidden">
+        <div className="bg-[#5B5B5B]/10 border border-linen/30 py-16 md:py-24 px-4 md:px-12 flex justify-center items-center mb-14 lg:mb-24 relative overflow-hidden">
           <div className="absolute inset-0 bg-[#3A3A3A]/5 pointer-events-none" />
           
           {/* Realistic CSS Book Shadow & Layout */}
@@ -140,7 +144,7 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
         </div>
 
         {/* SECTION 5: DOUBLE COLUMN (LEFT: DETAIL PORTRAIT, RIGHT: LARGE QUOTE) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-14 lg:mb-24">
           
           {/* Detail: Hands & Certificate */}
           <div className="space-y-4">
@@ -173,7 +177,7 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
         </div>
 
         {/* SECTION 6: REFLECTION TWO - THE GOLDEN HOUR */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center mb-32 pt-12 border-t border-linen">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center mb-14 lg:mb-24 pt-12 border-t border-linen">
           
           {/* Left Column: Portrait standing on a balcony (Span 5) */}
           <div className="md:col-span-5">
@@ -218,14 +222,12 @@ export default function CoverStorySection({ onNavigateToArchive, storyHref }: Co
             They deserve to become heirlooms.
           </p>
 
-          <button
-            id="continue-to-archive-btn"
-            onClick={onNavigateToArchive}
-            className="group inline-flex items-center space-x-3 font-grotesk text-xs tracking-[0.2em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-2 focus:outline-hidden"
-          >
+          <Button asChild variant="editorial-outline" size="editorial">
+              <a id="continue-to-archive-btn" href="#/archive">
             <span>CONTINUE TO THE ARCHIVE</span>
             <ArrowRight size={14} className="transform group-hover:translate-x-1.5 transition-transform" />
-          </button>
+          </a>
+            </Button>
         </div>
 
       </div>

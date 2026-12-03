@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Button } from './ui/button';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowRight, Send, CheckCircle2, ChevronDown, Calendar, MapPin, User, Mail, FileText } from 'lucide-react';
 
@@ -39,11 +40,11 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
   };
 
   return (
-    <section id="experience-section" className="bg-paper text-ink min-h-screen py-32 px-6 md:px-20 border-b border-linen selection:bg-linen">
-      <div className="max-w-[1320px] mx-auto">
+    <section id="experience-section" className="editorial-page bg-paper text-ink border-b border-linen selection:bg-linen">
+      <div className="editorial-container">
         
         {/* HEADER OVERVIEW */}
-        <div className="text-center max-w-4xl mx-auto space-y-4 mb-24 md:mb-32">
+        <div className="max-w-4xl space-y-4 mb-10 lg:mb-16 border-b border-linen pb-7">
           <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase block">
             THE EXPERIENCE
           </span>
@@ -53,10 +54,10 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
         </div>
 
         {/* STEP-BY-STEP EDITORIAL TIMELINE */}
-        <div className="space-y-36 md:space-y-48">
+        <div className="space-y-12 lg:space-y-20">
           
           {/* STEP 1: YOU REACH OUT */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Text on left */}
             <div className="md:col-span-5 md:pr-12 space-y-4">
               <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
@@ -85,7 +86,7 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
           </div>
 
           {/* STEP 2: PREPARATION */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Image on left with vertical label */}
             <div className="md:col-span-7 flex items-stretch md:order-1 order-2">
               {/* Vertical Rotated Text Label */}
@@ -140,7 +141,7 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
           </div>
 
           {/* STEP 4: EDITING */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Text on left */}
             <div className="md:col-span-5 md:pr-12 space-y-4">
               <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
@@ -165,7 +166,7 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
           </div>
 
           {/* STEP 5: FRAMING */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-12 items-center">
             {/* Image on left with vertical label */}
             <div className="md:col-span-7 flex items-stretch md:order-1 order-2">
               {/* Vertical Rotated Text Label */}
@@ -218,7 +219,7 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
         </div>
 
         {/* BOTTOM CALL TO ACTION & INQUIRY FORM */}
-        <div className="mt-48 pt-24 border-t border-linen text-center space-y-12">
+        <div className="mt-14 pt-8 lg:mt-20 lg:pt-12 border-t border-linen text-center space-y-12">
           
           <div className="space-y-3">
             <h2 className="font-serif text-editorial-subtitle italic font-normal text-ink">
@@ -230,12 +231,12 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
           </div>
 
           {/* Booking Inquiry Form Frame */}
-          <div id="experience-contact-form" className="max-w-2xl mx-auto border border-linen p-8 md:p-12 bg-linen/10 text-left space-y-8">
+          <div id="experience-contact-form" className="max-w-3xl mx-auto border border-linen p-4 sm:p-6 lg:p-8 bg-ivory text-left space-y-6">
             
             <div className="space-y-2 border-b border-linen pb-4 text-center md:text-left">
               <h4 className="font-serif text-editorial-subtitle font-normal text-ink">Inquiry Dispatch</h4>
               <p className="font-sans text-editorial-caption text-gray-600 font-light">
-                Submit your project details to log your request on the physical register.
+                Use this form to save your project details in this browser.
               </p>
             </div>
 
@@ -246,33 +247,33 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
                 
                 {/* Name */}
                 <div className="space-y-1">
-                  <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
+                  <label htmlFor="experience-name" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
                     <User size={10} />
                     <span>YOUR FULL NAME *</span>
                   </label>
-                  <input
+                  <input id="experience-name"
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="E.G. CHRIS OKAFOR"
-                    className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden transition-colors"
+                    className="editorial-field font-sans text-editorial-body"
                   />
                 </div>
 
                 {/* Email */}
                 <div className="space-y-1">
-                  <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
+                  <label htmlFor="experience-email" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
                     <Mail size={10} />
                     <span>EMAIL CORRESPONDENCE *</span>
                   </label>
-                  <input
+                  <input id="experience-email"
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="E.G. CHRIS@STUDIO.COM"
-                    className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden transition-colors"
+                    className="editorial-field font-sans text-editorial-body"
                   />
                 </div>
 
@@ -283,15 +284,15 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
                 
                 {/* Type Dropdown */}
                 <div className="space-y-1 relative">
-                  <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
+                  <label htmlFor="experience-type" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
                     <FileText size={10} />
                     <span>CHRONICLE TYPE</span>
                   </label>
                   <div className="relative">
-                    <select
+                    <select id="experience-type"
                       value={type}
                       onChange={(e) => setType(e.target.value)}
-                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 pr-8 outline-hidden appearance-none cursor-pointer rounded-none"
+                      className="editorial-field font-sans text-editorial-body appearance-none cursor-pointer pr-9"
                     >
                       <option className="bg-paper text-ink" value="PORTRAIT STUDY">PORTRAIT STUDY</option>
                       <option className="bg-paper text-ink" value="ARCHITECTURAL MONOGRAPH">ARCHITECTURAL MONOGRAPH</option>
@@ -304,16 +305,16 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
 
                 {/* Preferred Location */}
                 <div className="space-y-1">
-                  <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
+                  <label htmlFor="experience-location" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
                     <MapPin size={10} />
                     <span>DESIRED GEOGRAPHY / CITY</span>
                   </label>
-                  <input
+                  <input id="experience-location"
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="E.G. LAGOS ISLAND / LONDON"
-                    className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden transition-colors"
+                    className="editorial-field font-sans text-editorial-body"
                   />
                 </div>
 
@@ -321,27 +322,26 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
 
               {/* Notes */}
               <div className="space-y-1">
-                <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
+                <label htmlFor="experience-notes" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase flex items-center space-x-1.5">
                   <Calendar size={10} />
                   <span>PRELIMINARY VISION / NOTES</span>
                 </label>
-                <textarea
+                <textarea id="experience-notes"
                   rows={4}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Tell us about the space, the people, or the textures you want to investigate..."
-                  className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden transition-colors resize-none"
+                  className="editorial-field font-sans text-editorial-body resize-none"
                 />
               </div>
 
               {/* Submit dispatch button */}
-              <button
+              <Button
                 type="submit"
-                className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-8 cursor-pointer hover:bg-brass hover:text-white transition-all duration-300 flex items-center justify-center space-x-3 mt-4"
-              >
+                variant="editorial" size="editorial" className="w-full sm:w-fit">
                 <Send size={12} />
                 <span>DISPATCH INQUIRY TO REGISTER</span>
-              </button>
+              </Button>
 
             </form>
 
@@ -352,15 +352,15 @@ export default function ExperienceSection({ onNavigateToContact }: { onNavigateT
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  className="bg-brass/10 border border-brass p-4 text-brass flex items-start space-x-3"
+                  role="status" className="bg-linen border border-linen p-4 text-ink flex items-start space-x-3"
                 >
                   <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
                   <div className="space-y-1">
                     <p className="font-grotesk text-editorial-label tracking-widest font-bold uppercase">
-                      INQUIRY LOGGED SUCCESSFULLY
+                      INQUIRY SAVED
                     </p>
                     <p className="font-sans text-editorial-caption text-ink/80 font-light">
-                      Your vision statement has been committed. The curator will review your dispatch and establish contact within 48 business hours.
+                      Your inquiry was saved in this browser.
                     </p>
                   </div>
                 </motion.div>

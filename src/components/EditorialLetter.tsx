@@ -5,11 +5,11 @@ export default function EditorialLetter() {
   return (
     <section
       id="editorial-letter"
-      className="bg-paper text-ink py-24 md:py-36 px-6 md:px-20 border-b border-linen"
+      className="bg-paper text-ink py-14 lg:py-24 border-b border-linen"
     >
-      <div className="max-w-[1320px] mx-auto">
+      <div className="editorial-container">
         {/* Large Centered Quote Spread */}
-        <div className="text-center max-w-4xl mx-auto mb-24 md:mb-36">
+        <div className="text-center max-w-4xl mx-auto mb-10 lg:mb-16">
           <motion.p
             id="editorial-quote"
             initial={{ opacity: 0, y: 30 }}
@@ -23,7 +23,7 @@ export default function EditorialLetter() {
         </div>
 
         {/* Two Column Layout (Golden Ratio Composition) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
           
           {/* Left Column: Vertical Photograph (Span 5) */}
           <motion.figure

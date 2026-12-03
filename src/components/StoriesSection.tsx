@@ -238,6 +238,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // Filter & Search Logic
+  const isFiltered = activeFilter !== 'ALL' || searchQuery.trim() !== '';
   const filteredStories = INTEGRATED_STORIES.filter((story) => {
     const matchesFilter = activeFilter === 'ALL' || story.category.toUpperCase() === activeFilter;
     const matchesSearch =
@@ -249,8 +250,8 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
   });
 
   return (
-    <section id="stories-section" className="bg-paper text-ink min-h-screen py-32 px-6 md:px-20 border-b border-linen selection:bg-linen">
-      <div className="max-w-[1320px] mx-auto">
+    <section id="stories-section" className="editorial-page bg-paper text-ink border-b border-linen selection:bg-linen">
+      <div className="editorial-container">
         <AnimatePresence mode="wait">
           {!selectedStory ? (
             <motion.div
@@ -259,7 +260,7 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.6 }}
-              className="space-y-16"
+              className="space-y-8 lg:space-y-12"
             >
               {/* SECTION HEADER & HERO INFO */}
               <div className="space-y-6 max-w-3xl">
@@ -275,48 +276,69 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
               </div>
 
               {/* FILTER & SEARCH ROW */}
-              <div className="border-b border-linen pb-4 flex flex-col md:flex-row md:items-center justify-between gap-6 pt-8">
+              <div className="grid gap-3 border-y border-linen bg-linen/35 p-3 lg:grid-cols-[minmax(0,1fr)_minmax(12rem,16rem)] lg:items-end">
                 {/* Filters */}
-                <div className="flex flex-wrap gap-x-6 gap-y-3">
+                <div role="group" aria-label="Story categories" className="flex flex-wrap gap-1">
                   {FILTER_CATEGORIES.map((cat) => (
-                    <button
+                    <Button
                       key={cat}
-                      id={`filter-${cat.toLowerCase()}`}
+                      id={'filter-' + cat.toLowerCase()}
+                      type="button"
+                      variant="editorial-quiet"
+                      size="editorial"
+                      aria-pressed={activeFilter === cat}
                       onClick={() => setActiveFilter(cat)}
-                      className={`font-grotesk text-editorial-label tracking-[0.15em] font-bold uppercase cursor-pointer py-1 border-b transition-all duration-300 ${
-                        activeFilter === cat
-                          ? 'border-ink text-ink font-semibold'
-                          : 'border-transparent text-gray-400 hover:text-ink'
-                      }`}
                     >
                       {cat}
-                    </button>
+                    </Button>
                   ))}
                 </div>
 
                 {/* Search Box on the Right */}
-                <div className="relative border-b border-linen/70 focus-within:border-ink pb-1 flex items-center w-full md:w-64 max-w-xs transition-colors">
+                <div className="relative grid gap-1">
+                  <label htmlFor="find-story-input" className="font-grotesk text-editorial-label font-semibold">Search stories</label>
                   <input
-                    type="text"
+                    type="search"
                     id="find-story-input"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Find a Story"
-                    className="bg-transparent font-sans text-editorial-body text-ink placeholder-gray-600 w-full focus:outline-hidden py-1 pr-6"
+                    className="editorial-field pr-9 font-sans text-editorial-body"
                   />
-                  <Search size={14} className="text-gray-400 absolute right-0" />
+                  <Search size={14} aria-hidden="true" className="pointer-events-none absolute right-3 bottom-4 text-muted-foreground" />
                 </div>
               </div>
 
               {/* ASYMMETRICAL EDITORIAL GALLERY GRID */}
+              {isFiltered && (
+                <p role="status" className="font-grotesk text-editorial-caption text-muted-foreground">
+                  {filteredStories.length} {filteredStories.length === 1 ? 'story' : 'stories'} found
+                </p>
+              )}
               {filteredStories.length === 0 ? (
-                <div className="text-center py-24 border border-dashed border-linen bg-linen/5">
-                  <p className="font-serif text-editorial-lede italic text-gray-400">
-                    No exposures found matching "{searchQuery}" in category {activeFilter}.
-                  </p>
+                <div className="flex flex-col items-start gap-4 border border-linen bg-ivory p-6">
+                  <p className="font-sans text-editorial-body">Try another search or choose a different category.</p>
+                  <Button type="button" variant="editorial-outline" size="editorial" onClick={() => {
+                    setActiveFilter('ALL');
+                    setSearchQuery('');
+                    document.getElementById('filter-all')?.focus();
+                  }}>
+                    Clear filters
+                  </Button>
+                </div>
+              ) : isFiltered ? (
+                <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredStories.map((item) => (
+                    <a key={item.slug} href={storyHref(item)} className="group flex flex-col gap-3 border-b border-linen pb-5">
+                      <img src={item.image} alt={item.photoCredit?.alt ?? item.title} loading="lazy"
+                        className="aspect-[4/3] w-full bg-linen object-cover" referrerPolicy="no-referrer" />
+                      <p className="font-grotesk text-editorial-label text-muted-foreground">Memory no. {item.number} · {item.location}</p>
+                      <h2 className="font-serif text-editorial-subtitle underline-offset-4 group-hover:underline">{item.title}</h2>
+                    </a>
+                  ))}
                 </div>
               ) : (
-                <div className="space-y-24">
+                <div className="space-y-12 lg:space-y-20">
                   {/* First Pair of Asymmetrical Cards (Item 1 & 2) */}
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-20 items-start">
                     
@@ -611,36 +633,17 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
               )}
 
               {/* BOTTOM CENTER CTA PANEL (READY TO DEFINE YOUR OWN LEGACY?) */}
-              <div className="text-center pt-24 pb-12 flex flex-col items-center space-y-8">
-                {/* 1px Vertical divider line */}
-                <div className="h-20 w-[1px] bg-linen-dark/30 bg-gray-300" />
-                
+              <div className="flex flex-col items-start gap-4 border-t border-linen pt-8">
                 <h3 className="font-serif text-editorial-subtitle font-normal tracking-tight text-ink">
                   Ready to define your own visual legacy?
                 </h3>
 
-                <button
-                  id="discover-experience-btn"
-                  onClick={() => {
-                    const expBtn = document.getElementById('nav-experience');
-                    if (expBtn) {
-                      expBtn.click();
-                    } else {
-                      const shopBtn = document.getElementById('nav-editions');
-                      if (shopBtn) {
-                        shopBtn.click();
-                      } else {
-                        // Fallback navigation
-                        const bookBtn = document.getElementById('nav-book');
-                        if (bookBtn) bookBtn.click();
-                      }
-                    }
-                  }}
-                  className="group inline-flex items-center space-x-3 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-2 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden"
-                >
+                <Button asChild variant="editorial-outline" size="editorial">
+              <a id="discover-experience-btn" href="#/experience">
                   <span>DISCOVER THE EXPERIENCE</span>
                   <ArrowRight size={14} className="transform group-hover:translate-x-1.5 transition-transform" />
-                </button>
+                </a>
+            </Button>
               </div>
 
             </motion.div>
@@ -651,16 +654,16 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
               animate={{ opacity: 1 }}
               className="space-y-8 md:space-y-12"
             >
+              <Button asChild variant="editorial-outline" size="editorial">
               <a
-                id="back-to-gallery-btn"
-                href="#/stories"
-                className="group inline-flex min-h-11 items-center gap-3 font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase hover:underline underline-offset-4"
+                id="back-to-gallery-btn" href="#/stories"
               >
                 <ArrowLeft size={14} aria-hidden="true" />
-                Return to portfolio
+                All stories
               </a>
+              </Button>
 
-              <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 items-start">
+              <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-12 items-start">
                 <header className="space-y-3 lg:col-start-8 lg:col-span-5 lg:row-start-1">
                   <p className="font-grotesk text-editorial-label tracking-[0.12em] font-bold text-gray-700 uppercase">
                     Memory no. {selectedStory.number} · {selectedStory.location}

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
+import { Button } from './ui/button';
 import { motion, AnimatePresence } from 'motion/react';
 import { MEMORIES_DATA } from '../data';
-import { Search, SlidersHorizontal, ArrowUpDown, ChevronDown, ChevronUp, FileCode2 } from 'lucide-react';
+import { Search, ArrowUpDown, ChevronDown, ChevronUp, FileCode2 } from 'lucide-react';
 
 export default function ArchiveSection() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -29,10 +30,10 @@ export default function ArchiveSection() {
     });
 
   return (
-    <section id="archive-section" className="bg-paper text-ink min-h-screen py-32 px-6 md:px-20 border-b border-linen">
-      <div className="max-w-[1320px] mx-auto">
+    <section id="archive-section" className="editorial-page bg-paper text-ink border-b border-linen">
+      <div className="editorial-container">
         {/* Header Block */}
-        <div className="border-b border-linen pb-8 mb-12">
+        <div className="border-b border-linen pb-6 mb-6 lg:mb-8">
           <p className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase mb-3">
             CATALOGUE RAISONNÉ
           </p>
@@ -44,59 +45,35 @@ export default function ArchiveSection() {
           </p>
         </div>
 
-        {/* Filter Controls Bar */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center mb-10 pb-6 border-b border-linen">
-          
-          {/* Search Input (Bottom-bordered) */}
-          <div className="md:col-span-5 relative">
-            <Search size={16} className="absolute left-0 bottom-2 text-gray-400" />
-            <input
-              id="archive-search-input"
-              type="text"
-              placeholder="Search the catalogue"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full bg-transparent border-b border-linen focus:border-ink font-grotesk text-editorial-body tracking-wider py-2 pl-7 uppercase outline-hidden transition-colors"
-            />
+        <div className="mb-6 grid gap-4 border border-linen bg-linen/35 p-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto] lg:items-end">
+          <div className="relative grid gap-1">
+            <label htmlFor="archive-search-input" className="font-grotesk text-editorial-label font-semibold">Search by title or location</label>
+            <input id="archive-search-input" type="search" placeholder="Search the catalogue" value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)} className="editorial-field pr-9 text-editorial-body" />
+            <Search size={16} aria-hidden="true" className="pointer-events-none absolute right-3 bottom-3.5 text-muted-foreground" />
           </div>
-
-          {/* Camera Filter Selection */}
-          <div className="md:col-span-4 flex items-center space-x-2">
-            <SlidersHorizontal size={14} className="text-gray-400" />
-            <span className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-bold">DEVICE:</span>
-            <select
-              id="camera-filter-select"
-              value={cameraFilter}
-              onChange={(e) => setCameraFilter(e.target.value)}
-              className="bg-transparent border-b border-linen focus:border-ink font-grotesk text-editorial-body tracking-wider py-1.5 uppercase outline-hidden transition-colors cursor-pointer w-full min-w-0"
-            >
-              {cameras.map((cam) => (
-                <option key={cam} value={cam} className="bg-paper text-ink">
-                  {cam === 'all' ? 'ALL SYSTEMS' : cam}
-                </option>
-              ))}
+          <div className="grid gap-1">
+            <label htmlFor="camera-filter-select" className="font-grotesk text-editorial-label font-semibold">Camera system</label>
+            <select id="camera-filter-select" value={cameraFilter} onChange={(e) => setCameraFilter(e.target.value)}
+              className="editorial-field text-editorial-body">
+              {cameras.map((cam) => <option key={cam} value={cam}>{cam === 'all' ? 'All systems' : cam}</option>)}
             </select>
           </div>
-
-          {/* Sort Toggles */}
-          <div className="md:col-span-3 flex justify-end">
-            <button
-              id="archive-sort-btn"
-              onClick={() => setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc')}
-              className="group flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest uppercase py-1.5 px-3 border border-linen hover:border-ink transition-colors cursor-pointer focus:outline-hidden"
-            >
-              <ArrowUpDown size={12} className="text-gray-400 group-hover:text-ink transition-colors" />
-              <span>YEAR: {sortOrder === 'desc' ? 'NEWEST FIRST' : 'OLDEST FIRST'}</span>
-            </button>
-          </div>
-
+          <Button id="archive-sort-btn" type="button" variant="editorial-outline" size="editorial"
+            onClick={() => setSortOrder(sortOrder === 'desc' ? 'asc' : 'desc')} className="justify-self-start">
+            <ArrowUpDown aria-hidden="true" />
+            {sortOrder === 'desc' ? 'Newest first' : 'Oldest first'}
+          </Button>
         </div>
+        <p role="status" className="mb-3 font-grotesk text-editorial-caption text-muted-foreground">
+          {processedMemories.length} {processedMemories.length === 1 ? 'plate' : 'plates'}
+        </p>
 
         {/* Index Table List (Zero-Elevation, Paper and Ink lines) */}
         <div id="archive-table" className="border border-linen bg-paper">
           
           {/* Table Header (Desktop Only) */}
-          <div className="hidden md:grid grid-cols-12 gap-4 bg-linen/30 border-b border-linen px-8 py-4 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-500 uppercase">
+          <div className="hidden md:grid grid-cols-12 gap-4 bg-linen/30 border-b border-linen px-6 py-4 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-gray-500 uppercase">
             <div className="col-span-2">PLATE NO.</div>
             <div className="col-span-3">TITLE / NOMENCLATURE</div>
             <div className="col-span-2">LOCATION</div>
@@ -112,52 +89,55 @@ export default function ArchiveSection() {
                 <div key={m.id} className="group">
                   
                   {/* Primary Row Grid */}
-                  <div
+                  <button
+                    type="button"
+                    aria-expanded={expandedId === m.id}
+                    aria-controls={expandedId === m.id ? "archive-details-" + m.id : undefined}
                     id={`archive-row-${m.number}`}
                     onClick={() => handleToggleRow(m.id)}
-                    className="grid grid-cols-2 md:grid-cols-12 gap-4 px-6 md:px-8 py-5 items-center cursor-pointer hover:bg-linen/15 transition-colors duration-300"
+                    className="grid w-full grid-cols-[1fr_auto] gap-x-4 gap-y-2 px-4 py-4 text-left focus-visible:-outline-offset-2 md:grid-cols-12 md:px-6 items-center cursor-pointer hover:bg-linen/15 transition-colors duration-300"
                   >
                     {/* Plate No */}
-                    <div className="col-span-1 md:col-span-2 flex items-center space-x-2">
+                    <span className="col-span-1 md:col-span-2 flex items-center space-x-2">
                       <span className="font-grotesk text-editorial-label font-bold text-brass">
                         #{m.number}
                       </span>
                       <span className="text-editorial-label font-grotesk text-gray-600 font-bold uppercase hidden md:inline">
                         / C_OBA
                       </span>
-                    </div>
+                    </span>
 
                     {/* Title */}
-                    <div className="col-span-1 md:col-span-3">
-                      <h4 className="font-serif text-editorial-lede font-normal text-ink group-hover:text-brass transition-colors">
+                    <span className="col-start-1 row-start-1 md:col-span-3 md:col-start-auto md:row-start-auto">
+                      <span className="font-serif text-editorial-lede font-normal text-ink group-hover:text-brass transition-colors">
                         {m.title}
-                      </h4>
-                    </div>
+                      </span>
+                    </span>
 
                     {/* Location */}
-                    <div className="col-span-1 md:col-span-2 font-sans text-editorial-caption font-light text-ink/80">
+                    <span className="col-span-1 md:col-span-2 font-sans text-editorial-caption font-light text-ink/80">
                       {m.location}
-                    </div>
+                    </span>
 
                     {/* Year */}
-                    <div className="col-span-1 md:col-span-1 font-grotesk text-editorial-label font-semibold text-gray-500">
+                    <span className="col-span-1 md:col-span-1 font-grotesk text-editorial-label font-semibold text-gray-500">
                       {m.year}
-                    </div>
+                    </span>
 
                     {/* Optics & System */}
-                    <div className="col-span-1 md:col-span-3 font-sans text-editorial-caption font-light text-ink/70">
+                    <span className="col-span-1 md:col-span-3 font-sans text-editorial-caption font-light text-ink/70">
                       <span className="font-semibold">{m.camera.split(' ')[0]}</span> • {m.filmStock || 'Digital'}
-                    </div>
+                    </span>
 
                     {/* Expand Trigger Icon */}
-                    <div className="col-span-1 md:col-span-1 flex justify-end">
+                    <span className="col-start-2 row-start-1 md:col-span-1 md:col-start-auto md:row-start-auto flex justify-end">
                       {expandedId === m.id ? (
-                        <ChevronUp size={16} className="text-brass" />
+                        <ChevronUp size={16} aria-hidden="true" className="text-brass" />
                       ) : (
-                        <ChevronDown size={16} className="text-gray-400 group-hover:text-ink transition-colors" />
+                        <ChevronDown size={16} aria-hidden="true" className="text-gray-600 group-hover:text-ink transition-colors" />
                       )}
-                    </div>
-                  </div>
+                    </span>
+                  </button>
 
                   {/* Expanded Technical Detail Box */}
                   <AnimatePresence>
@@ -167,9 +147,10 @@ export default function ArchiveSection() {
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.4 }}
+                        id={"archive-details-" + m.id}
                         className="overflow-hidden bg-linen/20"
                       >
-                        <div className="px-6 md:px-8 pb-8 pt-2 border-t border-linen grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        <div className="px-4 md:px-6 py-6 border-t border-linen grid grid-cols-1 lg:grid-cols-12 gap-8">
                           
                           {/* Miniature Crop */}
                           <div className="col-span-1 lg:col-span-3 aspect-[4/3] bg-linen overflow-hidden border border-linen">
@@ -195,7 +176,7 @@ export default function ArchiveSection() {
                           </div>
 
                           {/* Specifications Sheet */}
-                          <div className="col-span-1 lg:col-span-3 border-l border-linen lg:pl-6 space-y-3">
+                          <div className="col-span-1 lg:col-span-3 border-t border-linen pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6 space-y-3">
                             <h5 className="font-grotesk text-editorial-label tracking-widest text-gray-600 font-bold uppercase">
                               PLATE SPECS
                             </h5>
@@ -217,7 +198,7 @@ export default function ArchiveSection() {
               <div className="p-12 text-center">
                 <FileCode2 className="mx-auto text-linen mb-3" size={32} />
                 <p className="font-grotesk text-editorial-label tracking-wider text-gray-500 uppercase">
-                  No registered exposures found matching query.
+                  No plates match those filters.
                 </p>
               </div>
             )}

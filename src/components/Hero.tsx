@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -11,7 +10,7 @@ export default function Hero({ storyHref }: HeroProps) {
   return (
     <section
       id="cover-hero"
-      className="relative min-h-screen w-full bg-ink overflow-hidden flex flex-col justify-end pt-28"
+      className="relative flex min-h-[min(46rem,88svh)] w-full flex-col justify-end overflow-hidden bg-ink pt-32 md:min-h-[86svh]"
     >
       {/* Background Image with warm tones */}
       <div className="absolute inset-0 z-0">
@@ -21,7 +20,7 @@ export default function Hero({ storyHref }: HeroProps) {
           sizes="(max-width: 600px) 960px, 100vw"
           alt="A living room looking through tall glass doors onto a planted terrace"
           fetchPriority="high"
-          className="w-full h-full object-cover object-center filter brightness-[0.7] contrast-[1.05] saturate-[0.85]"
+          className="w-full h-full object-cover object-[58%_50%] md:object-center filter brightness-[0.7] contrast-[1.05] saturate-[0.85]"
           referrerPolicy="no-referrer"
         />
         {/* Soft linear gradient for editorial text readability */}
@@ -29,38 +28,38 @@ export default function Hero({ storyHref }: HeroProps) {
       </div>
 
       {/* Hero Content Overlay */}
-      <div className="relative z-20 max-w-[1320px] mx-auto w-full px-6 md:px-20 pb-16 md:pb-24 select-none">
+      <div className="editorial-container relative z-20 pb-9 md:pb-16">
         <div className="max-w-2xl">
           {/* Main Display Heading */}
-          <motion.h1
+          <h1
             id="hero-title"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
+
+
+
             className="font-serif text-editorial-display font-normal text-white tracking-tight"
           >
             Some Stories Stay.
-          </motion.h1>
+          </h1>
 
           {/* Subtitle */}
-          <motion.p
+          <p
             id="hero-subtitle"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
+
+
+
             className="font-sans text-editorial-lede text-gray-200 font-normal mt-5 md:mt-7 max-w-[42ch]"
           >
             Every photograph begins long before the shutter.
-          </motion.p>
+          </p>
         </div>
 
         {/* Bottom Metadata & Navigation */}
-        <div className="mt-16 md:mt-24 pt-8 border-t border-white/20 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-          <motion.div
+        <div className="mt-9 border-t pt-5 md:mt-14 md:pt-6 border-white/20 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div
             id="hero-metadata"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.6 }}
+
+
+
             className="font-grotesk text-editorial-label tracking-[0.15em] font-semibold text-gray-300 uppercase flex flex-wrap items-center gap-x-3 gap-y-1"
           >
             <span>MEMORY NO. 001</span>
@@ -70,19 +69,19 @@ export default function Hero({ storyHref }: HeroProps) {
             <span>NIGERIA</span>
             <span className="text-white/45">|</span>
             <span>2026</span>
-          </motion.div>
+          </div>
 
-          <Button asChild variant="cover" size="editorial" className="w-fit">
-            <motion.a
+          <Button asChild variant="cover" size="editorial" className="w-full sm:w-fit">
+            <a
               id="hero-cta-btn"
               href={storyHref}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.4 }}
+
+
+
             >
               Read the cover story
               <ArrowRight data-icon="inline-end" aria-hidden="true" />
-            </motion.a>
+            </a>
           </Button>
         </div>
       </div>

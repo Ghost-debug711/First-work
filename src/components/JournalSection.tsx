@@ -1,4 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
+import { Button } from './ui/button';
 import { motion, AnimatePresence } from 'motion/react';
 import { Clock, Send, Sparkles, X, PenTool, MessageSquare, Compass, ArrowRight } from 'lucide-react';
 
@@ -95,6 +97,7 @@ const INITIAL_GUESTBOOK: GuestbookMessage[] = [
 ];
 
 export default function JournalSection({ setActiveTab }: JournalSectionProps) {
+  const returnFocus = useRef<HTMLButtonElement>(null);
   const [selectedEssay, setSelectedEssay] = useState<Essay | null>(null);
   const [isRegisterOpen, setIsRegisterOpen] = useState(false);
   const [messages, setMessages] = useState<GuestbookMessage[]>([]);
@@ -157,13 +160,13 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
   };
 
   return (
-    <section id="journal-section" className="bg-paper text-ink min-h-screen py-24 md:py-32 px-6 md:px-20 border-b border-linen selection:bg-linen">
-      <div className="max-w-[1320px] mx-auto">
+    <section id="journal-section" className="editorial-page bg-paper text-ink border-b border-linen selection:bg-linen">
+      <div className="editorial-container">
         
         {/* =========================================================================
             PART 1: MAIN JOURNAL HEADER
             ========================================================================= */}
-        <div className="max-w-4xl space-y-4 mb-24 md:mb-32">
+        <div className="max-w-4xl space-y-4 border-b border-linen pb-7 mb-8 lg:mb-14">
           <span className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase block">
             CHAPTER 07: NOTES FROM BEHIND THE LENS
           </span>
@@ -175,7 +178,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
         {/* =========================================================================
             PART 2: ESSAY 01 (Two Column, rotated tag layout)
             ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center border-b border-linen pb-24 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start border-b border-linen pb-10 mb-10 lg:pb-16 lg:mb-16">
           
           {/* Left: Text Box (Span 5) */}
           <div className="lg:col-span-5 space-y-6">
@@ -191,14 +194,13 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
               {ESSAYS[0].excerpt}
             </p>
             <div className="pt-2">
-              <button
+              <Button
                 id="read-essay-1-btn"
-                onClick={() => setSelectedEssay(ESSAYS[0])}
-                className="group inline-flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
-              >
+                onClick={(event) => { returnFocus.current = event.currentTarget; setSelectedEssay(ESSAYS[0]); }}
+                variant="editorial-outline" size="editorial">
                 <span>READ OBSERVATION</span>
                 <span className="text-brass group-hover:translate-x-1 transition-transform">↳</span>
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -225,7 +227,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
         {/* =========================================================================
             PART 3: CENTERED MONOSPACE QUOTE
             ========================================================================= */}
-        <div className="py-24 md:py-32 text-center max-w-3xl mx-auto space-y-4">
+        <div className="py-10 lg:py-16 text-center max-w-3xl mx-auto space-y-4">
           <p className="font-serif text-editorial-subtitle font-light italic text-ink/80">
             "We never remember the entire day. Only moments."
           </p>
@@ -234,7 +236,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
         {/* =========================================================================
             PART 4: ESSAY 02 (Left Image, Right Text layout)
             ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center border-b border-linen pb-24 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start border-b border-linen pb-10 mb-10 lg:pb-16 lg:mb-16">
           
           {/* Left: Wide image of boat in lake (Span 7) */}
           <div className="lg:col-span-7">
@@ -262,14 +264,13 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
               {ESSAYS[1].excerpt}
             </p>
             <div className="pt-2">
-              <button
+              <Button
                 id="read-essay-2-btn"
-                onClick={() => setSelectedEssay(ESSAYS[1])}
-                className="group inline-flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
-              >
+                onClick={(event) => { returnFocus.current = event.currentTarget; setSelectedEssay(ESSAYS[1]); }}
+                variant="editorial-outline" size="editorial">
                 <span>CONTINUE READING</span>
                 <span className="text-brass group-hover:translate-x-1 transition-transform">↳</span>
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -278,7 +279,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
         {/* =========================================================================
             PART 5: FIELD NOTES: ABUJA (Bespoke Lined Paper Notebook layout)
             ========================================================================= */}
-        <div className="pb-24 border-b border-linen mb-24">
+        <div className="pb-10 border-b border-linen mb-10 lg:pb-16 lg:mb-16">
           <div 
             className="w-full border border-[#E6DFD3] bg-[#FAF8F5] p-8 md:p-14 shadow-xs relative grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14 overflow-hidden"
             style={{
@@ -354,7 +355,7 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
         {/* =========================================================================
             PART 6: ESSAY 03 (Classic layout)
             ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center border-b border-linen pb-24 mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start border-b border-linen pb-10 mb-10 lg:pb-16 lg:mb-16">
           
           {/* Left: Square layout table with old prints (Span 5) */}
           <div className="lg:col-span-5 flex justify-center">
@@ -382,14 +383,13 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
               {ESSAYS[2].excerpt}
             </p>
             <div className="pt-2">
-              <button
+              <Button
                 id="read-essay-3-btn"
-                onClick={() => setSelectedEssay(ESSAYS[2])}
-                className="group inline-flex items-center space-x-2 font-grotesk text-editorial-label tracking-widest font-bold text-ink hover:text-brass uppercase transition-colors border-b border-ink/30 hover:border-brass pb-1 focus:outline-hidden cursor-pointer"
-              >
+                onClick={(event) => { returnFocus.current = event.currentTarget; setSelectedEssay(ESSAYS[2]); }}
+                variant="editorial-outline" size="editorial">
                 <span>FULL ESSAY</span>
                 <span className="text-brass group-hover:translate-x-1 transition-transform">↳</span>
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -404,28 +404,26 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
               Every story begins with a conversation.
             </h2>
             
-            <button
+            <Button
               id="begin-yours-btn"
               onClick={handleBeginYoursClick}
-              className="group inline-flex items-center space-x-3 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-ink hover:text-brass transition-all duration-300 uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden mt-4"
-            >
+              variant="editorial" size="editorial">
               <span>BEGIN YOURS</span>
               <span className="text-brass group-hover:translate-x-1.5 transition-transform duration-300">➔</span>
-            </button>
+            </Button>
           </div>
           
           <div className="w-px h-16 bg-linen mx-auto" />
 
           {/* Elegant Interactive Guestbook Drawer Trigger */}
           <div className="pt-4">
-            <button
+            <Button
               id="open-guestbook-drawer-btn"
-              onClick={() => setIsRegisterOpen(true)}
-              className="group inline-flex items-center space-x-2.5 border border-linen hover:border-ink py-3 px-8 font-grotesk text-editorial-label tracking-widest font-bold uppercase transition-all duration-300 cursor-pointer focus:outline-hidden bg-linen/10"
-            >
+              onClick={(event) => { returnFocus.current = event.currentTarget; setIsRegisterOpen(true); }}
+              variant="editorial-outline" size="editorial">
               <MessageSquare size={13} className="text-gray-400 group-hover:text-brass transition-colors" />
               <span>SIGN VISITOR LOGBOOK ({messages.length})</span>
-            </button>
+            </Button>
             <p className="font-sans text-editorial-caption text-gray-600 italic mt-3">
               Join collectors and fellow travelers in signing the quiet studio log.
             </p>
@@ -437,212 +435,188 @@ export default function JournalSection({ setActiveTab }: JournalSectionProps) {
       {/* =========================================================================
           DYNAMIC FULL ESSAY MODAL OVERLAY
           ========================================================================= */}
-      <AnimatePresence>
-        {selectedEssay && (
-          <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 md:p-6 backdrop-blur-xs">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 15 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: 15 }}
-              transition={{ duration: 0.4 }}
-              className="bg-paper border border-linen w-full max-w-2xl max-h-[85vh] overflow-y-auto relative p-8 md:p-12 space-y-8"
-            >
-              {/* Close Button */}
-              <button
-                id="close-essay-modal-btn"
-                onClick={() => setSelectedEssay(null)}
-                className="absolute top-6 right-6 p-2 hover:text-brass text-gray-400 transition-colors cursor-pointer focus:outline-hidden"
-              >
-                <X size={18} />
-              </button>
+      <Dialog open={selectedEssay !== null} onOpenChange={(open) => { if (!open) setSelectedEssay(null); }}>
+        <DialogContent showCloseButton={false} className="block space-y-6 p-5 sm:max-w-2xl sm:p-9" onCloseAutoFocus={(event) => { event.preventDefault(); returnFocus.current?.focus(); }}>
+          {selectedEssay && <>
+          {/* Close Button */}
+          <DialogClose asChild>
+              <Button
+            id="close-essay-modal-btn" type="button" size="editorial-icon" variant="editorial-quiet" className="absolute top-2 right-2" aria-label="Close">
+                <X aria-hidden="true" />
+              </Button>
+            </DialogClose>
 
-              {/* Essay Metadata */}
-              <div className="space-y-2 border-b border-linen pb-6">
-                <span className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase block">
-                  {selectedEssay.label} — {selectedEssay.readingTime}
-                </span>
-                <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
-                  {selectedEssay.title}
-                </h3>
-              </div>
-
-              {/* Essay Body Text */}
-              <div className="space-y-6 font-sans text-editorial-body text-ink/80">
-                {selectedEssay.content.map((paragraph, index) => (
-                  <p key={index}>{paragraph}</p>
-                ))}
-              </div>
-
-              {/* Signature Line */}
-              <div className="pt-8 border-t border-linen flex justify-between items-baseline">
-                <span className="font-mono text-editorial-label tracking-widest text-gray-600 uppercase">
-                  {selectedEssay.location}
-                </span>
-                <span className="font-serif text-editorial-lede italic text-brass font-light lowercase">
-                  c_oba archive
-                </span>
-              </div>
-            </motion.div>
+          {/* Essay Metadata */}
+          <div className="space-y-2 border-b border-linen pb-6 pr-12">
+            <span className="font-grotesk text-editorial-label tracking-[0.15em] text-brass font-bold uppercase block">
+              {selectedEssay.label} — {selectedEssay.readingTime}
+            </span>
+            <DialogTitle className="font-serif text-editorial-subtitle font-normal text-ink">
+              {selectedEssay.title}
+            </DialogTitle>
           </div>
-        )}
-      </AnimatePresence>
+
+          {/* Essay Body Text */}
+          <div className="space-y-6 font-sans text-editorial-body text-ink/80">
+            {selectedEssay.content.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+
+          {/* Signature Line */}
+          <div className="pt-8 border-t border-linen flex justify-between items-baseline">
+            <span className="font-mono text-editorial-label tracking-widest text-gray-600 uppercase">
+              {selectedEssay.location}
+            </span>
+            <span className="font-serif text-editorial-lede italic text-brass font-light lowercase">
+              c_oba archive
+            </span>
+          </div>
+            </>}
+        <DialogDescription className="sr-only">Read the full journal entry.</DialogDescription>
+        </DialogContent>
+      </Dialog>
 
       {/* =========================================================================
           VISITOR REGISTER LOGBOOK SLIDE-OUT DRAWER
           ========================================================================= */}
-      <AnimatePresence>
-        {isRegisterOpen && (
-          <div className="fixed inset-0 bg-black/60 z-50 flex justify-end">
-            
-            {/* Backdrop Area to click and close */}
-            <div className="absolute inset-0 -z-10" onClick={() => setIsRegisterOpen(false)} />
+      <Dialog open={isRegisterOpen} onOpenChange={(open) => { if (!open) setIsRegisterOpen(false); }}>
+        <DialogContent placement="right" showCloseButton={false} className="overflow-hidden" onCloseAutoFocus={(event) => { event.preventDefault(); returnFocus.current?.focus(); }}>
 
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'tween', duration: 0.4 }}
-              className="bg-paper border-l border-linen w-full max-w-lg h-full flex flex-col justify-between overflow-hidden relative"
-            >
-              
-              {/* Drawer Header */}
-              <div className="p-8 border-b border-linen flex justify-between items-center bg-linen/10">
-                <div className="flex items-center space-x-3">
-                  <Compass size={18} className="text-brass" />
-                  <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
-                    Visitor Reflections
-                  </h3>
-                </div>
-                <button
-                  id="close-register-drawer-btn"
-                  onClick={() => setIsRegisterOpen(false)}
-                  className="p-2 hover:text-brass text-gray-400 transition-colors cursor-pointer focus:outline-hidden"
-                >
-                  <X size={18} />
-                </button>
-              </div>
-
-              {/* Drawer Content */}
-              <div className="flex-grow overflow-y-auto p-8 space-y-10">
-                
-                {/* Lined Form inputs */}
-                <form onSubmit={handleSubmitMessage} className="space-y-6 bg-linen/15 border border-linen p-6">
-                  <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase">
-                    SIGN THE REGISTER
-                  </h4>
-                  
-                  <div className="space-y-1">
-                    <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                      NAME / COCURATOR
-                    </label>
-                    <input
-                      id="log-name-input"
-                      type="text"
-                      required
-                      placeholder="E.G. HARPER CHEN"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                      CITY / BASE
-                    </label>
-                    <input
-                      id="log-city-input"
-                      type="text"
-                      placeholder="E.G. TOKYO, JAPAN"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden"
-                    />
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                      REFLECTIONS ON THE ARCHIVE
-                    </label>
-                    <textarea
-                      id="log-note-input"
-                      required
-                      rows={3}
-                      placeholder="YOUR THOUGHTS..."
-                      value={note}
-                      onChange={(e) => setNote(e.target.value)}
-                      className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-2 outline-hidden resize-none"
-                    />
-                  </div>
-
-                  <button
-                    id="log-submit-btn"
-                    type="submit"
-                    className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 cursor-pointer hover:bg-brass transition-all duration-300 flex items-center justify-center space-x-2"
-                  >
-                    <Send size={12} />
-                    <span>WRITE TO STUDIO LOG</span>
-                  </button>
-
-                  <AnimatePresence>
-                    {isSubmitted && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0 }}
-                        className="text-center font-grotesk text-editorial-label text-brass tracking-widest font-bold uppercase flex items-center justify-center space-x-2 pt-2"
-                      >
-                        <Sparkles size={11} />
-                        <span>REFLECTION LOGGED. THANK YOU.</span>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </form>
-
-                {/* Log messages scroll area */}
-                <div className="space-y-6">
-                  <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-600 uppercase border-b border-linen pb-3">
-                    COMMITTED ENTRIES ({messages.length})
-                  </h4>
-                  <div className="divide-y divide-linen/50">
-                    {messages.map((msg) => (
-                      <div key={msg.id} className="py-4 first:pt-0 last:pb-0 space-y-1.5 text-left">
-                        <div className="flex justify-between items-baseline">
-                          <span className="font-grotesk text-editorial-label tracking-wider font-bold text-ink uppercase">
-                            {msg.name}
-                          </span>
-                          <span className="font-grotesk text-editorial-label text-gray-600 font-bold uppercase">
-                            {msg.city}
-                          </span>
-                        </div>
-                        <p className="font-sans text-editorial-caption text-ink/80 italic font-light">
-                          "{msg.note}"
-                        </p>
-                        <span className="font-mono text-editorial-label text-gray-600 block pt-1">
-                          {new Date(msg.timestamp).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric'
-                          })}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-              </div>
-
-              {/* Drawer Footer */}
-              <div className="p-6 border-t border-linen bg-linen/10 text-center">
-                <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
-                  C_OBA ARCHIVAL LOG • VISITOR REGISTER
-                </p>
-              </div>
-
-            </motion.div>
+          {/* Drawer Header */}
+          <div className="p-4 sm:p-6 border-b border-linen flex justify-between items-center bg-linen/10">
+            <div className="flex items-center space-x-3">
+              <Compass size={18} className="text-brass" />
+              <DialogTitle className="font-serif text-editorial-subtitle font-normal text-ink">
+                Visitor Reflections
+              </DialogTitle>
+            </div>
+            <DialogClose asChild>
+              <Button
+              id="close-register-drawer-btn" type="button" size="editorial-icon" variant="editorial-quiet" aria-label="Close">
+                <X aria-hidden="true" />
+              </Button>
+            </DialogClose>
           </div>
-        )}
-      </AnimatePresence>
+
+          {/* Drawer Content */}
+          <div className="min-h-0 flex-grow overflow-y-auto p-4 sm:p-6 space-y-10">
+            
+            {/* Lined Form inputs */}
+            <form onSubmit={handleSubmitMessage} className="space-y-5 bg-linen/15 border border-linen p-4">
+              <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase">
+                SIGN THE REGISTER
+              </h4>
+              
+              <div className="space-y-1">
+                <label htmlFor="log-name-input" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                  NAME / COCURATOR
+                </label>
+                <input
+                  id="log-name-input"
+                  type="text"
+                  required
+                  placeholder="E.G. HARPER CHEN"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="editorial-field font-sans text-editorial-body"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="log-city-input" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                  CITY / BASE
+                </label>
+                <input
+                  id="log-city-input"
+                  type="text"
+                  placeholder="E.G. TOKYO, JAPAN"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className="editorial-field font-sans text-editorial-body"
+                />
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="log-note-input" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                  REFLECTIONS ON THE ARCHIVE
+                </label>
+                <textarea
+                  id="log-note-input"
+                  required
+                  rows={3}
+                  placeholder="YOUR THOUGHTS..."
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  className="editorial-field font-sans text-editorial-body resize-none"
+                />
+              </div>
+
+              <Button
+                id="log-submit-btn"
+                type="submit"
+                variant="editorial" size="editorial" className="w-full">
+                <Send size={12} />
+                <span>WRITE TO STUDIO LOG</span>
+              </Button>
+
+              <AnimatePresence>
+                {isSubmitted && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    className="text-center font-grotesk text-editorial-label text-brass tracking-widest font-bold uppercase flex items-center justify-center space-x-2 pt-2"
+                  >
+                    <Sparkles size={11} />
+                    <span>REFLECTION LOGGED. THANK YOU.</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </form>
+
+            {/* Log messages scroll area */}
+            <div className="space-y-6">
+              <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-600 uppercase border-b border-linen pb-3">
+                COMMITTED ENTRIES ({messages.length})
+              </h4>
+              <div className="divide-y divide-linen/50">
+                {messages.map((msg) => (
+                  <div key={msg.id} className="py-4 first:pt-0 last:pb-0 space-y-1.5 text-left">
+                    <div className="flex justify-between items-baseline">
+                      <span className="font-grotesk text-editorial-label tracking-wider font-bold text-ink uppercase">
+                        {msg.name}
+                      </span>
+                      <span className="font-grotesk text-editorial-label text-gray-600 font-bold uppercase">
+                        {msg.city}
+                      </span>
+                    </div>
+                    <p className="font-sans text-editorial-caption text-ink/80 italic font-light">
+                      "{msg.note}"
+                    </p>
+                    <span className="font-mono text-editorial-label text-gray-600 block pt-1">
+                      {new Date(msg.timestamp).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric'
+                      })}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
+          {/* Drawer Footer */}
+          <div className="p-6 border-t border-linen bg-linen/10 text-center">
+            <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
+              C_OBA ARCHIVAL LOG • VISITOR REGISTER
+            </p>
+          </div>
+          <DialogDescription className="sr-only">Read and add reflections in the visitor register.</DialogDescription>
+        </DialogContent>
+      </Dialog>
 
     </section>
   );

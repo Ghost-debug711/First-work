@@ -55,6 +55,38 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@utility editorial-container {
+  width: 100%;
+  max-width: 90rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.5rem, 5vw, 4.5rem);
+}
+
+@utility editorial-page {
+  min-height: 100svh;
+  padding-block: clamp(7rem, 10vw, 9rem) clamp(4.5rem, 8vw, 8rem);
+}
+
+@utility editorial-field {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: .625rem .75rem;
+  border: 1px solid var(--color-input);
+  border-radius: 0;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+
+  &::placeholder {
+    color: var(--color-muted-foreground);
+  }
 }
 
 /* Custom scrollbars that fit the paper-and-ink aesthetic */

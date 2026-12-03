@@ -9,6 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         cover: "rounded-none bg-background text-foreground hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-background",
+        editorial: "bg-primary text-primary-foreground hover:bg-primary/85",
+        "editorial-outline": "border-border bg-background text-foreground hover:border-foreground hover:bg-muted",
+        "editorial-quiet": "text-foreground hover:bg-muted aria-expanded:bg-muted aria-pressed:bg-muted aria-pressed:border-border",
         default: "bg-primary text-primary-foreground hover:bg-primary/80",
         outline:
           "border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
@@ -21,7 +24,8 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        editorial: "h-11 gap-3 px-4 font-grotesk text-xs font-bold uppercase tracking-[0.15em]",
+        editorial: "min-h-11 gap-2 rounded-none px-4 py-2 font-grotesk text-editorial-label font-bold uppercase tracking-[0.12em] whitespace-normal cursor-pointer",
+        "editorial-icon": "size-11 rounded-none cursor-pointer",
         default:
           "h-9 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
         xs: "h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",

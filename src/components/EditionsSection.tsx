@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useRef, useState } from 'react';
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from './ui/dialog';
+import { Button } from './ui/button';
 import { EDITIONS_DATA } from '../data';
 import { Edition } from '../types';
 import { ShoppingBag, X, Check, Truck, ShieldCheck, ArrowRight } from 'lucide-react';
@@ -12,6 +13,7 @@ interface CartItem {
 }
 
 export default function EditionsSection() {
+  const returnFocus = useRef<HTMLButtonElement>(null);
   const [selectedEdition, setSelectedEdition] = useState<Edition | null>(null);
   const [frame, setFrame] = useState('Unframed');
   const [size, setSize] = useState('Standard (400x500mm)');
@@ -88,18 +90,19 @@ export default function EditionsSection() {
   const scrollToCatalogue = () => {
     const element = document.getElementById('print-shop-catalogue');
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.focus({ preventScroll: true });
+      element.scrollIntoView();
     }
   };
 
   return (
-    <section id="editions-section" className="bg-paper text-ink min-h-screen py-24 md:py-32 px-6 md:px-20 border-b border-linen selection:bg-linen">
-      <div className="max-w-[1320px] mx-auto">
+    <section id="editions-section" className="editorial-page bg-paper text-ink border-b border-linen selection:bg-linen">
+      <div className="editorial-container">
         
         {/* =========================================================================
             PART 1: EDITORIAL SHOWCASE ("COLLECTED") 
             ========================================================================= */}
-        <div className="space-y-24 md:space-y-32">
+        <div className="space-y-12 lg:space-y-20">
           
           {/* Header Block & Title */}
           <div className="max-w-4xl space-y-4">
@@ -109,6 +112,9 @@ export default function EditionsSection() {
             <h1 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
               Some memories belong on your walls, not your phone.
             </h1>
+            <Button id="browse-editions-btn" type="button" variant="editorial" size="editorial" onClick={scrollToCatalogue}>
+              Browse fine-art editions <ArrowRight aria-hidden="true" />
+            </Button>
           </div>
 
           {/* Main Hero Visual: Framed portrait in living room environment */}
@@ -282,14 +288,13 @@ export default function EditionsSection() {
             {/* Elegant vertical separator */}
             <div className="w-px h-16 bg-linen mx-auto" />
 
-            <button
+            <Button
               id="preserve-story-scroll-btn"
               onClick={scrollToCatalogue}
-              className="group inline-flex items-center space-x-3 font-grotesk text-editorial-label tracking-[0.15em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden"
-            >
+              variant="editorial-outline" size="editorial">
               <span>PRESERVE YOUR STORY</span>
               <span className="text-brass group-hover:translate-y-1 transition-transform duration-300">↳</span>
-            </button>
+            </Button>
           </div>
 
         </div>
@@ -297,7 +302,7 @@ export default function EditionsSection() {
         {/* =========================================================================
             PART 2: ACQUISITION CATALOGUE & SHOPPING MECHANICS
             ========================================================================= */}
-        <div id="print-shop-catalogue" className="mt-48 pt-24 border-t border-linen space-y-16">
+        <div id="print-shop-catalogue" tabIndex={-1} className="mt-14 scroll-mt-24 border-t border-linen pt-8 space-y-8 lg:mt-20 lg:pt-12">
           
           {/* Section Catalogue Header */}
           <div className="border-b border-linen pb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
@@ -314,26 +319,25 @@ export default function EditionsSection() {
             </div>
 
             {/* Cart Button */}
-            <button
+            <Button
               id="view-cart-btn"
-              onClick={() => setIsCartOpen(true)}
-              className="group flex items-center space-x-3 border border-linen hover:border-ink py-2.5 px-6 font-grotesk text-editorial-label tracking-widest font-bold uppercase transition-colors duration-300 cursor-pointer focus:outline-hidden"
-            >
+              onClick={(event) => { returnFocus.current = event.currentTarget; setIsCartOpen(true); }}
+              variant="editorial-outline" size="editorial" className="self-start md:self-end">
               <ShoppingBag size={14} className="text-gray-500 group-hover:text-ink transition-colors" />
               <span>BAG ({cart.length})</span>
               {cart.length > 0 && (
                 <span className="w-2 h-2 bg-brass rounded-full animate-pulse" />
               )}
-            </button>
+            </Button>
           </div>
 
           {/* Product Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 lg:gap-8">
             {EDITIONS_DATA.map((edition) => (
               <div
                 key={edition.id}
                 id={`edition-card-${edition.id}`}
-                className="border border-linen p-6 bg-paper flex flex-col space-y-6 hover:border-ink transition-colors duration-500"
+                className="border border-linen p-4 lg:p-5 bg-ivory flex flex-col gap-4"
               >
                 {/* Product Image */}
                 <div className="aspect-[1/1] overflow-hidden bg-linen border border-linen relative select-none">
@@ -367,25 +371,24 @@ export default function EditionsSection() {
                 {/* Action Buttons */}
                 <div className="space-y-2 pt-4">
                   {edition.type === 'Print' ? (
-                    <button
+                    <Button
                       id={`configure-print-${edition.id}`}
-                      onClick={() => {
+                      onClick={(event) => {
+                        returnFocus.current = event.currentTarget;
                         setSelectedEdition(edition);
                         setFrame('Unframed');
                         setSize('Standard (400x500mm)');
                       }}
-                      className="w-full bg-transparent text-ink border border-linen hover:border-ink text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
-                    >
+                      variant="editorial-outline" size="editorial" className="w-full">
                       CONFIGURE SPECIFICATIONS
-                    </button>
+                    </Button>
                   ) : (
-                    <button
+                    <Button
                       id={`add-book-${edition.id}`}
-                      onClick={() => handleAddToCart(edition)}
-                      className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
-                    >
+                      onClick={(event) => { returnFocus.current = event.currentTarget; handleAddToCart(edition); }}
+                      variant="editorial" size="editorial" className="w-full">
                       ADD VOLUME TO BAG
-                    </button>
+                    </Button>
                   )}
                 </div>
               </div>
@@ -395,398 +398,376 @@ export default function EditionsSection() {
         </div>
 
         {/* Dynamic Configurator Overlay (Prints, zero rounded corners, 1px lines) */}
-        <AnimatePresence>
-          {selectedEdition && (
-            <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-6 backdrop-blur-xs">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-paper border border-linen w-full max-w-4xl max-h-[90vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 relative"
-              >
-                {/* Close Button */}
-                <button
-                  id="close-config-btn"
-                  onClick={() => setSelectedEdition(null)}
-                  className="absolute top-4 right-4 p-2 hover:text-brass text-gray-400 transition-colors z-10 cursor-pointer"
-                >
-                  <X size={18} />
-                </button>
+        <Dialog open={selectedEdition !== null} onOpenChange={(open) => { if (!open) setSelectedEdition(null); }}>
+          <DialogContent showCloseButton={false} className="grid-cols-1 gap-0 p-0 sm:max-w-4xl md:grid-cols-2" onCloseAutoFocus={(event) => { event.preventDefault(); if (!isCartOpen) returnFocus.current?.focus(); }}>
+            {selectedEdition && <>
+            {/* Close Button */}
+            <DialogClose asChild>
+              <Button
+              id="close-config-btn" type="button" size="editorial-icon" variant="editorial-quiet" className="absolute top-2 right-2 z-10" aria-label="Close">
+                <X aria-hidden="true" />
+              </Button>
+            </DialogClose>
 
-                {/* Left: Interactive Preview */}
-                <div className="p-8 border-b md:border-b-0 md:border-r border-linen flex flex-col justify-center items-center bg-linen/20 space-y-6">
-                  <div className={`aspect-square w-full max-w-[280px] bg-linen transition-all duration-500 relative flex items-center justify-center ${
-                    frame === 'Solid Oak Custom Frame' ? 'border-[14px] border-[#D8BC8E] shadow-xl' :
-                    frame === 'Solid Walnut Custom Frame' ? 'border-[14px] border-[#4A3B32] shadow-xl' :
-                    frame === 'Matte Black Aluminum Frame' ? 'border-[10px] border-[#1A1A1A] shadow-xl' : 'border border-linen'
-                  }`}>
-                    <img
-                      src={selectedEdition.image}
-                      alt="Preview"
-                      className="w-full h-full object-cover"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
-                  
-                  <div className="text-center">
-                    <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
-                      PREVIEW SCHEMATIC
-                    </p>
-                    <p className="font-sans text-editorial-caption text-gray-600 mt-1 italic">
-                      Frame selection adds 100% solid timber moulding and acid-free gallery mount.
-                    </p>
-                  </div>
-                </div>
+            {/* Left: Interactive Preview */}
+            <div className="p-5 sm:p-8 border-b md:border-b-0 md:border-r border-linen flex flex-col justify-center items-center bg-linen/20 space-y-6">
+              <div className={`aspect-square w-full max-w-[280px] bg-linen transition-all duration-500 relative flex items-center justify-center ${
+                frame === 'Solid Oak Custom Frame' ? 'border-[14px] border-[#D8BC8E] shadow-xl' :
+                frame === 'Solid Walnut Custom Frame' ? 'border-[14px] border-[#4A3B32] shadow-xl' :
+                frame === 'Matte Black Aluminum Frame' ? 'border-[10px] border-[#1A1A1A] shadow-xl' : 'border border-linen'
+              }`}>
+                <img
+                  src={selectedEdition.image}
+                  alt="Preview"
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              </div>
 
-                {/* Right: Custom Options selection */}
-                <div className="p-8 flex flex-col justify-between space-y-8">
-                  <div className="space-y-6">
-                    <div>
-                      <p className="font-grotesk text-editorial-label tracking-widest text-brass font-bold uppercase">
-                        FRAMING CONFIGURATOR
-                      </p>
-                      <h3 className="font-serif text-editorial-subtitle font-normal text-ink mt-1">
-                        {selectedEdition.title}
-                      </h3>
-                    </div>
-
-                    {/* Framing Timbers */}
-                    <div className="space-y-3">
-                      <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                        TIMBER MOULDING
-                      </label>
-                      <div className="grid grid-cols-1 gap-2">
-                        {Object.keys(framePrices).map((option) => (
-                          <button
-                            key={option}
-                            onClick={() => setFrame(option)}
-                            className={`flex justify-between items-center text-left py-2.5 px-4 border text-editorial-label font-grotesk tracking-wide cursor-pointer transition-colors ${
-                              frame === option
-                                ? 'border-ink bg-ink text-paper'
-                                : 'border-linen text-ink hover:border-ink bg-transparent'
-                            }`}
-                          >
-                            <span>{option.toUpperCase()}</span>
-                            <span className={frame === option ? 'text-brass' : 'text-gray-400'}>
-                              {framePrices[option] === 0 ? 'INCLUDED' : `+$${framePrices[option]}.00`}
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Dimensions & Sizing */}
-                    <div className="space-y-3">
-                      <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                        EXPOSURE SIZE
-                      </label>
-                      <div className="grid grid-cols-1 gap-2">
-                        {Object.keys(sizeModifiers).map((option) => (
-                          <button
-                            key={option}
-                            onClick={() => setSize(option)}
-                            className={`flex justify-between items-center text-left py-2.5 px-4 border text-editorial-label font-grotesk tracking-wide cursor-pointer transition-colors ${
-                              size === option
-                                ? 'border-ink bg-ink text-paper'
-                                : 'border-linen text-ink hover:border-ink bg-transparent'
-                            }`}
-                          >
-                            <span>{option.toUpperCase()}</span>
-                            <span className={size === option ? 'text-brass' : 'text-gray-400'}>
-                              {sizeModifiers[option] === 0 ? 'BASE SIZE' : `+$${sizeModifiers[option]}.00`}
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Summary & Bag Actions */}
-                  <div className="pt-6 border-t border-linen space-y-4">
-                    <div className="flex justify-between items-baseline">
-                      <span className="font-grotesk text-editorial-label tracking-wider text-gray-600 uppercase font-bold">TOTAL PRICE</span>
-                      <span className="font-serif text-editorial-subtitle font-light text-ink">
-                        USD ${calculateItemPrice(selectedEdition, frame, size)}.00
-                      </span>
-                    </div>
-
-                    <button
-                      id="confirm-config-btn"
-                      onClick={() => handleAddToCart(selectedEdition)}
-                      className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
-                    >
-                      COMMIT SPECIFICATIONS & ADD
-                    </button>
-                  </div>
-                </div>
-
-              </motion.div>
+              <div className="text-center">
+                <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
+                  PREVIEW SCHEMATIC
+                </p>
+                <p className="font-sans text-editorial-caption text-gray-600 mt-1 italic">
+                  Frame selection adds 100% solid timber moulding and acid-free gallery mount.
+                </p>
+              </div>
             </div>
-          )}
-        </AnimatePresence>
+
+            {/* Right: Custom Options selection */}
+            <div className="p-5 sm:p-8 flex flex-col justify-between space-y-8">
+              <div className="space-y-6">
+                <div>
+                  <p className="font-grotesk text-editorial-label tracking-widest text-brass font-bold uppercase">
+                    FRAMING CONFIGURATOR
+                  </p>
+                  <DialogTitle className="font-serif text-editorial-subtitle font-normal text-ink mt-1">
+                    {selectedEdition.title}
+                  </DialogTitle>
+                </div>
+
+                {/* Framing Timbers */}
+                <div className="space-y-3">
+                  <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                    TIMBER MOULDING
+                  </label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {Object.keys(framePrices).map((option) => (
+                      <button
+                        key={option}
+                        type="button" aria-pressed={frame === option}
+                            onClick={() => setFrame(option)}
+                        className={`flex justify-between items-center min-h-11 gap-2 text-left py-2.5 px-4 border text-editorial-label font-grotesk tracking-wide cursor-pointer transition-colors ${
+                          frame === option
+                            ? 'border-ink bg-ink text-paper'
+                            : 'border-linen text-ink hover:border-ink bg-transparent'
+                        }`}
+                      >
+                        <span>{option.toUpperCase()}</span>
+                        <span className={frame === option ? 'text-brass' : 'text-gray-400'}>
+                          {framePrices[option] === 0 ? 'INCLUDED' : `+$${framePrices[option]}.00`}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Dimensions & Sizing */}
+                <div className="space-y-3">
+                  <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                    EXPOSURE SIZE
+                  </label>
+                  <div className="grid grid-cols-1 gap-2">
+                    {Object.keys(sizeModifiers).map((option) => (
+                      <button
+                        key={option}
+                        type="button" aria-pressed={size === option}
+                            onClick={() => setSize(option)}
+                        className={`flex justify-between items-center min-h-11 gap-2 text-left py-2.5 px-4 border text-editorial-label font-grotesk tracking-wide cursor-pointer transition-colors ${
+                          size === option
+                            ? 'border-ink bg-ink text-paper'
+                            : 'border-linen text-ink hover:border-ink bg-transparent'
+                        }`}
+                      >
+                        <span>{option.toUpperCase()}</span>
+                        <span className={size === option ? 'text-brass' : 'text-gray-400'}>
+                          {sizeModifiers[option] === 0 ? 'BASE SIZE' : `+$${sizeModifiers[option]}.00`}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Summary & Bag Actions */}
+              <div className="pt-6 border-t border-linen space-y-4">
+                <div className="flex justify-between items-baseline">
+                  <span className="font-grotesk text-editorial-label tracking-wider text-gray-600 uppercase font-bold">TOTAL PRICE</span>
+                  <span className="font-serif text-editorial-subtitle font-light text-ink">
+                    USD ${calculateItemPrice(selectedEdition, frame, size)}.00
+                  </span>
+                </div>
+
+                <Button
+                  id="confirm-config-btn"
+                  onClick={() => handleAddToCart(selectedEdition)}
+                  variant="editorial" size="editorial" className="w-full">
+                  COMMIT SPECIFICATIONS & ADD
+                </Button>
+              </div>
+            </div>
+              </>}
+          <DialogDescription className="sr-only">Choose a frame and size for your print.</DialogDescription>
+          </DialogContent>
+        </Dialog>
 
         {/* Checkout Slide-out Drawer */}
-        <AnimatePresence>
-          {isCartOpen && (
-            <div className="fixed inset-0 bg-black/60 z-50 flex justify-end">
-              
-              {/* Back Drop Close */}
-              <div className="absolute inset-0 -z-10" onClick={() => setIsCartOpen(false)} />
+        <Dialog open={isCartOpen} onOpenChange={(open) => { if (!open) setIsCartOpen(false); }}>
+          <DialogContent placement="right" showCloseButton={false} className="overflow-hidden" onCloseAutoFocus={(event) => { event.preventDefault(); returnFocus.current?.focus(); }}>
 
-              <motion.div
-                initial={{ x: '100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '100%' }}
-                transition={{ type: 'tween', duration: 0.4 }}
-                className="bg-paper border-l border-linen w-full max-w-lg h-full flex flex-col justify-between overflow-hidden relative"
-              >
-                
-                {/* Drawer Header */}
-                <div className="p-8 border-b border-linen flex justify-between items-center bg-linen/10">
-                  <div className="flex items-center space-x-3">
-                    <ShoppingBag size={18} className="text-brass" />
-                    <h3 className="font-serif text-editorial-subtitle font-normal text-ink">
-                      Selected Acquisitions
-                    </h3>
-                  </div>
-                  <button
-                    id="close-cart-drawer-btn"
-                    onClick={() => setIsCartOpen(false)}
-                    className="p-2 hover:text-brass text-gray-400 transition-colors cursor-pointer"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
+            {/* Drawer Header */}
+            <div className="p-4 sm:p-6 border-b border-linen flex justify-between items-center bg-linen/10">
+              <div className="flex items-center space-x-3">
+                <ShoppingBag size={18} className="text-brass" />
+                <DialogTitle className="font-serif text-editorial-subtitle font-normal text-ink">
+                  Selected Acquisitions
+                </DialogTitle>
+              </div>
+              <DialogClose asChild>
+              <Button
+                id="close-cart-drawer-btn" type="button" size="editorial-icon" variant="editorial-quiet" aria-label="Close">
+                <X aria-hidden="true" />
+              </Button>
+            </DialogClose>
+            </div>
 
-                {/* Main Content Areas */}
-                <div className="flex-grow overflow-y-auto p-8 space-y-8">
-                  {checkoutStep === 'cart' && (
-                    <div className="space-y-6">
-                      {cart.length > 0 ? (
-                        <>
-                          <div className="divide-y divide-linen">
-                            {cart.map((item, index) => (
-                              <div key={index} className="py-4 first:pt-0 last:pb-0 flex space-x-4 items-start">
-                                <img
-                                  src={item.edition.image}
-                                  alt="Thumb"
-                                  className="w-16 h-16 object-cover border border-linen bg-linen"
-                                  referrerPolicy="no-referrer"
-                                />
-                                <div className="flex-grow space-y-1">
-                                  <h4 className="font-serif text-editorial-caption font-normal text-ink">{item.edition.title}</h4>
-                                  <p className="font-grotesk text-editorial-label text-gray-500 tracking-wider uppercase font-bold">
-                                    FRAME: {item.frameOption} • SIZE: {item.sizeOption}
-                                  </p>
-                                  <p className="font-grotesk text-editorial-label text-brass font-bold">USD ${item.price}.00</p>
-                                </div>
-                                <button
-                                  onClick={() => handleRemoveItem(index)}
-                                  className="text-gray-600 hover:text-ink text-editorial-label font-grotesk font-semibold uppercase tracking-widest cursor-pointer py-1"
-                                >
-                                  REMOVE
-                                </button>
-                              </div>
-                            ))}
+            {/* Main Content Areas */}
+            <div className="min-h-0 flex-grow overflow-y-auto p-4 sm:p-6 space-y-8">
+              {checkoutStep === 'cart' && (
+                <div className="space-y-6">
+                  {cart.length > 0 ? (
+                    <>
+                      <div className="divide-y divide-linen">
+                        {cart.map((item, index) => (
+                          <div key={index} className="py-4 first:pt-0 last:pb-0 flex space-x-4 items-start">
+                            <img
+                              src={item.edition.image}
+                              alt="Thumb"
+                              className="w-16 h-16 object-cover border border-linen bg-linen"
+                              referrerPolicy="no-referrer"
+                            />
+                            <div className="flex-grow space-y-1">
+                              <h4 className="font-serif text-editorial-caption font-normal text-ink">{item.edition.title}</h4>
+                              <p className="font-grotesk text-editorial-label text-gray-500 tracking-wider uppercase font-bold">
+                                FRAME: {item.frameOption} • SIZE: {item.sizeOption}
+                              </p>
+                              <p className="font-grotesk text-editorial-label text-brass font-bold">USD ${item.price}.00</p>
+                            </div>
+                            <button
+                              onClick={() => handleRemoveItem(index)}
+                              className="text-gray-600 hover:text-ink text-editorial-label font-grotesk font-semibold uppercase tracking-widest cursor-pointer py-1"
+                            >
+                              REMOVE
+                            </button>
                           </div>
-
-                          <div className="bg-linen/25 p-4 space-y-2 border border-linen">
-                            <div className="flex justify-between text-editorial-label font-grotesk font-bold uppercase text-gray-500">
-                              <span>SUBTOTAL</span>
-                              <span>USD ${cartTotal}.00</span>
-                            </div>
-                            <div className="flex justify-between text-editorial-label font-grotesk font-bold uppercase text-gray-500">
-                              <span>SHIPPING (EXPRESS COURIER)</span>
-                              <span className="text-brass">COMPLIMENTARY</span>
-                            </div>
-                            <hr className="border-linen my-2" />
-                            <div className="flex justify-between text-editorial-caption font-grotesk font-bold uppercase text-ink">
-                              <span>TOTAL</span>
-                              <span>USD ${cartTotal}.00</span>
-                            </div>
-                          </div>
-
-                          <button
-                            id="proceed-checkout-btn"
-                            onClick={() => setCheckoutStep('details')}
-                            className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
-                          >
-                            PROCEED TO SECURE CHECKOUT
-                          </button>
-                        </>
-                      ) : (
-                        <div className="text-center py-20">
-                          <ShoppingBag className="mx-auto text-linen mb-4" size={40} />
-                          <p className="font-grotesk text-editorial-label tracking-wider text-gray-500 uppercase">
-                            Your acquisition bag is empty.
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {checkoutStep === 'details' && (
-                    <form onSubmit={handlePlaceOrder} className="space-y-6">
-                      <div className="border-b border-linen pb-2">
-                        <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase">
-                          SHIPPING & DELIVERY DISPATCH
-                        </h4>
-                        <p className="font-sans text-editorial-caption text-gray-500 italic mt-0.5">
-                          All fine art prints are custom built to order and shipped in thick wooden crates.
-                        </p>
+                        ))}
                       </div>
 
-                      {/* Shipping Details */}
-                      <div className="space-y-4">
-                        <div className="space-y-1">
-                          <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                            FULL NAME
-                          </label>
-                          <input
-                            id="checkout-name"
-                            type="text"
-                            required
-                            placeholder="E.G. MARCUS VANCE"
-                            value={shippingName}
-                            onChange={(e) => setShippingName(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
-                          />
+                      <div className="bg-linen/25 p-4 space-y-2 border border-linen">
+                        <div className="flex justify-between text-editorial-label font-grotesk font-bold uppercase text-gray-500">
+                          <span>SUBTOTAL</span>
+                          <span>USD ${cartTotal}.00</span>
                         </div>
-
-                        <div className="space-y-1">
-                          <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                            EMAIL ADDRESS
-                          </label>
-                          <input
-                            id="checkout-email"
-                            type="email"
-                            required
-                            placeholder="E.G. MARCUS@GALLERYVANCE.COM"
-                            value={shippingEmail}
-                            onChange={(e) => setShippingEmail(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
-                          />
+                        <div className="flex justify-between text-editorial-label font-grotesk font-bold uppercase text-gray-500">
+                          <span>SHIPPING (EXPRESS COURIER)</span>
+                          <span className="text-brass">COMPLIMENTARY</span>
                         </div>
-
-                        <div className="space-y-1">
-                          <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                            DELIVERY ADDRESS
-                          </label>
-                          <input
-                            id="checkout-address"
-                            type="text"
-                            required
-                            placeholder="STREET AND HOUSE NUMBER"
-                            value={shippingAddress}
-                            onChange={(e) => setShippingAddress(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
-                          />
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="space-y-1">
-                            <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                              CITY
-                            </label>
-                            <input
-                              id="checkout-city"
-                              type="text"
-                              required
-                              placeholder="LONDON"
-                              value={shippingCity}
-                              onChange={(e) => setShippingCity(e.target.value)}
-                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
-                            />
-                          </div>
-                          <div className="space-y-1">
-                            <label className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
-                              ZIP CODE
-                            </label>
-                            <input
-                              id="checkout-zip"
-                              type="text"
-                              required
-                              placeholder="EC1A 1BB"
-                              value={shippingZip}
-                              onChange={(e) => setShippingZip(e.target.value)}
-                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-editorial-body py-1.5 outline-hidden"
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="border-t border-linen pt-4 space-y-3">
-                        <div className="flex items-center space-x-2 text-gray-500">
-                          <Truck size={14} className="text-brass" />
-                          <span className="font-grotesk text-editorial-label tracking-widest font-bold uppercase">FREE WHITE GLOVE SHIPPING</span>
-                        </div>
-                        <div className="flex items-center space-x-2 text-gray-500">
-                          <ShieldCheck size={14} className="text-brass" />
-                          <span className="font-grotesk text-editorial-label tracking-widest font-bold uppercase">100% TRANSIT GUARANTEE</span>
+                        <hr className="border-linen my-2" />
+                        <div className="flex justify-between text-editorial-caption font-grotesk font-bold uppercase text-ink">
+                          <span>TOTAL</span>
+                          <span>USD ${cartTotal}.00</span>
                         </div>
                       </div>
 
                       <button
-                        id="submit-checkout-btn"
-                        type="submit"
-                        className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer mt-4"
+                        id="proceed-checkout-btn"
+                        onClick={() => setCheckoutStep('details')}
+                        className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
                       >
-                        CONFIRM RESERVATION & PLACE ORDER
+                        PROCEED TO SECURE CHECKOUT
                       </button>
-                    </form>
-                  )}
-
-                  {checkoutStep === 'success' && (
-                    <div className="space-y-6 text-center py-12">
-                      <div className="w-16 h-16 bg-linen text-brass mx-auto flex items-center justify-center border border-linen">
-                        <Check size={28} />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <h4 className="font-serif text-editorial-subtitle font-normal text-ink">Acquisition Confirmed</h4>
-                        <p className="font-grotesk text-editorial-label text-brass font-bold uppercase tracking-widest">
-                          {receiptNumber}
-                        </p>
-                      </div>
-
-                      <p className="font-sans text-editorial-caption text-ink/75 font-light">
-                        Thank you for your trust, <strong className="font-semibold">{shippingName}</strong>. We have dispatched your specifications to our Munich laboratory. A courier coordinator will contact you at <strong className="font-semibold">{shippingEmail}</strong> shortly to discuss delivery crate dimensions.
+                    </>
+                  ) : (
+                    <div className="text-center py-20">
+                      <ShoppingBag className="mx-auto text-linen mb-4" size={40} />
+                      <p className="font-grotesk text-editorial-label tracking-wider text-gray-500 uppercase">
+                        Your acquisition bag is empty.
                       </p>
-
-                      <hr className="border-linen my-4" />
-
-                      <button
-                        id="complete-checkout-btn"
-                        onClick={() => {
-                          setIsCartOpen(false);
-                          setCheckoutStep('cart');
-                          setShippingName('');
-                          setShippingEmail('');
-                          setShippingAddress('');
-                          setShippingCity('');
-                          setShippingZip('');
-                        }}
-                        className="w-full bg-transparent text-ink border border-linen hover:border-ink text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
-                      >
-                        CLOSE SECURE DESPATCH
-                      </button>
                     </div>
                   )}
                 </div>
+              )}
 
-                {/* Drawer Footer */}
-                {checkoutStep !== 'success' && (
-                  <div className="p-6 border-t border-linen bg-linen/10 text-center">
-                    <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
-                      C_OBA ARCHIVAL SALES SECURE CHECKOUT
+              {checkoutStep === 'details' && (
+                <form onSubmit={handlePlaceOrder} className="space-y-6">
+                  <div className="border-b border-linen pb-2">
+                    <h4 className="font-grotesk text-editorial-label tracking-widest font-bold text-ink uppercase">
+                      SHIPPING & DELIVERY DISPATCH
+                    </h4>
+                    <p className="font-sans text-editorial-caption text-gray-500 italic mt-0.5">
+                      All fine art prints are custom built to order and shipped in thick wooden crates.
                     </p>
                   </div>
-                )}
 
-              </motion.div>
+                  {/* Shipping Details */}
+                  <div className="space-y-4">
+                    <div className="space-y-1">
+                      <label htmlFor="checkout-name" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                        FULL NAME
+                      </label>
+                      <input
+                        id="checkout-name"
+                        type="text"
+                        required
+                        placeholder="E.G. MARCUS VANCE"
+                        value={shippingName}
+                        onChange={(e) => setShippingName(e.target.value)}
+                        className="editorial-field font-sans text-editorial-body"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label htmlFor="checkout-email" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                        EMAIL ADDRESS
+                      </label>
+                      <input
+                        id="checkout-email"
+                        type="email"
+                        required
+                        placeholder="E.G. MARCUS@GALLERYVANCE.COM"
+                        value={shippingEmail}
+                        onChange={(e) => setShippingEmail(e.target.value)}
+                        className="editorial-field font-sans text-editorial-body"
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label htmlFor="checkout-address" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                        DELIVERY ADDRESS
+                      </label>
+                      <input
+                        id="checkout-address"
+                        type="text"
+                        required
+                        placeholder="STREET AND HOUSE NUMBER"
+                        value={shippingAddress}
+                        onChange={(e) => setShippingAddress(e.target.value)}
+                        className="editorial-field font-sans text-editorial-body"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-1">
+                        <label htmlFor="checkout-city" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                          CITY
+                        </label>
+                        <input
+                          id="checkout-city"
+                          type="text"
+                          required
+                          placeholder="LONDON"
+                          value={shippingCity}
+                          onChange={(e) => setShippingCity(e.target.value)}
+                          className="editorial-field font-sans text-editorial-body"
+                        />
+                      </div>
+                      <div className="space-y-1">
+                        <label htmlFor="checkout-zip" className="font-grotesk text-editorial-label tracking-widest font-bold text-gray-500 uppercase block">
+                          ZIP CODE
+                        </label>
+                        <input
+                          id="checkout-zip"
+                          type="text"
+                          required
+                          placeholder="EC1A 1BB"
+                          value={shippingZip}
+                          onChange={(e) => setShippingZip(e.target.value)}
+                          className="editorial-field font-sans text-editorial-body"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-linen pt-4 space-y-3">
+                    <div className="flex items-center space-x-2 text-gray-500">
+                      <Truck size={14} className="text-brass" />
+                      <span className="font-grotesk text-editorial-label tracking-widest font-bold uppercase">FREE WHITE GLOVE SHIPPING</span>
+                    </div>
+                    <div className="flex items-center space-x-2 text-gray-500">
+                      <ShieldCheck size={14} className="text-brass" />
+                      <span className="font-grotesk text-editorial-label tracking-widest font-bold uppercase">100% TRANSIT GUARANTEE</span>
+                    </div>
+                  </div>
+
+                  <button
+                    id="submit-checkout-btn"
+                    type="submit"
+                    className="w-full bg-ink text-paper text-editorial-label font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer mt-4"
+                  >
+                    CONFIRM RESERVATION & PLACE ORDER
+                  </button>
+                </form>
+              )}
+
+              {checkoutStep === 'success' && (
+                <div className="space-y-6 text-center py-12">
+                  <div className="w-16 h-16 bg-linen text-brass mx-auto flex items-center justify-center border border-linen">
+                    <Check size={28} />
+                  </div>
+
+                  <div className="space-y-2">
+                    <h4 className="font-serif text-editorial-subtitle font-normal text-ink">Acquisition Confirmed</h4>
+                    <p className="font-grotesk text-editorial-label text-brass font-bold uppercase tracking-widest">
+                      {receiptNumber}
+                    </p>
+                  </div>
+
+                  <p className="font-sans text-editorial-caption text-ink/75 font-light">
+                    Thank you for your trust, <strong className="font-semibold">{shippingName}</strong>. We have dispatched your specifications to our Munich laboratory. A courier coordinator will contact you at <strong className="font-semibold">{shippingEmail}</strong> shortly to discuss delivery crate dimensions.
+                  </p>
+
+                  <hr className="border-linen my-4" />
+
+                  <button
+                    id="complete-checkout-btn"
+                    onClick={() => {
+                      setIsCartOpen(false);
+                      setCheckoutStep('cart');
+                      setShippingName('');
+                      setShippingEmail('');
+                      setShippingAddress('');
+                      setShippingCity('');
+                      setShippingZip('');
+                    }}
+                    className="w-full bg-transparent text-ink border border-linen hover:border-ink text-editorial-label font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
+                  >
+                    CLOSE SECURE DESPATCH
+                  </button>
+                </div>
+              )}
             </div>
-          )}
-        </AnimatePresence>
+
+            {/* Drawer Footer */}
+            {checkoutStep !== 'success' && (
+              <div className="p-6 border-t border-linen bg-linen/10 text-center">
+                <p className="font-grotesk text-editorial-label tracking-widest text-gray-500 uppercase font-semibold">
+                  C_OBA ARCHIVAL SALES SECURE CHECKOUT
+                </p>
+              </div>
+            )}
+            <DialogDescription className="sr-only">Review the editions in your bag.</DialogDescription>
+          </DialogContent>
+        </Dialog>
 
       </div>
     </section>
