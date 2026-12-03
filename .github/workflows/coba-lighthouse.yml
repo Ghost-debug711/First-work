@@ -1,0 +1,50 @@
+name: C_OBA Lighthouse
+on:
+  push:
+    branches:
+      - codex/coba-lighthouse-audit
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [desktop, mobile]
+        page: [homepage, cover-story]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Audit the production preview
+        env:
+          DEVICE: ${{ matrix.device }}
+          PAGE: ${{ matrix.page }}
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 --strictPort &
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then break; fi
+            sleep 1
+          done
+          url=http://127.0.0.1:4173/
+          if [[ "$PAGE" == cover-story ]]; then url="$url#/stories/the-afternoon-she-became-a-doctor"; fi
+          device_args=()
+          if [[ "$DEVICE" == desktop ]]; then device_args+=(--preset=desktop); fi
+          npx --yes lighthouse@13.7.0 "$url" "${device_args[@]}" --chrome-flags=--headless=new --output=json --output-path=./lighthouse.json --quiet
+          node --input-type=module -e '
+            import {readFileSync} from "node:fs";
+            const r = JSON.parse(readFileSync("lighthouse.json", "utf8"));
+            const scores = Object.fromEntries(Object.entries(r.categories).map(([id, item]) => [id, Math.round(item.score * 100)]));
+            console.log(JSON.stringify({scores, issues: Object.values(r.audits).filter(a => a.score !== null && a.score < 1).map(a => [a.id, a.title, a.displayValue, a.details?.items?.slice(0, 4)])}, null, 2));
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-${{ matrix.page }}-${{ matrix.device }}
+          path: lighthouse.json
+          retention-days: 7
