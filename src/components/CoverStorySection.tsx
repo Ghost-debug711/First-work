@@ -4,9 +4,10 @@ import { ArrowRight, Bookmark } from 'lucide-react';
 
 interface CoverStorySectionProps {
   onNavigateToArchive: () => void;
+  storyHref: string;
 }
 
-export default function CoverStorySection({ onNavigateToArchive }: CoverStorySectionProps) {
+export default function CoverStorySection({ onNavigateToArchive, storyHref }: CoverStorySectionProps) {
   return (
     <section id="cover-story-section" className="bg-paper text-ink pb-24 md:pb-36 border-b border-linen">
       <div className="max-w-[1320px] mx-auto px-6 md:px-20">
@@ -16,27 +17,27 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
           
           {/* Cover Story Label */}
           <div className="lg:col-span-3">
-            <span className="font-grotesk text-[10px] tracking-[0.25em] text-gray-500 font-bold uppercase block">
+            <span className="font-grotesk text-editorial-label tracking-[0.15em] text-gray-600 font-bold uppercase block">
               COVER STORY
             </span>
           </div>
 
           {/* Main Title */}
           <div className="lg:col-span-5">
-            <h2 className="font-serif text-4xl md:text-[56px] font-light leading-[1.1] tracking-tight text-ink">
-              The Afternoon <br className="hidden md:inline" />
-              She Became <br className="hidden md:inline" />
-              a Doctor.
+            <h2 className="font-serif text-editorial-title font-normal tracking-tight text-ink text-balance">
+              <a className="hover:underline underline-offset-4" href={storyHref}>
+                The Afternoon She Became a Doctor.
+              </a>
             </h2>
           </div>
 
           {/* Metadata Block & Sub-quote */}
           <div className="lg:col-span-4 flex flex-col justify-between space-y-6 lg:space-y-0 lg:pl-6">
             <div className="space-y-2">
-              <p className="font-grotesk text-[9px] tracking-[0.2em] text-brass font-bold uppercase">
+              <p className="font-grotesk text-editorial-label tracking-[0.12em] text-gray-700 font-bold uppercase">
                 MEMORY NO.002 | UNIVERSITY OF NIGERIA | 5202D | GOLDEN HOUR | APRIL 2026
               </p>
-              <p className="font-serif text-sm italic font-light text-gray-500 leading-relaxed">
+              <p className="font-serif text-editorial-caption italic text-gray-700">
                 "She arrived almost an hour early. Not because she wanted more photographs. Because she wasn't ready for the day to end."
               </p>
             </div>
@@ -47,7 +48,11 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
         <div className="w-full aspect-[16/10] md:aspect-[16/7] overflow-hidden bg-linen border border-linen relative group mb-16">
           <img
             src="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=2000&q=85"
-            alt="The Afternoon She Became a Doctor"
+            srcSet="https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=640&q=80 640w, https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=1200&q=80 1200w, https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=2000&q=85 2000w"
+            sizes="(min-width: 1320px) 1160px, (min-width: 768px) calc(100vw - 10rem), calc(100vw - 3rem)"
+            alt="Graduates in black robes throw their caps in the air"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover grayscale-5 group-hover:scale-[1.01] transition-transform duration-700"
             referrerPolicy="no-referrer"
           />
@@ -55,10 +60,13 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
             PLATE NO. 002
           </div>
         </div>
+        <p className="-mt-12 mb-12 font-grotesk text-editorial-label text-gray-600">
+          Illustrative photograph · <a className="underline underline-offset-2" href="https://unsplash.com/photos/hpRGrfOIybc">RUT MIIT / Unsplash</a>
+        </p>
 
         {/* SECTION 3: EDITORIAL BODY TEXT (STAGGERED BLOCK RIGHT) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-24">
-          <div className="lg:col-start-7 lg:col-span-5 space-y-6 font-sans text-sm md:text-[15px] text-ink/80 font-light leading-relaxed tracking-wide">
+          <div className="lg:col-start-7 lg:col-span-5 space-y-6 max-w-[60ch] font-sans text-editorial-body text-ink/85">
             <p>
               After every celebration, there is a quieter moment. The one most people miss. That's usually where the story begins.
             </p>
@@ -80,6 +88,8 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
                 <img
                   src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80"
                   alt="Graduation atmosphere"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover grayscale brightness-95"
                   referrerPolicy="no-referrer"
                 />
@@ -100,25 +110,28 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
             {/* Right Page (Fullbleed with typography overlay as seen in screenshot) */}
             <div className="w-1/2 h-full relative overflow-hidden flex flex-col justify-end">
               <img
-                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80"
-                alt="Cheering graduation celebration in Nigeria"
+                src="./photos/lagos-graduates-960.webp"
+                srcSet="./photos/lagos-graduates-480.webp 480w, ./photos/lagos-graduates-960.webp 960w"
+                sizes="(min-width: 1024px) 480px, 50vw"
+                alt="Graduates wearing caps and gowns at Lagos Business School"
                 className="absolute inset-0 w-full h-full object-cover filter brightness-[0.55] contrast-[1.05]"
-                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
               />
               {/* Subtle page gradient */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               
               {/* Book overlay typography */}
-              <div className="relative p-6 md:p-10 text-white space-y-2 z-20">
-                <h3 className="font-serif text-lg md:text-3xl font-light tracking-wide uppercase leading-tight">
-                  NIGERIA'S FUTURE: A DOCUMENTARY.
+              <div className="relative p-3 sm:p-6 md:p-10 text-white space-y-2 z-20">
+                <h3 className="font-serif text-sm sm:text-lg md:text-3xl font-light tracking-wide uppercase leading-tight">
+                  A graduation in Lagos
                 </h3>
-                <div className="flex justify-between items-center pt-2 border-t border-white/20">
+                <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:items-center pt-2 border-t border-white/20">
                   <p className="font-grotesk text-[8px] tracking-widest text-gray-300 font-bold uppercase">
-                    Photography by Adebayo
+                    <a className="underline underline-offset-2" href="https://unsplash.com/photos/sgQM3gsGD9s">Photo by Blessfield John</a>
                   </p>
                   <p className="font-grotesk text-[8px] tracking-widest text-gray-300 font-bold uppercase">
-                    September 2024
+                    Lagos Business School
                   </p>
                 </div>
               </div>
@@ -135,6 +148,8 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
               <img
                 src="https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=1000&q=80"
                 alt="Detail: Hands holding graduation certificate"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-101 transition-transform duration-700"
                 referrerPolicy="no-referrer"
               />
@@ -150,7 +165,7 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
           {/* Large Quote on Right */}
           <div className="md:pl-12 flex justify-center">
             <blockquote className="border-l border-brass pl-6 py-2 max-w-md">
-              <p className="font-serif text-2xl md:text-3xl italic font-light tracking-tight text-ink leading-relaxed">
+              <p className="font-serif text-editorial-subtitle italic tracking-tight text-ink">
                 “The moments we remember most are usually the quietest.”
               </p>
             </blockquote>
@@ -166,6 +181,8 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
               <img
                 src="https://images.unsplash.com/photo-1525253086316-d0c936c814f8?auto=format&fit=crop&w=1000&q=80"
                 alt="The Golden Hour reflection portrait"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover filter brightness-[0.95]"
                 referrerPolicy="no-referrer"
               />
@@ -180,10 +197,10 @@ export default function CoverStorySection({ onNavigateToArchive }: CoverStorySec
             <span className="font-grotesk text-[10px] tracking-[0.25em] text-gray-400 font-bold uppercase block">
               REFLECTION TWO
             </span>
-            <h3 className="font-serif text-3xl md:text-4xl font-light tracking-tight text-ink">
+            <h3 className="font-serif text-editorial-subtitle font-normal tracking-tight text-ink">
               The Golden Hour
             </h3>
-            <div className="space-y-4 font-sans text-sm md:text-base text-ink/80 font-light leading-relaxed tracking-wide">
+            <div className="space-y-4 max-w-[60ch] font-sans text-editorial-body text-ink/85">
               <p>
                 Years from now, the flowers will be gone. The applause forgotten. But this moment will still exist.
               </p>

@@ -6,11 +6,44 @@
   --font-sans: "Libre Franklin", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-grotesk: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
 
+  /* Editorial type scale, calculated with Utopia between 390px and 1440px. */
+  --text-editorial-display: clamp(2.875rem, 2.0857rem + 3.2381vw, 5rem);
+  --text-editorial-display--line-height: 1.06;
+  --text-editorial-title: clamp(2.25rem, 1.8321rem + 1.7143vw, 3.375rem);
+  --text-editorial-title--line-height: 1.12;
+  --text-editorial-subtitle: clamp(1.5625rem, 1.3071rem + 1.0476vw, 2.25rem);
+  --text-editorial-subtitle--line-height: 1.28;
+  --text-editorial-lede: clamp(1.125rem, 1.0321rem + 0.381vw, 1.375rem);
+  --text-editorial-lede--line-height: 1.55;
+  --text-editorial-body: clamp(1rem, 0.9536rem + 0.1905vw, 1.125rem);
+  --text-editorial-body--line-height: 1.7;
+  --text-editorial-caption: clamp(0.8125rem, 0.7661rem + 0.1905vw, 0.9375rem);
+  --text-editorial-caption--line-height: 1.5;
+  --text-editorial-label: clamp(0.6875rem, 0.6643rem + 0.0952vw, 0.75rem);
+  --text-editorial-label--line-height: 1.4;
+
   --color-ink: #111111;
   --color-paper: #F7F5F2;
   --color-linen: #EEE8DF;
   --color-brass: #B69A63;
   --color-ivory: #FDFBF7;
+}
+
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-popover: var(--color-paper);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-paper);
+  --color-secondary: var(--color-linen);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-linen);
+  --color-muted-foreground: #5D554A;
+  --color-border: #9F9384;
+  --color-input: #9F9384;
+  --color-ring: var(--color-ink);
+  --color-destructive: #A32931;
 }
 
 /* Base resets or utility styles */

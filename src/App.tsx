@@ -4,7 +4,7 @@ import Header from './components/Header';
 import Hero from './components/Hero';
 import EditorialLetter from './components/EditorialLetter';
 import CoverStorySection from './components/CoverStorySection';
-import StoriesSection from './components/StoriesSection';
+import StoriesSection, { featuredStoryHref, findStory } from './components/StoriesSection';
 import ArchiveSection from './components/ArchiveSection';
 import JournalSection from './components/JournalSection';
 import ExperienceSection from './components/ExperienceSection';
@@ -12,13 +12,32 @@ import EditionsSection from './components/EditionsSection';
 import BookSection from './components/BookSection';
 import { BookOpen, Sparkles, MapPin, Award, Shield, Notebook } from 'lucide-react';
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('home');
+const tabs = ['home', 'stories', 'archive', 'journal', 'experience', 'editions', 'book'];
 
-  // Automatically scroll to top when changing tabs
+function readRoute() {
+  return window.location.hash.startsWith('#/') ? window.location.hash.slice(2) : 'home';
+}
+
+export default function App() {
+  const [route, setRoute] = useState(readRoute);
+  const [tab, storySlug] = route.split('/');
+  const activeTab = tabs.includes(tab) ? tab : 'home';
+  const story = activeTab === 'stories' ? findStory(storySlug) : undefined;
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [activeTab]);
+    const onRouteChange = () => setRoute(readRoute());
+    window.addEventListener('hashchange', onRouteChange);
+    return () => window.removeEventListener('hashchange', onRouteChange);
+  }, []);
+
+  function setActiveTab(nextTab: string) {
+    window.location.hash = nextTab === 'home' ? '' : `/${nextTab}`;
+  }
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = story ? `${story.title} · C_OBA` : 'C_OBA · Photography Journal & Fine-Art Editions';
+  }, [route, story]);
 
   return (
     <div className="bg-paper text-ink min-h-screen flex flex-col font-sans selection:bg-linen selection:text-ink">
@@ -44,13 +63,13 @@ export default function App() {
               transition={{ duration: 0.6 }}
             >
               {/* Cover Hero Screen (Screenshot Part 1) */}
-              <Hero onBeginReading={() => setActiveTab('stories')} />
+              <Hero storyHref={featuredStoryHref} />
 
               {/* Centered Quote & Dear Reader Editorial Letter (Screenshot Part 2) */}
               <EditorialLetter />
 
               {/* Cover Story Section: "The Afternoon She Became a Doctor" (Screenshot Part 3) */}
-              <CoverStorySection onNavigateToArchive={() => setActiveTab('archive')} />
+              <CoverStorySection storyHref={featuredStoryHref} onNavigateToArchive={() => setActiveTab('archive')} />
 
               {/* Extra curated showcase for a cohesive premium experience */}
               <section id="curated-showcase" className="bg-linen/20 py-24 md:py-32 px-6 md:px-20 border-b border-linen">
@@ -96,7 +115,7 @@ export default function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <StoriesSection />
+              <StoriesSection selectedStory={story} />
             </motion.div>
           )}
 
