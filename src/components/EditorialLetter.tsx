@@ -26,7 +26,7 @@ export default function EditorialLetter() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
           
           {/* Left Column: Vertical Photograph (Span 5) */}
-          <motion.div
+          <motion.figure
             id="editorial-portrait-wrapper"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -36,24 +36,24 @@ export default function EditorialLetter() {
           >
             <div className="aspect-[3/4] overflow-hidden bg-linen border border-linen relative group">
               <img
-                src="https://images.unsplash.com/photo-1611042553975-08733608b2db?auto=format&fit=crop&w=1200&q=80"
-                alt="Portrait of artist looking at concrete galleries in Lagos"
+                src="./photos/lagos-buildings-960.webp"
+                srcSet="./photos/lagos-buildings-480.webp 480w, ./photos/lagos-buildings-960.webp 960w"
+                sizes="(min-width: 1024px) 480px, (min-width: 768px) calc(100vw - 10rem), calc(100vw - 3rem)"
+                alt="A low-angle view of concrete buildings in Victoria Island, Lagos"
                 className="w-full h-full object-cover grayscale-20 transition-transform duration-700 group-hover:scale-102"
-                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
               />
-              <span className="absolute top-4 right-4 bg-paper/90 text-ink font-grotesk text-[8px] tracking-widest font-semibold px-2 py-1 uppercase border border-linen select-none">
-                M.001
-              </span>
             </div>
             
             {/* Minimalist Caption beneath the Image */}
-            <p
+            <figcaption
               id="editorial-portrait-caption"
               className="font-grotesk text-[10px] tracking-[0.2em] text-gray-500 font-semibold uppercase mt-2"
             >
-              MEMORY NO.001 / LAGOS / NIGERIA / SINCE 2024
-            </p>
-          </motion.div>
+              Victoria Island, Lagos · <a className="underline underline-offset-2" href="https://unsplash.com/photos/ci8jAYZN-WU">Photo by ib daye</a>
+            </figcaption>
+          </motion.figure>
 
           {/* Right Column: Text & Editorial Letter (Span 7) */}
           <motion.div

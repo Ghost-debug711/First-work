@@ -3,10 +3,10 @@ import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
-  onBeginReading: () => void;
+  storyHref: string;
 }
 
-export default function Hero({ onBeginReading }: HeroProps) {
+export default function Hero({ storyHref }: HeroProps) {
   return (
     <section
       id="cover-hero"
@@ -16,7 +16,10 @@ export default function Hero({ onBeginReading }: HeroProps) {
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=1920&q=80"
-          alt="Some Stories Stay - Concrete window in Lagos Island, Nigeria"
+          srcSet="https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=960&q=80 960w, https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=1440&q=80 1440w, https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=1920&q=80 1920w"
+          sizes="(max-width: 600px) 960px, 100vw"
+          alt="A living room looking through tall glass doors onto a planted terrace"
+          fetchPriority="high"
           className="w-full h-full object-cover object-center filter brightness-[0.7] contrast-[1.05] saturate-[0.85]"
           referrerPolicy="no-referrer"
         />
@@ -68,20 +71,20 @@ export default function Hero({ onBeginReading }: HeroProps) {
             <span>2026</span>
           </motion.div>
 
-          <motion.button
+          <motion.a
             id="hero-cta-btn"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
-            onClick={onBeginReading}
-            className="group flex items-center space-x-3 font-grotesk text-xs md:text-sm tracking-[0.2em] font-bold text-white uppercase cursor-pointer hover:text-brass transition-colors duration-300 focus:outline-hidden"
+            href={storyHref}
+            className="group flex min-h-11 w-fit items-center space-x-3 font-grotesk text-xs md:text-sm tracking-[0.2em] font-bold text-white uppercase hover:text-brass transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4"
           >
-            <span>ISSUE NO. 01 | BEGIN READING</span>
+            <span>READ THE COVER STORY</span>
             <ArrowRight
               size={14}
               className="transform group-hover:translate-x-1.5 transition-transform duration-300 text-white group-hover:text-brass"
             />
-          </motion.button>
+          </motion.a>
         </div>
       </div>
     </section>

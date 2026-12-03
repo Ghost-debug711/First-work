@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ArrowRight, Camera, Film, Compass, Search, Bookmark } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, Bookmark } from 'lucide-react';
 
 interface Story {
   id: string;
+  slug: string;
   number: string;
   title: string;
   tagline: string;
@@ -20,11 +21,13 @@ interface Story {
   lens: string;
   filmStock: string;
   photographer: string;
+  photoCredit?: { name: string; url: string; alt: string };
 }
 
 const INTEGRATED_STORIES: Story[] = [
   {
     id: 'story-001',
+    slug: 'the-inhabited-space',
     number: '001',
     title: 'The Inhabited Space',
     tagline: 'ARCHITECTURAL SILENCE',
@@ -47,6 +50,7 @@ const INTEGRATED_STORIES: Story[] = [
   },
   {
     id: 'story-004',
+    slug: 'homecoming',
     number: '004',
     title: 'Homecoming',
     tagline: 'LAGOS',
@@ -69,6 +73,7 @@ const INTEGRATED_STORIES: Story[] = [
   },
   {
     id: 'story-012',
+    slug: 'the-gaze-of-the-elder',
     number: '012',
     title: 'The Gaze of the Elder',
     tagline: 'ABUJA',
@@ -92,6 +97,7 @@ const INTEGRATED_STORIES: Story[] = [
   },
   {
     id: 'story-009',
+    slug: 'shadow-and-structure',
     number: '009',
     title: 'Shadow & Structure',
     tagline: 'STUDIO EDITIONS',
@@ -115,6 +121,7 @@ const INTEGRATED_STORIES: Story[] = [
   },
   {
     id: 'story-002',
+    slug: 'the-afternoon-she-became-a-doctor',
     number: '002',
     title: 'The Afternoon She Became a Doctor',
     tagline: 'GRADUATIONS',
@@ -122,6 +129,11 @@ const INTEGRATED_STORIES: Story[] = [
     location: 'University of Nigeria',
     year: 2026,
     image: 'https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=1200&q=80',
+    photoCredit: {
+      name: 'RUT MIIT / Unsplash',
+      url: 'https://unsplash.com/photos/hpRGrfOIybc',
+      alt: 'Graduates in black robes throw their caps in the air',
+    },
     caption: 'She arrived almost an hour early. Not because she wanted more photographs. Because she wasn\'t ready for the day to end.',
     overlayLeft: 'THE AFTERNOON SHE BECAME A DOCTOR',
     overlayRight: '',
@@ -136,6 +148,7 @@ const INTEGRATED_STORIES: Story[] = [
   },
   {
     id: 'story-007',
+    slug: 'generations-of-grace',
     number: '007',
     title: 'Generations of Grace',
     tagline: 'FAMILIES',
@@ -157,6 +170,7 @@ const INTEGRATED_STORIES: Story[] = [
   },
   {
     id: 'story-008',
+    slug: 'quiet-embraces',
     number: '008',
     title: 'Quiet Embraces',
     tagline: 'LOVE',
@@ -178,6 +192,7 @@ const INTEGRATED_STORIES: Story[] = [
   },
   {
     id: 'story-010',
+    slug: 'brand-authenticity',
     number: '010',
     title: 'Brand Authenticity',
     tagline: 'BRANDS',
@@ -200,16 +215,25 @@ const INTEGRATED_STORIES: Story[] = [
 
 const FILTER_CATEGORIES = ['ALL', 'GRADUATIONS', 'FAMILIES', 'PORTRAITS', 'LOVE', 'BRANDS', 'EDITIONS'];
 
-export default function StoriesSection() {
-  const [selectedStory, setSelectedStory] = useState<Story | null>(null);
+export const featuredStoryHref = '#/stories/the-afternoon-she-became-a-doctor';
+
+export function findStory(slug?: string) {
+  return INTEGRATED_STORIES.find((story) => story.slug === slug);
+}
+
+function storyHref(story: Story) {
+  return `#/stories/${story.slug}`;
+}
+
+function focusStoryHeading(heading: HTMLHeadingElement | null) {
+  if (!heading) return;
+  window.scrollTo(0, 0);
+  heading.focus({ preventScroll: true });
+}
+
+export default function StoriesSection({ selectedStory }: { selectedStory?: Story }) {
   const [activeFilter, setActiveFilter] = useState<string>('ALL');
   const [searchQuery, setSearchQuery] = useState<string>('');
-
-  // Reset selected story and scroll to top on back
-  const handleReturn = () => {
-    setSelectedStory(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   // Filter & Search Logic
   const filteredStories = INTEGRATED_STORIES.filter((story) => {
@@ -296,13 +320,14 @@ export default function StoriesSection() {
                     
                     {/* Item 1: Wide Landscape (The Inhabited Space) */}
                     {filteredStories[0] && (
-                      <motion.div
+                      <motion.a
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
-                        className="md:col-span-7 flex flex-col space-y-4 group cursor-pointer"
-                        onClick={() => setSelectedStory(filteredStories[0])}
+                        className="md:col-span-7 flex flex-col space-y-4 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
+                        href={storyHref(filteredStories[0])}
+                        aria-label={`Read ${filteredStories[0].title}`}
                       >
                         {/* Image Container with custom absolute overlay */}
                         <div className="aspect-[16/10] overflow-hidden bg-linen border border-linen relative">
@@ -346,23 +371,24 @@ export default function StoriesSection() {
                           <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[0].title}
                           </h3>
-                          <button className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
-                          </button>
+                          </span>
                         </div>
-                      </motion.div>
+                      </motion.a>
                     )}
 
                     {/* Item 2: Vertical portrait styled card (Homecoming) */}
                     {filteredStories[1] && (
-                      <motion.div
+                      <motion.a
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.15 }}
-                        className="md:col-span-5 md:pt-16 flex flex-col space-y-4 group cursor-pointer"
-                        onClick={() => setSelectedStory(filteredStories[1])}
+                        className="md:col-span-5 md:pt-16 flex flex-col space-y-4 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
+                        href={storyHref(filteredStories[1])}
+                        aria-label={`Read ${filteredStories[1].title}`}
                       >
                         <div className="aspect-[3/4] overflow-hidden bg-linen border border-linen relative">
                           <img
@@ -387,12 +413,12 @@ export default function StoriesSection() {
                           <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[1].title}
                           </h3>
-                          <button className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
-                          </button>
+                          </span>
                         </div>
-                      </motion.div>
+                      </motion.a>
                     )}
 
                   </div>
@@ -414,13 +440,14 @@ export default function StoriesSection() {
                     
                     {/* Item 3: Square/Vertical Magazine Cover look (The Gaze of the Elder) */}
                     {filteredStories[2] && (
-                      <motion.div
+                      <motion.a
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8 }}
-                        className="md:col-span-5 flex flex-col space-y-4 group cursor-pointer"
-                        onClick={() => setSelectedStory(filteredStories[2])}
+                        className="md:col-span-5 flex flex-col space-y-4 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
+                        href={storyHref(filteredStories[2])}
+                        aria-label={`Read ${filteredStories[2].title}`}
                       >
                         <div className="aspect-[4/5] overflow-hidden bg-linen border border-linen relative">
                           <img
@@ -467,23 +494,24 @@ export default function StoriesSection() {
                           <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[2].title}
                           </h3>
-                          <button className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
-                          </button>
+                          </span>
                         </div>
-                      </motion.div>
+                      </motion.a>
                     )}
 
                     {/* Item 4: Wide horizontal with Overlay "LAGOS JOURNAL" (Shadow & Structure) */}
                     {filteredStories[3] && (
-                      <motion.div
+                      <motion.a
                         initial={{ opacity: 0, y: 40 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.8, delay: 0.15 }}
-                        className="md:col-span-7 md:pt-12 flex flex-col space-y-4 group cursor-pointer"
-                        onClick={() => setSelectedStory(filteredStories[3])}
+                        className="md:col-span-7 md:pt-12 flex flex-col space-y-4 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
+                        href={storyHref(filteredStories[3])}
+                        aria-label={`Read ${filteredStories[3].title}`}
                       >
                         <div className="aspect-[16/10] overflow-hidden bg-linen border border-linen relative">
                           <img
@@ -523,12 +551,12 @@ export default function StoriesSection() {
                           <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
                             {filteredStories[3].title}
                           </h3>
-                          <button className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                          <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                             <span>READ STORY</span>
                             <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
-                          </button>
+                          </span>
                         </div>
-                      </motion.div>
+                      </motion.a>
                     )}
 
                   </div>
@@ -537,14 +565,15 @@ export default function StoriesSection() {
                   {filteredStories.length > 4 && (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 pt-12">
                       {filteredStories.slice(4).map((story, idx) => (
-                        <motion.div
+                        <motion.a
                           key={story.id}
                           initial={{ opacity: 0, y: 30 }}
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
                           transition={{ duration: 0.8, delay: idx * 0.1 }}
-                          className="flex flex-col space-y-4 group cursor-pointer"
-                          onClick={() => setSelectedStory(story)}
+                          className="flex flex-col space-y-4 group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
+                          href={storyHref(story)}
+                          aria-label={`Read ${story.title}`}
                         >
                           <div className="aspect-[3/2] overflow-hidden bg-linen border border-linen relative">
                             <img
@@ -567,12 +596,12 @@ export default function StoriesSection() {
                             <h3 className="font-serif text-2xl font-light text-ink group-hover:text-brass transition-colors duration-300">
                               {story.title}
                             </h3>
-                            <button className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
+                            <span className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 hover:text-brass uppercase inline-flex items-center space-x-1 border-b border-linen pb-0.5 group-hover:border-brass transition-all mt-1">
                               <span>READ STORY</span>
                               <ArrowRight size={10} className="transform group-hover:translate-x-1 transition-transform" />
-                            </button>
+                            </span>
                           </div>
-                        </motion.div>
+                        </motion.a>
                       ))}
                     </div>
                   )}
@@ -614,124 +643,90 @@ export default function StoriesSection() {
 
             </motion.div>
           ) : (
-            /* IMMERSIVE DETAIL VIEW OF SELECTED STORY */
-            <motion.div
-              key="stories-gallery-detail"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -30 }}
-              transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
-              className="space-y-16"
+            <motion.article
+              key={selectedStory.slug}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-8 md:space-y-12"
             >
-              {/* Back button */}
-              <button
+              <a
                 id="back-to-gallery-btn"
-                onClick={handleReturn}
-                className="group flex items-center space-x-3 font-grotesk text-[10px] tracking-[0.2em] font-bold text-ink uppercase cursor-pointer hover:text-brass transition-colors"
+                href="#/stories"
+                className="group inline-flex min-h-11 items-center gap-3 font-grotesk text-xs tracking-widest font-bold text-ink uppercase hover:underline underline-offset-4"
               >
-                <ArrowLeft size={14} className="transform group-hover:-translate-x-1 transition-transform" />
-                <span>RETURN TO PORTFOLIO</span>
-              </button>
+                <ArrowLeft size={14} aria-hidden="true" />
+                Return to portfolio
+              </a>
 
-              {/* Grid Layout of Details */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
-                
-                {/* Left Column: Huge main artwork photo (Span 7) */}
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="aspect-[4/5] overflow-hidden bg-linen border border-linen relative">
+              <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-16 items-start">
+                <header className="space-y-3 lg:col-start-8 lg:col-span-5 lg:row-start-1">
+                  <p className="font-grotesk text-xs tracking-widest font-bold text-gray-700 uppercase">
+                    Memory no. {selectedStory.number} · {selectedStory.location}
+                  </p>
+                  <h1
+                    ref={focusStoryHeading}
+                    tabIndex={-1}
+                    className="font-serif text-4xl md:text-5xl font-light tracking-tight text-ink leading-tight focus:outline-none"
+                  >
+                    {selectedStory.title}
+                  </h1>
+                  <p className="font-grotesk text-xs tracking-wide text-gray-600 font-semibold">
+                    {selectedStory.photoCredit ? 'Story by' : 'Exposure registered by'} {selectedStory.photographer} · {selectedStory.year}
+                  </p>
+                </header>
+
+                <figure className="space-y-3 lg:col-start-1 lg:col-span-7 lg:row-start-1 lg:row-span-2">
+                  <div className={`overflow-hidden bg-linen border border-linen ${selectedStory.photoCredit ? 'aspect-[3/2]' : 'aspect-[4/5]'}`}>
                     <img
                       src={selectedStory.image}
-                      alt={selectedStory.title}
-                      className="w-full h-full object-cover filter brightness-[0.98]"
+                      srcSet={`${selectedStory.image.replace('w=1200', 'w=640')} 640w, ${selectedStory.image} 1200w`}
+                      sizes="(min-width: 1480px) 720px, (min-width: 1024px) 50vw, (min-width: 768px) calc(100vw - 10rem), calc(100vw - 3rem)"
+                      alt={selectedStory.photoCredit?.alt ?? selectedStory.title}
+                      className={`w-full h-full ${selectedStory.photoCredit ? 'object-contain' : 'object-cover'}`}
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute bottom-4 left-4 bg-paper/95 text-ink border border-linen p-4 max-w-sm select-none hidden md:block">
-                      <p className="font-serif text-xs italic font-light leading-relaxed">
-                        "{selectedStory.caption}"
+                  </div>
+                  <figcaption className="space-y-1 text-gray-700">
+                    <p className="font-serif text-sm italic leading-relaxed">“{selectedStory.caption}”</p>
+                    {selectedStory.photoCredit && (
+                      <p className="text-xs">
+                        Illustrative photograph · <a className="underline underline-offset-2" href={selectedStory.photoCredit.url}>{selectedStory.photoCredit.name}</a>
                       </p>
-                    </div>
+                    )}
+                  </figcaption>
+                  {!selectedStory.photoCredit && (
+                    <dl className="grid grid-cols-3 gap-3 border border-linen bg-paper/50 p-4 text-xs">
+                      <div><dt className="font-semibold text-gray-600">Camera</dt><dd>{selectedStory.camera}</dd></div>
+                      <div><dt className="font-semibold text-gray-600">Lens</dt><dd>{selectedStory.lens}</dd></div>
+                      <div><dt className="font-semibold text-gray-600">Medium</dt><dd>{selectedStory.filmStock}</dd></div>
+                    </dl>
+                  )}
+                </figure>
+
+                <div className="space-y-7 lg:col-start-8 lg:col-span-5 lg:row-start-2">
+                  <div className="space-y-5 font-sans text-base text-ink/85 leading-relaxed">
+                    {selectedStory.fullStory.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   </div>
-                  
-                  {/* Technical camera, optics, and medium details */}
-                  <div className="border border-linen p-6 bg-paper/50 grid grid-cols-3 gap-4">
-                    <div className="space-y-1">
-                      <div className="flex items-center space-x-1.5 text-gray-400">
-                        <Camera size={12} />
-                        <span className="font-grotesk text-[9px] tracking-widest uppercase font-bold">BODY</span>
-                      </div>
-                      <p className="font-sans text-xs font-medium text-ink">{selectedStory.camera}</p>
-                    </div>
-                    <div className="space-y-1">
-                      <div className="flex items-center space-x-1.5 text-gray-400">
-                        <Compass size={12} />
-                        <span className="font-grotesk text-[9px] tracking-widest uppercase font-bold">OPTICS</span>
-                      </div>
-                      <p className="font-sans text-xs font-medium text-ink">{selectedStory.lens}</p>
-                    </div>
-                    <div className="space-y-1">
-                      <div className="flex items-center space-x-1.5 text-gray-400">
-                        <Film size={12} />
-                        <span className="font-grotesk text-[9px] tracking-widest uppercase font-bold">MEDIUM</span>
-                      </div>
-                      <p className="font-sans text-xs font-medium text-ink">{selectedStory.filmStock}</p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Right Column: Literary Context & Narratives (Span 5) */}
-                <div className="lg:col-span-5 space-y-8 lg:sticky lg:top-32">
-                  <div className="space-y-3">
-                    <div className="flex items-center space-x-2">
-                      <span className="font-grotesk text-xs tracking-widest font-bold text-brass uppercase">
-                        MEMORY NO. {selectedStory.number}
-                      </span>
-                      <span className="h-1.5 w-1.5 bg-brass" />
-                      <span className="font-grotesk text-xs tracking-widest font-bold text-gray-400 uppercase">
-                        {selectedStory.location}
-                      </span>
-                    </div>
-
-                    <h1 className="font-serif text-4xl md:text-5xl font-light tracking-tight text-ink leading-tight">
-                      {selectedStory.title}
-                    </h1>
-
-                    <p className="font-grotesk text-[10px] tracking-widest text-gray-500 font-semibold uppercase pt-2">
-                      EXPOSURE REGISTERED BY {selectedStory.photographer} • {selectedStory.year}
+                  <div className="space-y-4 border border-linen bg-linen/25 p-6">
+                    <h2 className="font-grotesk text-xs tracking-widest font-bold text-ink uppercase">
+                      {selectedStory.photoCredit ? 'Fine-art editions' : 'Collect this exposure'}
+                    </h2>
+                    <p className="font-sans text-sm text-ink/75 leading-relaxed">
+                      {selectedStory.photoCredit
+                        ? 'Explore the C_OBA studio print catalogue.'
+                        : 'An archival museum-grade silver carbon pigment print of this photo is available as part of our premium print catalogue, hand-numbered and signed by C_OBA.'}
                     </p>
-                  </div>
-
-                  <hr className="border-linen" />
-
-                  {/* Backstory paragraphs */}
-                  <div className="space-y-6 font-sans text-sm md:text-base text-ink/85 font-light leading-relaxed tracking-wide">
-                    {selectedStory.fullStory.map((para, i) => (
-                      <p key={i}>{para}</p>
-                    ))}
-                  </div>
-
-                  {/* Purchase/Collect callout block */}
-                  <div className="border border-linen p-6 bg-linen/25 space-y-4">
-                    <p className="font-grotesk text-[10px] tracking-widest font-bold text-ink uppercase">
-                      COLLECT THIS EXPOSURE
-                    </p>
-                    <p className="font-sans text-xs text-ink/70 leading-relaxed">
-                      An archival museum-grade silver carbon pigment print of this photo is available as part of our premium print catalogue, hand-numbered and signed by C_OBA.
-                    </p>
-                    <button
+                    <a
                       id="collect-exposure-btn"
-                      onClick={() => {
-                        const storeBtn = document.getElementById('nav-editions');
-                        if (storeBtn) storeBtn.click();
-                      }}
-                      className="inline-block text-center bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 w-full cursor-pointer hover:bg-brass hover:text-paper transition-all duration-300"
+                      href="#/editions"
+                      className="block bg-ink text-paper text-center text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-4 hover:bg-ink/80 transition-colors"
                     >
-                      VIEW ARCHIVAL PRINT CATALOGUE
-                    </button>
+                      View archival print catalogue
+                    </a>
                   </div>
                 </div>
-
               </div>
-            </motion.div>
+            </motion.article>
           )}
         </AnimatePresence>
       </div>

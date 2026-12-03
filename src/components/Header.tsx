@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
 interface HeaderProps {
@@ -9,6 +9,22 @@ interface HeaderProps {
 
 export default function Header({ activeTab, setActiveTab, isCoverOverlay = false }: HeaderProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [pastCover, setPastCover] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const showCoverStyle = isCoverOverlay && !pastCover && !isOpen;
+
+  useEffect(() => {
+    if (!isCoverOverlay) return;
+
+    const updateCoverStyle = () => setPastCover(window.scrollY >= window.innerHeight - 80);
+    updateCoverStyle();
+    window.addEventListener('scroll', updateCoverStyle, { passive: true });
+    window.addEventListener('resize', updateCoverStyle);
+    return () => {
+      window.removeEventListener('scroll', updateCoverStyle);
+      window.removeEventListener('resize', updateCoverStyle);
+    };
+  }, [isCoverOverlay]);
 
   const navItems = [
     { label: 'STORIES', value: 'stories' },
@@ -26,8 +42,14 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
   return (
     <header
       id="main-header"
+      onKeyDown={(event) => {
+        if (isOpen && event.key === 'Escape') {
+          setIsOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
       className={`fixed top-0 left-0 w-full z-50 transition-colors duration-500 border-b ${
-        isCoverOverlay
+        showCoverStyle
           ? 'bg-transparent border-transparent text-white'
           : 'bg-paper/95 border-linen text-ink backdrop-blur-xs'
       }`}
@@ -37,13 +59,13 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
         <button
           id="brand-logo"
           onClick={() => handleNavClick('home')}
-          className="text-left group cursor-pointer focus:outline-hidden"
+          className="text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           <span className="font-serif text-2xl font-light tracking-wide block leading-none transition-colors duration-300 group-hover:text-brass">
             C_OBA
           </span>
           <span className={`font-grotesk text-[8px] tracking-[0.2em] font-semibold block uppercase mt-1 ${
-            isCoverOverlay ? 'text-gray-400' : 'text-gray-500'
+            showCoverStyle ? 'text-gray-300' : 'text-gray-600'
           }`}>
             Stories • Photographs • Editions
           </span>
@@ -56,10 +78,11 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
               key={item.value}
               id={`nav-${item.value}`}
               onClick={() => handleNavClick(item.value)}
-              className={`font-grotesk text-xs tracking-[0.15em] font-medium transition-all duration-300 relative py-1 cursor-pointer focus:outline-hidden ${
+              aria-current={activeTab === item.value ? 'page' : undefined}
+              className={`font-grotesk text-xs tracking-[0.15em] font-medium transition-all duration-300 relative py-1 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 ${
                 activeTab === item.value
-                  ? 'text-brass'
-                  : isCoverOverlay
+                  ? 'text-ink'
+                  : showCoverStyle
                   ? 'text-white/80 hover:text-white'
                   : 'text-ink/70 hover:text-ink'
               }`}
@@ -75,19 +98,23 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
         {/* Mobile Hamburger Menu */}
         <button
           id="mobile-menu-toggle"
+          ref={menuButton}
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 focus:outline-hidden cursor-pointer"
+          className="grid size-11 place-items-center md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer"
           aria-label="Toggle menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-nav-drawer"
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       {/* Mobile Drawer (Solid paper overlay, zero elevation, 1px boundary) */}
-      {isOpen && (
-        <div
+        <nav
           id="mobile-nav-drawer"
-          className="fixed inset-0 top-20 bg-paper z-40 flex flex-col px-6 py-12 space-y-8 animate-fade-in md:hidden border-t border-linen"
+          aria-label="Mobile navigation"
+          hidden={!isOpen}
+          className="fixed inset-0 top-20 bg-paper z-40 flex flex-col overflow-y-auto px-6 py-12 space-y-8 animate-fade-in md:hidden border-t border-linen"
         >
           <div className="flex flex-col space-y-6">
             {navItems.map((item) => (
@@ -95,8 +122,9 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
                 key={item.value}
                 id={`mobile-nav-${item.value}`}
                 onClick={() => handleNavClick(item.value)}
+                aria-current={activeTab === item.value ? 'page' : undefined}
                 className={`font-serif text-3xl font-light text-left transition-colors cursor-pointer ${
-                  activeTab === item.value ? 'text-brass' : 'text-ink'
+                  activeTab === item.value ? 'text-ink underline decoration-brass underline-offset-8' : 'text-ink'
                 }`}
               >
                 {item.label}
@@ -112,8 +140,7 @@ export default function Header({ activeTab, setActiveTab, isCoverOverlay = false
               Lagos Island • London • Berlin
             </p>
           </div>
-        </div>
-      )}
+        </nav>
     </header>
   );
 }
