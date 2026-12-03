@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
+import { Button } from './ui/button';
 
 interface HeroProps {
   storyHref: string;
@@ -71,20 +72,18 @@ export default function Hero({ storyHref }: HeroProps) {
             <span>2026</span>
           </motion.div>
 
-          <motion.a
-            id="hero-cta-btn"
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 1, delay: 0.8 }}
-            href={storyHref}
-            className="group flex min-h-11 w-fit items-center space-x-3 font-grotesk text-xs md:text-sm tracking-[0.2em] font-bold text-white uppercase hover:text-brass transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            <span>READ THE COVER STORY</span>
-            <ArrowRight
-              size={14}
-              className="transform group-hover:translate-x-1.5 transition-transform duration-300 text-white group-hover:text-brass"
-            />
-          </motion.a>
+          <Button asChild variant="cover" size="editorial" className="w-fit">
+            <motion.a
+              id="hero-cta-btn"
+              href={storyHref}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.4, delay: 0.4 }}
+            >
+              Read the cover story
+              <ArrowRight data-icon="inline-end" aria-hidden="true" />
+            </motion.a>
+          </Button>
         </div>
       </div>
     </section>

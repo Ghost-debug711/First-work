@@ -13,6 +13,23 @@
   --color-ivory: #FDFBF7;
 }
 
+@theme inline {
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-popover: var(--color-paper);
+  --color-popover-foreground: var(--color-ink);
+  --color-primary: var(--color-ink);
+  --color-primary-foreground: var(--color-paper);
+  --color-secondary: var(--color-linen);
+  --color-secondary-foreground: var(--color-ink);
+  --color-muted: var(--color-linen);
+  --color-muted-foreground: #5D554A;
+  --color-border: #9F9384;
+  --color-input: #9F9384;
+  --color-ring: var(--color-ink);
+  --color-destructive: #A32931;
+}
+
 /* Base resets or utility styles */
 @layer base {
   body {

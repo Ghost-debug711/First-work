@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowLeft, ArrowRight, Search, Bookmark } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Search, Bookmark, Maximize2 } from 'lucide-react';
+import { Button } from './ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 
 interface Story {
   id: string;
@@ -694,6 +696,35 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                       </p>
                     )}
                   </figcaption>
+                  {selectedStory.photoCredit && (
+                    <Dialog>
+                      <DialogTrigger asChild>
+                        <Button type="button" variant="outline" size="editorial">
+                          <Maximize2 data-icon="inline-start" aria-hidden="true" />
+                          View full image
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] gap-4 overflow-y-auto p-4 sm:max-w-5xl sm:p-6">
+                        <DialogHeader className="pr-11">
+                          <DialogTitle>{selectedStory.title}</DialogTitle>
+                          <DialogDescription>“{selectedStory.caption}”</DialogDescription>
+                        </DialogHeader>
+                        <figure className="flex flex-col gap-2">
+                          <img
+                            src={selectedStory.image}
+                            alt={selectedStory.photoCredit.alt}
+                            width={1200}
+                            height={800}
+                            className="mx-auto max-h-[66dvh] w-auto max-w-full object-contain"
+                            referrerPolicy="no-referrer"
+                          />
+                          <figcaption className="text-xs text-muted-foreground">
+                            Illustrative photograph · <a className="underline underline-offset-2" href={selectedStory.photoCredit.url}>{selectedStory.photoCredit.name}</a>
+                          </figcaption>
+                        </figure>
+                      </DialogContent>
+                    </Dialog>
+                  )}
                   {!selectedStory.photoCredit && (
                     <dl className="grid grid-cols-3 gap-3 border border-linen bg-paper/50 p-4 text-xs">
                       <div><dt className="font-semibold text-gray-600">Camera</dt><dd>{selectedStory.camera}</dd></div>
@@ -716,13 +747,9 @@ export default function StoriesSection({ selectedStory }: { selectedStory?: Stor
                         ? 'Explore the C_OBA studio print catalogue.'
                         : 'An archival museum-grade silver carbon pigment print of this photo is available as part of our premium print catalogue, hand-numbered and signed by C_OBA.'}
                     </p>
-                    <a
-                      id="collect-exposure-btn"
-                      href="#/editions"
-                      className="block bg-ink text-paper text-center text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-4 hover:bg-ink/80 transition-colors"
-                    >
-                      View archival print catalogue
-                    </a>
+                    <Button asChild size="editorial" className="w-full whitespace-normal text-center">
+                      <a id="collect-exposure-btn" href="#/editions">View archival print catalogue</a>
+                    </Button>
                   </div>
                 </div>
               </div>
