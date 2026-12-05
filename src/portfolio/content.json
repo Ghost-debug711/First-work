@@ -1,0 +1,104 @@
+{
+  "about": "C_OBA is a photography and visual storytelling studio rooted in Lagos. The work begins with attention to the people in the room, the light that falls across it, and the details that might otherwise slip away. Portraits, family chapters, milestones and creative collaborations are approached with the same intention: to preserve what a moment felt like.",
+  "services": [
+    {
+      "id": "portraits",
+      "title": "Portrait Sessions",
+      "category": "Portraits",
+      "description": "An unhurried session for individual portraits, creative profiles or personal milestones.",
+      "included": "Planning conversation, portrait session, and an edited digital selection.",
+      "from": null,
+      "currency": "NGN"
+    },
+    {
+      "id": "families",
+      "title": "Family Stories",
+      "category": "Families",
+      "description": "A session built around how your family spends time together.",
+      "included": "Planning conversation, family session, and an edited digital selection.",
+      "from": null,
+      "currency": "NGN"
+    },
+    {
+      "id": "graduations",
+      "title": "Graduation Portraits",
+      "category": "Graduations",
+      "description": "Portraits to mark the work, the people and the day.",
+      "included": "Solo and group portrait options, with time for the details that tell the story.",
+      "from": null,
+      "currency": "NGN"
+    },
+    {
+      "id": "couples",
+      "title": "Couples and Celebrations",
+      "category": "Couples",
+      "description": "Photographs of the big moments and the quieter ones in between.",
+      "included": "Coverage and deliverables scoped around your occasion.",
+      "from": null,
+      "currency": "NGN"
+    },
+    {
+      "id": "brands",
+      "title": "Brand and Creator Work",
+      "category": "Brands",
+      "description": "Stills and short-form visual stories for creative projects and campaigns.",
+      "included": "Creative brief, production scope and delivery agreed for each project.",
+      "from": null,
+      "currency": "NGN"
+    }
+  ],
+  "work": [
+    {
+      "id": "portrait-study",
+      "title": "A study in warm light",
+      "category": "Portraits",
+      "asset": "/images/cover.webp",
+      "alt": "Profile in warm window light",
+      "description": "An editorial reference for a quiet, natural-light portrait.",
+      "credit": "Editorial illustration",
+      "featured": true
+    },
+    {
+      "id": "family-study",
+      "title": "The people we come home to",
+      "category": "Families",
+      "asset": "https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=960&q=80",
+      "alt": "People standing together on a beach at sunset",
+      "description": "A visual reference for relaxed family sessions.",
+      "credit": "Reference photo · Unsplash",
+      "featured": true
+    },
+    {
+      "id": "graduation-study",
+      "title": "The end of one chapter",
+      "category": "Graduations",
+      "asset": "https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=960&q=80",
+      "alt": "Graduates in black gowns tossing their caps in front of a pale building",
+      "description": "A visual reference for milestone and graduation coverage.",
+      "credit": "Reference photo · Unsplash",
+      "featured": true
+    },
+    {
+      "id": "couples-study",
+      "title": "The space between us",
+      "category": "Couples",
+      "asset": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=960&q=80",
+      "alt": "Sunlit bouquet held close at a wedding",
+      "description": "A visual reference for couples and celebration photography.",
+      "credit": "Reference photo · Unsplash",
+      "featured": false
+    },
+    {
+      "id": "brand-study",
+      "title": "Objects with a story",
+      "category": "Brands",
+      "asset": "/images/brand-study.webp",
+      "alt": "Amber glass bottle, ceramic bowl, and brown linen on a walnut table",
+      "description": "A visual reference for lifestyle and brand commissions.",
+      "credit": "Editorial illustration",
+      "featured": false
+    }
+  ],
+  "videos": [],
+  "reviews": []
+}

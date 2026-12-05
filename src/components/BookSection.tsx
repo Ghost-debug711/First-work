@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Send, Sparkles, Calendar, MapPin, User, FileText, Heart } from 'lucide-react';
+import downloadText from '../downloadText';
 
 export default function BookSection() {
   // Form state
@@ -9,37 +8,28 @@ export default function BookSection() {
   const [date, setDate] = useState('');
   const [location, setLocation] = useState('');
   const [feeling, setFeeling] = useState('');
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [draftStatus, setDraftStatus] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !story) return;
+    if (!name.trim() || !story.trim()) {
+      setDraftStatus('Please enter your name and tell us a little about your story.');
+      return;
+    }
 
-    const bookingInquiry = {
-      id: `booking-${Date.now()}`,
-      name: name.trim(),
-      story: story.trim(),
-      date: date.trim(),
-      location: location.trim(),
-      feeling: feeling.trim(),
-      timestamp: new Date().toISOString()
-    };
-
-    // Store inquiry in localStorage
-    const saved = JSON.parse(localStorage.getItem('c_oba_bookings') || '[]');
-    saved.push(bookingInquiry);
-    localStorage.setItem('c_oba_bookings', JSON.stringify(saved));
-
-    setIsSubmitted(true);
-    // Reset form fields
-    setName('');
-    setStory('');
-    setDate('');
-    setLocation('');
-    setFeeling('');
-
-    // Auto-reset success message after 4 seconds
-    setTimeout(() => setIsSubmitted(false), 4000);
+    const details = [
+      ['Name', name],
+      ['Story', story],
+      ['Preferred date', date],
+      ['Location', location],
+      ['Feeling to preserve', feeling]
+    ].filter(([, value]) => value.trim());
+    downloadText('C_OBA-booking-enquiry.txt', [
+      'C_OBA Studio booking enquiry draft',
+      'This draft has not been sent.',
+      ...details.map(([label, value]) => label + ': ' + value.trim())
+    ].join('\n\n'));
+    setDraftStatus('Your draft is ready to save. To send your enquiry, email the studio.');
   };
 
   return (
@@ -137,7 +127,8 @@ export default function BookSection() {
             PART 4: THE BESPOKE RESERVATION FORM
             ========================================================================= */}
         <div className="max-w-4xl pt-12">
-          <form onSubmit={handleSubmit} className="space-y-12">
+          <form onSubmit={handleSubmit} aria-describedby="booking-draft-note" className="space-y-12">
+            <p id="booking-draft-note" className="font-sans text-sm leading-relaxed text-ink/75">Prepare a booking enquiry to download. The form does not send an email or reserve a date. Email your draft to the studio when you’re ready.</p>
             
             {/* Q1 */}
             <div className="space-y-3">
@@ -222,24 +213,12 @@ export default function BookSection() {
               <button
                 id="submit-booking-btn"
                 type="submit"
-                className="bg-ink text-paper text-xs font-grotesk tracking-[0.2em] uppercase font-bold py-4 px-10 hover:bg-brass transition-all duration-300 cursor-pointer focus:outline-none"
+                className="bg-ink text-paper text-xs font-grotesk tracking-[0.2em] uppercase font-bold py-4 px-10 hover:bg-brass transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
               >
-                BEGIN THE STORY
+                DOWNLOAD ENQUIRY DRAFT
               </button>
 
-              <AnimatePresence>
-                {isSubmitted && (
-                  <motion.div
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="font-grotesk text-[10px] text-brass tracking-widest font-bold uppercase flex items-center space-x-2"
-                  >
-                    <Sparkles size={12} className="animate-pulse" />
-                    <span>ENQUIRY RECEIVED. WE WILL WRITE TO YOU PERSONALLY.</span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <p role="status" className="font-sans text-sm text-ink/80">{draftStatus}</p>
             </div>
 
           </form>
@@ -250,7 +229,7 @@ export default function BookSection() {
             ========================================================================= */}
         <div className="mt-20 max-w-2xl pl-6 border-l border-brass/50 py-2 space-y-2">
           <p className="font-serif text-lg md:text-xl font-light italic text-ink/80 leading-relaxed">
-            I read every enquiry personally. This is the start of our collaboration.
+            Email the studio to share your enquiry and discuss availability.
           </p>
           <p className="font-sans text-xs tracking-widest text-brass font-bold uppercase">
             — C_OBA
@@ -285,9 +264,6 @@ export default function BookSection() {
                   DIRECT
                 </span>
                 <div className="space-y-1 font-sans text-sm text-ink/85 font-light">
-                  <a href="https://wa.me/something" target="_blank" rel="noreferrer" className="block hover:text-brass transition-colors">
-                    WhatsApp
-                  </a>
                   <a href="mailto:studio@coba.com" className="block hover:text-brass transition-colors">
                     studio@coba.com
                   </a>

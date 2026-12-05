@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
@@ -7,6 +7,7 @@ interface HeroProps {
 }
 
 export default function Hero({ onBeginReading }: HeroProps) {
+  const reduceMotion = useReducedMotion();
   return (
     <section
       id="cover-hero"
@@ -16,7 +17,7 @@ export default function Hero({ onBeginReading }: HeroProps) {
       <div className="absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1503174971373-b1f69850bded?auto=format&fit=crop&w=1920&q=80"
-          alt="Some Stories Stay - Concrete window in Lagos Island, Nigeria"
+          alt="A sunlit living room opening onto a planted terrace"
           className="w-full h-full object-cover object-center filter brightness-[0.7] contrast-[1.05] saturate-[0.85]"
           referrerPolicy="no-referrer"
         />
@@ -30,7 +31,7 @@ export default function Hero({ onBeginReading }: HeroProps) {
           {/* Main Display Heading */}
           <motion.h1
             id="hero-title"
-            initial={{ opacity: 0, y: 30 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
             className="font-serif text-5xl md:text-[80px] font-light text-white tracking-tight leading-[1.1] md:leading-[90px]"
@@ -41,7 +42,7 @@ export default function Hero({ onBeginReading }: HeroProps) {
           {/* Subtitle */}
           <motion.p
             id="hero-subtitle"
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, delay: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
             className="font-sans text-base md:text-lg text-gray-300 font-light mt-6 md:mt-8 tracking-wide leading-relaxed"
@@ -54,7 +55,7 @@ export default function Hero({ onBeginReading }: HeroProps) {
         <div className="mt-16 md:mt-24 pt-8 border-t border-white/20 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <motion.div
             id="hero-metadata"
-            initial={{ opacity: 0 }}
+            initial={reduceMotion ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.6 }}
             className="font-grotesk text-[10px] md:text-xs tracking-[0.25em] font-semibold text-gray-400 uppercase flex items-center space-x-3"
@@ -70,11 +71,11 @@ export default function Hero({ onBeginReading }: HeroProps) {
 
           <motion.button
             id="hero-cta-btn"
-            initial={{ opacity: 0, x: -10 }}
+            initial={reduceMotion ? false : { opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 1, delay: 0.8 }}
             onClick={onBeginReading}
-            className="group flex items-center space-x-3 font-grotesk text-xs md:text-sm tracking-[0.2em] font-bold text-white uppercase cursor-pointer hover:text-brass transition-colors duration-300 focus:outline-hidden"
+            className="group flex items-center space-x-3 font-grotesk text-xs md:text-sm tracking-[0.2em] font-bold text-white uppercase cursor-pointer hover:text-brass transition-colors duration-300"
           >
             <span>ISSUE NO. 01 | BEGIN READING</span>
             <ArrowRight
