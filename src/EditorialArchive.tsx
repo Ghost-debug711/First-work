@@ -9,8 +9,12 @@ const redirects: Record<string, string> = {
 };
 
 export default function EditorialArchive({ initialSection }: { initialSection: string }) {
-  return <MotionConfig reducedMotion="user">
-    {initialSection === 'archive' ? <ArchiveSection /> : initialSection === 'editions' ? <EditionsSection /> :
-      <JournalSection setActiveTab={section => location.assign(redirects[section] ?? '/')} />}
-  </MotionConfig>;
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="studio-legacy">
+        {initialSection === 'archive' ? <ArchiveSection /> : initialSection === 'editions' ? <EditionsSection /> :
+          <JournalSection setActiveTab={section => location.assign(redirects[section] ?? '/')} />}
+      </div>
+    </MotionConfig>
+  );
 }
