@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { EDITIONS_DATA } from '../data';
 import { Edition } from '../types';
-import { ShoppingBag, X, Check, Truck, ShieldCheck, ArrowRight } from 'lucide-react';
+import { ShoppingBag, X, ArrowRight } from 'lucide-react';
+import downloadText from '../downloadText';
 
 interface CartItem {
   edition: Edition;
@@ -16,16 +17,22 @@ export default function EditionsSection() {
   const [frame, setFrame] = useState('Unframed');
   const [size, setSize] = useState('Standard (400x500mm)');
   const [cart, setCart] = useState<CartItem[]>([]);
-  const [isCartOpen, setIsCartOpen] = useState(false);
-  const [checkoutStep, setCheckoutStep] = useState<'cart' | 'details' | 'success'>('cart');
-  
-  // Checkout Form State
-  const [shippingName, setShippingName] = useState('');
-  const [shippingEmail, setShippingEmail] = useState('');
-  const [shippingAddress, setShippingAddress] = useState('');
-  const [shippingCity, setShippingCity] = useState('');
-  const [shippingZip, setShippingZip] = useState('');
-  const [receiptNumber, setReceiptNumber] = useState('');
+  const cartDialog = useRef<HTMLDialogElement>(null);
+  const cartButton = useRef<HTMLButtonElement>(null);
+  const cartOpener = useRef<HTMLElement | null>(null);
+  const [selectionStatus, setSelectionStatus] = useState('');
+
+  function openCart() {
+    cartOpener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setSelectionStatus('');
+    cartDialog.current?.showModal();
+  }
+
+  function restoreCartFocus() {
+    const opener = cartOpener.current;
+    if (opener?.isConnected && !opener.closest('[inert]')) opener.focus();
+    if (document.activeElement !== opener) cartButton.current?.focus();
+  }
 
   const framePrices: Record<string, number> = {
     'Unframed': 0,
@@ -56,9 +63,8 @@ export default function EditionsSection() {
       price: finalPrice
     };
     
-    setCart([...cart, item]);
-    setIsCartOpen(true);
-    setCheckoutStep('cart');
+    setCart((items) => [...items, item]);
+    openCart();
     
     // Reset configuration defaults
     setFrame('Unframed');
@@ -70,25 +76,29 @@ export default function EditionsSection() {
     const updated = [...cart];
     updated.splice(index, 1);
     setCart(updated);
+    setSelectionStatus('');
   };
 
   const cartTotal = cart.reduce((sum, item) => sum + item.price, 0);
 
-  const handlePlaceOrder = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!shippingName || !shippingEmail || !shippingAddress) return;
-
-    // Generate random luxury tracking/receipt number
-    const randomNum = Math.floor(100000 + Math.random() * 900000);
-    setReceiptNumber(`C_OBA-R-${randomNum}`);
-    setCheckoutStep('success');
-    setCart([]); // Clear cart after success
-  };
+  function downloadSelection() {
+    const lines = cart.map(({ edition, frameOption, sizeOption, price }) => {
+      const details = edition.type === 'Print' ? ' — ' + sizeOption + ', ' + frameOption : '';
+      return edition.title + details + ' — USD ' + price.toFixed(2);
+    });
+    downloadText('C_OBA-edition-selection.txt', [
+      'C_OBA Studio edition selection',
+      ...lines,
+      'Estimated subtotal: USD ' + cartTotal.toFixed(2),
+      'No order placed or payment taken. Ask the studio about availability, shipping, and final pricing.'
+    ].join('\n'));
+    setSelectionStatus('Your selection is ready to save.');
+  }
 
   const scrollToCatalogue = () => {
     const element = document.getElementById('print-shop-catalogue');
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
   };
 
@@ -285,7 +295,7 @@ export default function EditionsSection() {
             <button
               id="preserve-story-scroll-btn"
               onClick={scrollToCatalogue}
-              className="group inline-flex items-center space-x-3 font-grotesk text-xs tracking-[0.3em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus:outline-hidden"
+              className="group inline-flex items-center space-x-3 font-grotesk text-xs tracking-[0.3em] font-bold text-ink hover:text-brass transition-colors uppercase cursor-pointer py-3 border-b border-transparent hover:border-brass pb-1 focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <span>PRESERVE YOUR STORY</span>
               <span className="text-brass group-hover:translate-y-1 transition-transform duration-300">↳</span>
@@ -316,11 +326,12 @@ export default function EditionsSection() {
             {/* Cart Button */}
             <button
               id="view-cart-btn"
-              onClick={() => setIsCartOpen(true)}
-              className="group flex items-center space-x-3 border border-linen hover:border-ink py-2.5 px-6 font-grotesk text-xs tracking-widest font-bold uppercase transition-colors duration-300 cursor-pointer focus:outline-hidden"
+              ref={cartButton}
+              onClick={openCart}
+              className="group flex items-center space-x-3 border border-linen hover:border-ink py-2.5 px-6 font-grotesk text-xs tracking-widest font-bold uppercase transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4"
             >
               <ShoppingBag size={14} className="text-gray-500 group-hover:text-ink transition-colors" />
-              <span>BAG ({cart.length})</span>
+              <span>SELECTION ({cart.length})</span>
               {cart.length > 0 && (
                 <span className="w-2 h-2 bg-brass rounded-full animate-pulse" />
               )}
@@ -384,7 +395,7 @@ export default function EditionsSection() {
                       onClick={() => handleAddToCart(edition)}
                       className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
                     >
-                      ADD VOLUME TO BAG
+                      ADD TO SELECTION
                     </button>
                   )}
                 </div>
@@ -504,7 +515,7 @@ export default function EditionsSection() {
                   {/* Summary & Bag Actions */}
                   <div className="pt-6 border-t border-linen space-y-4">
                     <div className="flex justify-between items-baseline">
-                      <span className="font-grotesk text-xs tracking-wider text-gray-400 uppercase font-bold">TOTAL PRICE</span>
+                      <span className="font-grotesk text-xs tracking-wider text-gray-400 uppercase font-bold">ESTIMATED PRICE</span>
                       <span className="font-serif text-2xl font-light text-ink">
                         USD ${calculateItemPrice(selectedEdition, frame, size)}.00
                       </span>
@@ -515,7 +526,7 @@ export default function EditionsSection() {
                       onClick={() => handleAddToCart(selectedEdition)}
                       className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
                     >
-                      COMMIT SPECIFICATIONS & ADD
+                      ADD TO SELECTION
                     </button>
                   </div>
                 </div>
@@ -525,268 +536,93 @@ export default function EditionsSection() {
           )}
         </AnimatePresence>
 
-        {/* Checkout Slide-out Drawer */}
-        <AnimatePresence>
-          {isCartOpen && (
-            <div className="fixed inset-0 bg-black/60 z-50 flex justify-end">
-              
-              {/* Back Drop Close */}
-              <div className="absolute inset-0 -z-10" onClick={() => setIsCartOpen(false)} />
-
-              <motion.div
-                initial={{ x: '100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '100%' }}
-                transition={{ type: 'tween', duration: 0.4 }}
-                className="bg-paper border-l border-linen w-full max-w-lg h-full flex flex-col justify-between overflow-hidden relative"
+        <dialog
+          ref={cartDialog}
+          aria-labelledby="edition-selection-title"
+          aria-describedby="edition-selection-note"
+          onClose={restoreCartFocus}
+          onKeyDown={(event) => {
+            if (event.key !== 'Tab') return;
+            const controls = event.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]');
+            const first = controls[0];
+            const last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+              event.preventDefault();
+              last?.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+              event.preventDefault();
+              first?.focus();
+            }
+          }}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) cartDialog.current?.close();
+          }}
+          className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-lg border-l border-linen bg-paper text-ink backdrop:bg-black/60"
+        >
+          <div className="flex min-h-full flex-col">
+            <div className="flex items-center justify-between border-b border-linen bg-linen/10 p-6 sm:p-8">
+              <div className="flex items-center space-x-3">
+                <ShoppingBag size={18} className="text-brass" aria-hidden="true" />
+                <h3 id="edition-selection-title" className="font-serif text-2xl font-light">Your edition selection</h3>
+              </div>
+              <button
+                id="close-cart-drawer-btn"
+                type="button"
+                aria-label="Close edition selection"
+                autoFocus
+                onClick={() => cartDialog.current?.close()}
+                className="cursor-pointer p-2 text-ink/70 transition-colors hover:text-ink"
               >
-                
-                {/* Drawer Header */}
-                <div className="p-8 border-b border-linen flex justify-between items-center bg-linen/10">
-                  <div className="flex items-center space-x-3">
-                    <ShoppingBag size={18} className="text-brass" />
-                    <h3 className="font-serif text-2xl font-light text-ink">
-                      Selected Acquisitions
-                    </h3>
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+
+            <div className="space-y-6 p-6 sm:p-8">
+              <p id="edition-selection-note" className="font-sans text-sm leading-relaxed text-ink/75">
+                Save a selection to discuss with the studio. Online checkout is unavailable. Availability, final pricing and shipping are arranged separately.
+              </p>
+              {cart.length ? (
+                <>
+                  <ul className="divide-y divide-linen">
+                    {cart.map((item, index) => (
+                      <li key={index} className="flex items-start gap-3 py-4">
+                        <img src={item.edition.image} alt="" className="h-14 w-14 shrink-0 border border-linen object-cover" referrerPolicy="no-referrer" />
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <h4 className="font-serif text-sm">{item.edition.title}</h4>
+                          {item.edition.type === 'Print' && <p className="font-grotesk text-xs text-ink/70">{item.frameOption} · {item.sizeOption}</p>}
+                          <p className="font-grotesk text-xs font-bold">USD {item.price.toFixed(2)}</p>
+                        </div>
+                        <button
+                          type="button"
+                          aria-label={'Remove ' + item.edition.title}
+                          onClick={() => handleRemoveItem(index)}
+                          className="cursor-pointer py-1 font-grotesk text-xs text-ink/70 hover:text-ink"
+                        >
+                          Remove
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="flex justify-between gap-3 border border-linen bg-linen/25 p-4 font-grotesk text-sm">
+                    <span>Estimated subtotal</span>
+                    <span>USD {cartTotal.toFixed(2)}</span>
                   </div>
                   <button
-                    id="close-cart-drawer-btn"
-                    onClick={() => setIsCartOpen(false)}
-                    className="p-2 hover:text-brass text-gray-400 transition-colors cursor-pointer"
+                    type="button"
+                    onClick={downloadSelection}
+                    className="w-full cursor-pointer bg-ink px-6 py-4 font-grotesk text-xs font-bold uppercase tracking-widest text-paper transition-colors hover:bg-brass focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                   >
-                    <X size={18} />
+                    Download selection
                   </button>
-                </div>
-
-                {/* Main Content Areas */}
-                <div className="flex-grow overflow-y-auto p-8 space-y-8">
-                  {checkoutStep === 'cart' && (
-                    <div className="space-y-6">
-                      {cart.length > 0 ? (
-                        <>
-                          <div className="divide-y divide-linen">
-                            {cart.map((item, index) => (
-                              <div key={index} className="py-4 first:pt-0 last:pb-0 flex space-x-4 items-start">
-                                <img
-                                  src={item.edition.image}
-                                  alt="Thumb"
-                                  className="w-16 h-16 object-cover border border-linen bg-linen"
-                                  referrerPolicy="no-referrer"
-                                />
-                                <div className="flex-grow space-y-1">
-                                  <h4 className="font-serif text-sm font-light text-ink">{item.edition.title}</h4>
-                                  <p className="font-grotesk text-[8px] text-gray-500 tracking-wider uppercase font-bold">
-                                    FRAME: {item.frameOption} • SIZE: {item.sizeOption}
-                                  </p>
-                                  <p className="font-grotesk text-xs text-brass font-bold">USD ${item.price}.00</p>
-                                </div>
-                                <button
-                                  onClick={() => handleRemoveItem(index)}
-                                  className="text-gray-400 hover:text-ink text-[10px] font-grotesk font-semibold uppercase tracking-widest cursor-pointer py-1"
-                                >
-                                  REMOVE
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-
-                          <div className="bg-linen/25 p-4 space-y-2 border border-linen">
-                            <div className="flex justify-between text-xs font-grotesk font-bold uppercase text-gray-500">
-                              <span>SUBTOTAL</span>
-                              <span>USD ${cartTotal}.00</span>
-                            </div>
-                            <div className="flex justify-between text-xs font-grotesk font-bold uppercase text-gray-500">
-                              <span>SHIPPING (EXPRESS COURIER)</span>
-                              <span className="text-brass">COMPLIMENTARY</span>
-                            </div>
-                            <hr className="border-linen my-2" />
-                            <div className="flex justify-between text-sm font-grotesk font-bold uppercase text-ink">
-                              <span>TOTAL</span>
-                              <span>USD ${cartTotal}.00</span>
-                            </div>
-                          </div>
-
-                          <button
-                            id="proceed-checkout-btn"
-                            onClick={() => setCheckoutStep('details')}
-                            className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer"
-                          >
-                            PROCEED TO SECURE CHECKOUT
-                          </button>
-                        </>
-                      ) : (
-                        <div className="text-center py-20">
-                          <ShoppingBag className="mx-auto text-linen mb-4" size={40} />
-                          <p className="font-grotesk text-xs tracking-wider text-gray-500 uppercase">
-                            Your acquisition bag is empty.
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {checkoutStep === 'details' && (
-                    <form onSubmit={handlePlaceOrder} className="space-y-6">
-                      <div className="border-b border-linen pb-2">
-                        <h4 className="font-grotesk text-[10px] tracking-widest font-bold text-ink uppercase">
-                          SHIPPING & DELIVERY DISPATCH
-                        </h4>
-                        <p className="font-sans text-[11px] text-gray-500 italic mt-0.5">
-                          All fine art prints are custom built to order and shipped in thick wooden crates.
-                        </p>
-                      </div>
-
-                      {/* Shipping Details */}
-                      <div className="space-y-4">
-                        <div className="space-y-1">
-                          <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
-                            FULL NAME
-                          </label>
-                          <input
-                            id="checkout-name"
-                            type="text"
-                            required
-                            placeholder="E.G. MARCUS VANCE"
-                            value={shippingName}
-                            onChange={(e) => setShippingName(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
-                          />
-                        </div>
-
-                        <div className="space-y-1">
-                          <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
-                            EMAIL ADDRESS
-                          </label>
-                          <input
-                            id="checkout-email"
-                            type="email"
-                            required
-                            placeholder="E.G. MARCUS@GALLERYVANCE.COM"
-                            value={shippingEmail}
-                            onChange={(e) => setShippingEmail(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
-                          />
-                        </div>
-
-                        <div className="space-y-1">
-                          <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
-                            DELIVERY ADDRESS
-                          </label>
-                          <input
-                            id="checkout-address"
-                            type="text"
-                            required
-                            placeholder="STREET AND HOUSE NUMBER"
-                            value={shippingAddress}
-                            onChange={(e) => setShippingAddress(e.target.value)}
-                            className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
-                          />
-                        </div>
-
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="space-y-1">
-                            <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
-                              CITY
-                            </label>
-                            <input
-                              id="checkout-city"
-                              type="text"
-                              required
-                              placeholder="LONDON"
-                              value={shippingCity}
-                              onChange={(e) => setShippingCity(e.target.value)}
-                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
-                            />
-                          </div>
-                          <div className="space-y-1">
-                            <label className="font-grotesk text-[9px] tracking-widest font-bold text-gray-500 uppercase block">
-                              ZIP CODE
-                            </label>
-                            <input
-                              id="checkout-zip"
-                              type="text"
-                              required
-                              placeholder="EC1A 1BB"
-                              value={shippingZip}
-                              onChange={(e) => setShippingZip(e.target.value)}
-                              className="w-full bg-transparent border-b border-linen focus:border-ink font-sans text-sm tracking-wide py-1.5 outline-hidden"
-                            />
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="border-t border-linen pt-4 space-y-3">
-                        <div className="flex items-center space-x-2 text-gray-500">
-                          <Truck size={14} className="text-brass" />
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold uppercase">FREE WHITE GLOVE SHIPPING</span>
-                        </div>
-                        <div className="flex items-center space-x-2 text-gray-500">
-                          <ShieldCheck size={14} className="text-brass" />
-                          <span className="font-grotesk text-[9px] tracking-widest font-bold uppercase">100% TRANSIT GUARANTEE</span>
-                        </div>
-                      </div>
-
-                      <button
-                        id="submit-checkout-btn"
-                        type="submit"
-                        className="w-full bg-ink text-paper text-xs font-grotesk tracking-widest uppercase font-bold py-4 px-6 hover:bg-brass transition-all duration-300 cursor-pointer mt-4"
-                      >
-                        CONFIRM RESERVATION & PLACE ORDER
-                      </button>
-                    </form>
-                  )}
-
-                  {checkoutStep === 'success' && (
-                    <div className="space-y-6 text-center py-12">
-                      <div className="w-16 h-16 bg-linen text-brass mx-auto flex items-center justify-center border border-linen">
-                        <Check size={28} />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <h4 className="font-serif text-2xl font-light text-ink">Acquisition Confirmed</h4>
-                        <p className="font-grotesk text-[10px] text-brass font-bold uppercase tracking-widest">
-                          {receiptNumber}
-                        </p>
-                      </div>
-
-                      <p className="font-sans text-xs text-ink/75 leading-relaxed font-light">
-                        Thank you for your trust, <strong className="font-semibold">{shippingName}</strong>. We have dispatched your specifications to our Munich laboratory. A courier coordinator will contact you at <strong className="font-semibold">{shippingEmail}</strong> shortly to discuss delivery crate dimensions.
-                      </p>
-
-                      <hr className="border-linen my-4" />
-
-                      <button
-                        id="complete-checkout-btn"
-                        onClick={() => {
-                          setIsCartOpen(false);
-                          setCheckoutStep('cart');
-                          setShippingName('');
-                          setShippingEmail('');
-                          setShippingAddress('');
-                          setShippingCity('');
-                          setShippingZip('');
-                        }}
-                        className="w-full bg-transparent text-ink border border-linen hover:border-ink text-xs font-grotesk tracking-widest uppercase font-bold py-3.5 px-6 transition-all duration-300 cursor-pointer"
-                      >
-                        CLOSE SECURE DESPATCH
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Drawer Footer */}
-                {checkoutStep !== 'success' && (
-                  <div className="p-6 border-t border-linen bg-linen/10 text-center">
-                    <p className="font-grotesk text-[9px] tracking-widest text-gray-500 uppercase font-semibold">
-                      C_OBA ARCHIVAL SALES SECURE CHECKOUT
-                    </p>
-                  </div>
-                )}
-
-              </motion.div>
+                  <p role="status" className="font-sans text-sm text-ink/80">{selectionStatus}</p>
+                </>
+              ) : (
+                <p className="py-12 text-center font-serif text-lg">Your edition selection is empty.</p>
+              )}
+              <a href="mailto:studio@coba.com" className="font-sans text-sm underline underline-offset-4">Email the studio</a>
             </div>
-          )}
-        </AnimatePresence>
+          </div>
+        </dialog>
 
       </div>
     </section>

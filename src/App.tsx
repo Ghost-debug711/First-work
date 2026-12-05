@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import EditorialLetter from './components/EditorialLetter';
@@ -12,13 +12,41 @@ import EditionsSection from './components/EditionsSection';
 import BookSection from './components/BookSection';
 import { BookOpen, Sparkles, MapPin, Award, Shield, Notebook } from 'lucide-react';
 
-export default function App() {
-  const [activeTab, setActiveTab] = useState<string>('home');
+const sections = ['home', 'stories', 'archive', 'journal', 'experience', 'editions', 'book'];
 
-  // Automatically scroll to top when changing tabs
+function sectionFromUrl() {
+  const section = window.location.hash.slice(1);
+  return sections.includes(section) ? section : 'home';
+}
+
+export default function App() {
+  const [activeTab, setSection] = useState(sectionFromUrl);
+  const previousSection = useRef(activeTab);
+  const mainRef = useRef<HTMLElement>(null);
+  const reduceMotion = useReducedMotion();
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const syncSection = () => setSection(sectionFromUrl());
+    window.addEventListener('hashchange', syncSection);
+    window.addEventListener('popstate', syncSection);
+    return () => {
+      window.removeEventListener('hashchange', syncSection);
+      window.removeEventListener('popstate', syncSection);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (previousSection.current === activeTab) return;
+    previousSection.current = activeTab;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    mainRef.current?.focus({ preventScroll: true });
   }, [activeTab]);
+
+  function setActiveTab(tab: string) {
+    if (!sections.includes(tab) || tab === activeTab) return;
+    window.history.pushState(null, '', '#' + tab);
+    setSection(tab);
+  }
 
   return (
     <div className="bg-paper text-ink min-h-screen flex flex-col font-sans selection:bg-linen selection:text-ink">
@@ -31,17 +59,17 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-grow">
+      <main id="main-content" ref={mainRef} tabIndex={-1} className="flex-grow">
         <AnimatePresence mode="wait">
           
           {/* Home Tab - Exactly replicates the requested screenshot */}
           {activeTab === 'home' && (
             <motion.div
               key="home-tab"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.6 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.6 }}
             >
               {/* Cover Hero Screen (Screenshot Part 1) */}
               <Hero onBeginReading={() => setActiveTab('stories')} />
@@ -91,10 +119,10 @@ export default function App() {
           {activeTab === 'stories' && (
             <motion.div
               key="stories-tab"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
             >
               <StoriesSection />
             </motion.div>
@@ -104,10 +132,10 @@ export default function App() {
           {activeTab === 'archive' && (
             <motion.div
               key="archive-tab"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
             >
               <ArchiveSection />
             </motion.div>
@@ -117,10 +145,10 @@ export default function App() {
           {activeTab === 'journal' && (
             <motion.div
               key="journal-tab"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
             >
               <JournalSection setActiveTab={setActiveTab} />
             </motion.div>
@@ -130,10 +158,10 @@ export default function App() {
           {activeTab === 'experience' && (
             <motion.div
               key="experience-tab"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
             >
               <ExperienceSection />
             </motion.div>
@@ -143,10 +171,10 @@ export default function App() {
           {activeTab === 'editions' && (
             <motion.div
               key="editions-tab"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
             >
               <EditionsSection />
             </motion.div>
@@ -156,10 +184,10 @@ export default function App() {
           {activeTab === 'book' && (
             <motion.div
               key="book-tab"
-              initial={{ opacity: 0 }}
+              initial={reduceMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5 }}
+              exit={{ opacity: reduceMotion ? 1 : 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.5 }}
             >
               <BookSection />
             </motion.div>
