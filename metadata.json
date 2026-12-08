@@ -1,6 +1,0 @@
-{
-  "name": "C_OBA",
-  "description": "A luxury minimalist photography journal and gallery showcasing editorial memories and fine art editions.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

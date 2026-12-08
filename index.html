@@ -1,15 +1,69 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="C_OBA Studio is a Lagos photography and moving-image portfolio. Explore the work, services and bookings." />
-    <title>C_OBA Studio | Photography and moving image</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C_OBA Studio · Home and Work</title>
+  <link rel="stylesheet" href="/First-work/daisyui.css">
+  <link rel="stylesheet" href="/First-work/phone-story.css">
+  <link rel="stylesheet" href="/First-work/prototype.css">
+  <script>document.documentElement.dataset.route=location.pathname.replace(/\/+$/,'')==='/First-work/work'?'work':'home';</script>
+</head>
+<body>
+  <header class="prototype-header">
+    <a class="wordmark" href="/First-work/" aria-label="C_OBA Studio home">C_OBA.</a>
+    <nav aria-label="Main navigation"><a class="btn" href="/First-work/">Home</a><a class="btn" href="/First-work/work/">Work</a></nav>
+  </header>
+  <main id="home-view" class="view">
+    <section class="story" aria-labelledby="title">
+      <div class="stage">
+        <div class="plate" aria-hidden="true"><img src="/First-work/phone-frames/000.webp" alt="" fetchpriority="high"><canvas class="backdrop" hidden></canvas><div class="model"></div><div class="flash"></div></div>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="chapter" aria-hidden="true">Notice</div>
+        <div class="copy">
+          <h1 id="title" class="sr-only">Some Stories Stay.</h1>
+          <div class="beats">
+            <div class="beat"><p class="headline" aria-hidden="true">Some Stories Stay.</p><p>Light on a table. A room between moments.</p></div>
+            <div class="beat" hidden><h2 class="headline">Look a little closer.</h2><p>The curtain and the quiet grain of the wood.</p></div>
+            <div class="beat" hidden><h2 class="headline">Held in a moment.</h2><p>The ordinary, worth keeping.</p></div>
+          </div>
+          <a class="btn" href="#booking">Contact and booking <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="reveal" aria-labelledby="reveal-title">
+      <header class="reveal-heading"><p class="eyebrow">Reveal</p><h2 id="reveal-title">The frame we keep.</h2></header>
+      <div class="gallery">
+        <figure class="print gallery-print">
+          <img src="/First-work/phone-frames/095.webp" width="720" height="1280" alt="The captured studio frame with light on a walnut table">
+          <figcaption>Studio frame · preview print</figcaption>
+        </figure>
+        <figure class="print"><div class="photo-placeholder">Portrait photo placeholder</div><figcaption>Portrait · awaiting her photo</figcaption></figure>
+        <figure class="print"><div class="photo-placeholder">Detail photo placeholder</div><figcaption>Detail · awaiting her photo</figcaption></figure>
+      </div>
+      <a class="btn section-link" href="/First-work/work/">Explore Work <span aria-hidden="true">↗</span></a>
+    </section>
+    <section id="booking" class="book" tabindex="-1" aria-labelledby="book-title">
+      <p class="eyebrow">Book</p><h2 id="book-title">Keep a moment of your own.</h2>
+      <div class="book-action">
+        <details><summary class="btn">Contact and booking</summary><p>Booking details placeholder.</p></details>
+        <span class="book-camera-slot" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+  <main id="work-view" class="view">
+    <section class="work" aria-labelledby="work-title">
+      <header class="work-heading"><p class="eyebrow">Photography</p><h1 id="work-title">The work.</h1><p>Portraits, quiet details and familiar places.</p></header>
+      <div class="gallery">
+        <figure class="print"><div class="photo-placeholder">Portrait photo placeholder</div><figcaption>Portrait · awaiting her photo</figcaption></figure>
+        <figure class="print"><div class="photo-placeholder">Family photo placeholder</div><figcaption>Family · awaiting her photo</figcaption></figure>
+        <figure class="print"><div class="photo-placeholder">Brand photo placeholder</div><figcaption>Brand · awaiting her photo</figcaption></figure>
+      </div>
+      <a class="btn section-link" href="/First-work/">Back to Home <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <div class="flying-print" aria-hidden="true"><img src="/First-work/phone-frames/095.webp" alt=""></div>
+  <div class="camera-layer" aria-hidden="true"><img src="/First-work/camera-still.png" alt="" class="camera-still"></div>
+  <script type="module" src="/First-work/studio.js"></script>
+</body>
 </html>
-
-

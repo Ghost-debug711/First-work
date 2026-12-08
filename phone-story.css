@@ -1,0 +1,35 @@
+* { box-sizing:border-box }
+body { margin:0; background:#21150e; color:#f7f2eb; font:15px/1.45 system-ui,sans-serif }
+main { width:min(100%,500px); margin-inline:auto }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.story { height:calc(100svh + 840px) }
+.stage { position:sticky; top:0; height:100svh; overflow:clip; isolation:isolate; background:#26180f }
+.plate { position:absolute; top:0; left:50%; transform:translateX(-50%); width:min(100%,56.25svh); aspect-ratio:9/16; pointer-events:none }
+.plate > img,.plate > canvas,.model,.model > canvas,.flash { width:100%; height:100%; position:absolute; inset:0 }
+.shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 47%,#21150e14 65%,#21150ee8 87%,#21150e 100%) }
+.brand,.chapter { position:absolute; top:25px; text-shadow:0 1px 8px #160b06 }
+.brand { left:25px; font:700 23px Georgia,serif; letter-spacing:.12em }
+.chapter { right:25px; color:#f6d6b3; font-size:11px; letter-spacing:.19em; text-transform:uppercase }
+.copy { position:absolute; inset-inline:25px; bottom:max(18px,env(safe-area-inset-bottom)); padding:0 }
+.beats { min-height:88px }
+.copy p { margin:6px 0 10px; color:#faebdb }
+.copy .headline { margin:0 0 6px; color:#fff6e9; font:400 clamp(30px,9.7vw,45px)/1.02 Georgia,serif; letter-spacing:-.065em }
+.copy .btn { min-height:44px; background:#ebcdab; color:#291a11; border-color:#ebcdab; font-size:13px }
+.copy .btn:focus-visible { outline:2px solid #fff6e9; outline-offset:3px }
+.flash { opacity:0; background:radial-gradient(ellipse at 54% 49%,#fff6e5,transparent 54%) }
+#booking { padding:36px 25px 54px }
+#booking h2 { font:400 27px Georgia,serif }
+@media (min-height:730px) {
+  .copy { bottom:max(34px,env(safe-area-inset-bottom)) }
+  .shade { background:linear-gradient(180deg,transparent 46%,#21150e20 60%,#21150e 83%) }
+}
+@media (max-height:580px) {
+  .copy { bottom:10px; inset-inline:16px }
+  .copy .headline { font-size:29px }
+  .beats { min-height:70px }
+  .brand,.chapter { top:12px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .story { height:auto }
+  .stage { position:relative }
+}
